@@ -36,7 +36,7 @@ Three.js y la tipografía vienen dentro de la carpeta.
 
 **Muro de logros.** En la pared de la puerta, debajo del reloj y el calendario, cada campaña terminada cuelga un cuadro: «Campaña 1 · 16/24 aceptaciones», «Campaña 2 · 28/24 ⭐ ¡Meta cumplida!», con cuántos cambios se aplicaron. Quedan los tres últimos. Arriba, un neón verde con unos audífonos, una onda de voz y la palabra «Logros». Toca un cuadro y el botcito lo cuenta.
 
-«Reiniciar demo» lo devuelve todo al principio y conserva el nombre, el color y el logo. «1x / 2x» cambia la velocidad.
+«Reiniciar demo» lo devuelve todo al principio y conserva el nombre, el color y el logo. «1x / 2x / 4x» cambia la velocidad.
 
 ## Datos de prueba
 
@@ -113,7 +113,7 @@ Estilo Horizonts: negro y grafito, con el verde de la marca (`#2BE07A`) solo com
 
 Se agregan a la dirección de `index.html` y sirven para revisar o grabar la demo sin esperar:
 
-- `?auto=hoy` lanza la campaña de hoy sola. `&vel=2` la acelera.
+- `?auto=hoy` lanza la campaña de hoy sola. `&vel=2` o `&vel=4` la acelera.
 - `?auto=manana` corre la de hoy, aplica todas las sugerencias y lanza la de mañana (`&aplicar=precio,horario` aplica solo esas).
 - `&interruptor=1` toca el interruptor de la luz después de saltar (`=2` lo toca dos veces).
 - `&saltar=40` adelanta 40 segundos de demo. `&dist=10` acerca la cámara (de 4 a 30), `&giro=1.2` la gira (de 0,08 a 1,5) y `&mover=300,0` la arrastra de lado esos pixeles.

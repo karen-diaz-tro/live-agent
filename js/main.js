@@ -2632,14 +2632,14 @@
 
   function setSpeed(n) {
     S.speed = n;
-    $('s1').setAttribute('aria-pressed', n === 1 ? 'true' : 'false');
-    $('s2').setAttribute('aria-pressed', n === 2 ? 'true' : 'false');
+    [1, 2, 4].forEach(function (k) {
+      $('s' + k).setAttribute('aria-pressed', n === k ? 'true' : 'false');
+    });
   }
-  $('s1').addEventListener('click', function () {
-    setSpeed(1);
-  });
-  $('s2').addEventListener('click', function () {
-    setSpeed(2);
+  [1, 2, 4].forEach(function (k) {
+    $('s' + k).addEventListener('click', function () {
+      setSpeed(k);
+    });
   });
 
   function resetDemo() {
@@ -2982,7 +2982,7 @@
     if (q) OD.api.apply(q === 'todo' ? C.suggestions.map(function (s) { return s.id; }) : q.split(','));
     // index.html?auto=hoy lanza la campaña de hoy sola (para capturas y pruebas); &vel=2 la acelera
     var qp = new URLSearchParams(location.search);
-    if (qp.get('vel') === '2') setSpeed(2);
+    if (qp.get('vel') === '2' || qp.get('vel') === '4') setSpeed(+qp.get('vel'));
     if (qp.get('dist')) cam.dist = clamp(parseFloat(qp.get('dist')), D_MIN, D_MAX);
     if (qp.get('giro')) cam.az = clamp(parseFloat(qp.get('giro')), AZ_MIN, AZ_MAX);
     // &mover=300,0 arrastra la cámara de lado esos pixeles (como el modo «mano»)
