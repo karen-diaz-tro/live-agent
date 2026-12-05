@@ -59,10 +59,10 @@
     var BALL_COLOR = {
       noAnswer: C.colors.noAnswer,
       voicemail: C.colors.voicemail,
-      notHolder: C.colors.answered,
-      cut: C.colors.answered,
-      callback: C.colors.answered,
-      notInterested: C.colors.answered,
+      notHolder: C.colors.notHolder,
+      cut: C.colors.cut,
+      callback: C.colors.callback,
+      notInterested: C.colors.notInterested,
       success: C.colors.success
     };
 
@@ -95,6 +95,8 @@
     var base = box(row, baseR - baseL, TOP, 0.42, mat('#DCD8F2'), (baseL + baseR) / 2, TOP / 2, 0);
     base.castShadow = true;
     base.receiveShadow = true;
+    // línea de neón en el borde delantero de la base
+    box(row, baseR - baseL, 0.025, 0.025, new T.MeshBasicMaterial({ color: 0x5ff6ff }), (baseL + baseR) / 2, TOP - 0.02, 0.215);
     var groups = {};
     C.tubes.forEach(function (t) {
       var gx = groups[t.group] || (groups[t.group] = [Infinity, -Infinity]);

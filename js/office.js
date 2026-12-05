@@ -64,6 +64,19 @@
     }
     return size;
   }
+  // alfombra a cuadros (cols x rows), en tonos malva
+  function checkerMat(cols, rows) {
+    var w = cols * 32,
+      h = rows * 32;
+    var t = canvasTex(w, h);
+    for (var i = 0; i < cols; i++)
+      for (var j = 0; j < rows; j++) {
+        t.ctx.fillStyle = (i + j) % 2 ? '#C79AB6' : '#EBD3DE';
+        t.ctx.fillRect(i * 32, j * 32, 32, 32);
+      }
+    t.tex.needsUpdate = true;
+    return stdMat('#FFFFFF', { map: t.tex });
+  }
   function lerpHex(a, b, k) {
     var ca = new T.Color(a),
       cb = new T.Color(b);
@@ -76,7 +89,7 @@
     scene.add(g);
 
     // ------------------------------------------------------------ luces
-    O.hemi = new T.HemisphereLight(0xffffff, 0xb9bbe0, 1);
+    O.hemi = new T.HemisphereLight(0xf1e4ff, 0x7e5c8e, 1);
     g.add(O.hemi);
     O.sun = new T.DirectionalLight(0xfff3dc, 0.9);
     O.sun.position.set(8, 11, 8);
@@ -98,9 +111,9 @@
     var floorTex = canvasTex(256, 256);
     (function () {
       var c = floorTex.ctx;
-      c.fillStyle = '#ECEAF8';
+      c.fillStyle = '#E6CBBF';
       c.fillRect(0, 0, 256, 256);
-      c.strokeStyle = 'rgba(120,115,170,0.16)';
+      c.strokeStyle = 'rgba(140,90,90,0.18)';
       c.lineWidth = 3;
       c.strokeRect(1.5, 1.5, 253, 253);
       floorTex.tex.wrapS = floorTex.tex.wrapT = T.RepeatWrapping;
@@ -112,15 +125,19 @@
     floor.position.set(1.5, -0.15, 0.5);
     floor.receiveShadow = true;
     g.add(floor);
-    box(g, 13.5, 0.3, 9.5, '#C9C7E6', 1.5, -0.45, 0.5);
+    box(g, 13.5, 0.3, 9.5, '#7A5246', 1.5, -0.45, 0.5);
 
-    box(g, 13.5, 4.3, 0.25, '#F5F3FC', 1.5, 2.15, -4.125);
-    box(g, 0.25, 4.3, 9.5, '#EFEDFA', -5.125, 2.15, 0.5);
-    box(g, 13, 0.18, 0.06, '#DAD8F0', 1.5, 0.09, -3.97);
-    box(g, 0.06, 0.18, 9, '#D4D2EC', -4.97, 0.09, 0.5);
+    box(g, 13.5, 4.3, 0.25, '#3B2B55', 1.5, 2.15, -4.125);
+    box(g, 0.25, 4.3, 9.5, '#D8B4E2', -5.125, 2.15, 0.5);
+    box(g, 13.5, 0.08, 0.3, '#F3E7DD', 1.5, 4.34, -4.125);
+    box(g, 0.3, 0.08, 9.5, '#F3E7DD', -5.125, 4.34, 0.5);
+    box(g, 13, 0.18, 0.06, '#2A1F38', 1.5, 0.09, -3.97);
+    box(g, 0.06, 0.18, 9, '#B48CC4', -4.97, 0.09, 0.5);
 
     // alfombra bajo el escritorio y la silla (no llega a los tubos)
-    box(g, 3.5, 0.03, 2.9, '#E0DCF7', -0.85, 0.015, -1.65);
+    box(g, 3.5, 0.03, 2.9, checkerMat(7, 6), -0.85, 0.015, -1.65);
+    // otra en el rincón del gato
+    box(g, 2.6, 0.02, 2.0, checkerMat(6, 5), 5.6, 0.01, 2.05);
 
     // ------------------------------------------------------------ ventana (día y noche)
     var sky = canvasTex(160, 150);
@@ -201,16 +218,16 @@
     // ------------------------------------------------------------ escritorio y silla
     var wood = '#CE9D70';
     // escritorio de 2,4 de ancho: de x = -2,05 a 0,35
-    box(g, 2.4, 0.1, 1.1, wood, -0.85, 0.85, -1.2);
+    box(g, 2.4, 0.1, 1.1, '#2F2640', -0.85, 0.85, -1.2);
     [
       [-1.95, -1.65],
       [-1.95, -0.75],
       [0.25, -1.65],
       [0.25, -0.75]
     ].forEach(function (p) {
-      box(g, 0.08, 0.8, 0.08, '#A97C55', p[0], 0.4, p[1]);
+      box(g, 0.08, 0.8, 0.08, '#231C30', p[0], 0.4, p[1]);
     });
-    box(g, 0.6, 0.62, 0.95, '#B98A5E', -0.08, 0.5, -1.2);
+    box(g, 0.6, 0.62, 0.95, '#352A47', -0.08, 0.5, -1.2);
     // chair
     var chairC = '#7D74D6';
     box(g, 0.72, 0.1, 0.72, chairC, -1.4, 0.46, -2.4);
@@ -476,6 +493,314 @@
       waterOn = on;
     };
 
+    // ------------------------------------------------------------ ambientación neón
+    // Luces moradas que bañan las paredes desde arriba, letrero de neón con el nombre del empleado
+    // digital y bordes cian en el escritorio. Brillan más de noche (ver setDaylight).
+    var ADD = { transparent: true, depthWrite: false, blending: T.AdditiveBlending };
+    // haz de luz: brillante arriba y se apaga hacia abajo
+    function washTex(r, gg, b) {
+      var t = canvasTex(128, 256);
+      var c = t.ctx;
+      c.save();
+      c.translate(64, 0);
+      c.scale(0.42, 1);
+      var gr = c.createRadialGradient(0, 0, 0, 0, 0, 250);
+      gr.addColorStop(0, 'rgba(' + r + ',' + gg + ',' + b + ',0.95)');
+      gr.addColorStop(0.35, 'rgba(' + r + ',' + gg + ',' + b + ',0.45)');
+      gr.addColorStop(1, 'rgba(' + r + ',' + gg + ',' + b + ',0)');
+      c.fillStyle = gr;
+      c.fillRect(-160, 0, 320, 256);
+      c.restore();
+      t.tex.needsUpdate = true;
+      return t.tex;
+    }
+    function spotTex(r, gg, b) {
+      var t = canvasTex(128, 128);
+      var c = t.ctx;
+      var gr = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, 'rgba(' + r + ',' + gg + ',' + b + ',0.8)');
+      gr.addColorStop(1, 'rgba(' + r + ',' + gg + ',' + b + ',0)');
+      c.fillStyle = gr;
+      c.fillRect(0, 0, 128, 128);
+      t.tex.needsUpdate = true;
+      return t.tex;
+    }
+    var washMat = new T.MeshBasicMaterial(Object.assign({ map: washTex(190, 110, 255), opacity: 0.8 }, ADD));
+    var washMatSide = new T.MeshBasicMaterial(Object.assign({ map: washTex(255, 140, 230), opacity: 0.6 }, ADD));
+    var fixtureMat = stdMat('#2A1F38');
+    var washes = [];
+    // pared del fondo
+    [-3.9, -1.3, 1.8, 4.45].forEach(function (x) {
+      var p = new T.Mesh(new T.PlaneGeometry(1.9, 2.7), washMat);
+      p.position.set(x, 2.95, -3.99);
+      g.add(p);
+      box(g, 0.24, 0.07, 0.14, fixtureMat, x, 4.18, -3.94);
+    });
+    // pared izquierda
+    [-2.4, 0.4, 3.2].forEach(function (z) {
+      var p = new T.Mesh(new T.PlaneGeometry(1.9, 2.7), washMatSide);
+      p.rotation.y = Math.PI / 2;
+      p.position.set(-4.99, 2.95, z);
+      g.add(p);
+      box(g, 0.14, 0.07, 0.24, fixtureMat, -4.94, 4.18, z);
+    });
+    washes.push(washMat, washMatSide);
+    // luces de color: tiñen los objetos de la sala
+    O.neonLights = [new T.PointLight(0xb06cff, 0.8, 8, 2), new T.PointLight(0xb06cff, 0.8, 8, 2), new T.PointLight(0x3ff0ff, 0.6, 3, 2)];
+    O.neonLights[0].position.set(-2.2, 3.4, -3.2);
+    O.neonLights[1].position.set(3.6, 3.4, -3.2);
+    O.neonLights[2].position.set(-0.85, 0.45, -0.3);
+    O.neonLights.forEach(function (l) {
+      g.add(l);
+    });
+
+    // letrero de neón con el nombre del empleado digital (pared del fondo, entre el dashboard y la ventana)
+    var neon = canvasTex(1024, 320);
+    var neonMat = new T.MeshBasicMaterial(Object.assign({ map: neon.tex, opacity: 1 }, ADD));
+    var neonMesh = new T.Mesh(new T.PlaneGeometry(2.7, 0.84), neonMat);
+    neonMesh.position.set(4.45, 2.95, -3.96);
+    g.add(neonMesh);
+    function drawNeon(name) {
+      var c = neon.ctx;
+      c.clearRect(0, 0, 1024, 320);
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      fitText(c, name, 900, 250, 600);
+      c.lineJoin = 'round';
+      c.shadowColor = '#3FF4FF';
+      c.shadowBlur = 42;
+      c.lineWidth = 14;
+      c.strokeStyle = 'rgba(63,244,255,0.85)';
+      c.strokeText(name, 512, 165);
+      c.shadowBlur = 18;
+      c.strokeText(name, 512, 165);
+      c.shadowBlur = 0;
+      c.lineWidth = 5;
+      c.strokeStyle = '#EFFFFF';
+      c.strokeText(name, 512, 165);
+      neon.tex.needsUpdate = true;
+    }
+
+    // escritorio con borde de neón cian y su reflejo en el piso
+    var cyanMat = new T.MeshBasicMaterial({ color: 0x5ff6ff });
+    [
+      [2.44, 0.03, 0.03, -0.85, 0.8, -0.64],
+      [2.44, 0.03, 0.03, -0.85, 0.8, -1.76],
+      [0.03, 0.03, 1.12, -2.06, 0.8, -1.2],
+      [0.03, 0.03, 1.12, 0.36, 0.8, -1.2]
+    ].forEach(function (s) {
+      var m = new T.Mesh(new T.BoxGeometry(s[0], s[1], s[2]), cyanMat);
+      m.position.set(s[3], s[4], s[5]);
+      g.add(m);
+    });
+    var deskGlowMat = new T.MeshBasicMaterial(Object.assign({ map: spotTex(80, 240, 255), opacity: 0.55 }, ADD));
+    var deskGlow = new T.Mesh(new T.PlaneGeometry(3.6, 2.2), deskGlowMat);
+    deskGlow.rotation.x = -Math.PI / 2;
+    deskGlow.position.set(-0.85, 0.04, -1.2);
+    g.add(deskGlow);
+    washes.push(deskGlowMat);
+
+    // ------------------------------------------------------------ interruptor de la luz (pared de la puerta)
+    // Se toca con el mouse: apaga o prende la luz del cuarto. Un halo rosado lo hace fácil de encontrar.
+    var swG = new T.Group();
+    swG.position.set(-4.97, 1.3, 2.3);
+    g.add(swG);
+    var swPlate = box(swG, 0.03, 0.3, 0.2, '#F7F2FA', 0, 0, 0);
+    var swKey = box(swG, 0.05, 0.11, 0.08, '#D9CFE6', 0.03, 0, 0);
+    swPlate.userData.lightSwitch = swKey.userData.lightSwitch = true;
+    var swHaloMat = new T.MeshBasicMaterial(Object.assign({ map: spotTex(255, 120, 220), opacity: 0 }, ADD));
+    var swHalo = new T.Mesh(new T.PlaneGeometry(0.8, 0.8), swHaloMat);
+    swHalo.rotation.y = Math.PI / 2;
+    swHalo.position.x = -0.012;
+    swG.add(swHalo);
+    O.lightSwitch = {
+      pick: swG,
+      pos: new T.Vector3(-4.95, 1.48, 2.3),
+      // on: posición de la tecla; hint: brillo del halo (0..1)
+      set: function (on, hint) {
+        swKey.rotation.z = on ? 0.35 : -0.35;
+        swHaloMat.opacity = hint;
+      }
+    };
+    // luz del techo (cálida): se nota de noche, cuando el cuarto tiene la luz prendida
+    O.ceilLight = new T.PointLight(0xfff0e0, 0, 16, 1.4);
+    O.ceilLight.position.set(1.5, 4.0, 0.5);
+    g.add(O.ceilLight);
+
+    // ------------------------------------------------------------ muro de logros (pared de la puerta)
+    // Cada campaña terminada cuelga un cuadro con sus aceptaciones. Arriba, un neón rosado con unos
+    // audífonos y una onda de voz, en lo alto de la pared, sobre el reloj y el calendario.
+    var trophyNeon = canvasTex(1024, 320);
+    (function () {
+      var c = trophyNeon.ctx;
+      function glow(fn) {
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.strokeStyle = 'rgba(255,111,216,0.85)';
+        c.shadowColor = '#FF6FD8';
+        c.shadowBlur = 36;
+        c.lineWidth = 13;
+        fn();
+        c.shadowBlur = 14;
+        fn();
+        c.shadowBlur = 0;
+        c.lineWidth = 4.5;
+        c.strokeStyle = '#FFF0FB';
+        fn();
+      }
+      // audífonos
+      glow(function () {
+        c.beginPath();
+        c.arc(170, 175, 95, Math.PI * 1.05, Math.PI * 1.95);
+        c.stroke();
+        rr(c, 62, 165, 46, 92, 18);
+        c.stroke();
+        rr(c, 232, 165, 46, 92, 18);
+        c.stroke();
+      });
+      // onda de voz
+      glow(function () {
+        c.beginPath();
+        var hs = [30, 70, 110, 60, 95, 40, 75, 25];
+        hs.forEach(function (h, i) {
+          var x = 330 + i * 34;
+          c.moveTo(x, 175 - h / 2);
+          c.lineTo(x, 175 + h / 2);
+        });
+        c.stroke();
+      });
+      // texto
+      c.font = '600 120px ' + FONT;
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      glow(function () {
+        c.strokeText('Logros', 630, 178);
+      });
+      trophyNeon.tex.needsUpdate = true;
+    })();
+    var trophyNeonMat = new T.MeshBasicMaterial(Object.assign({ map: trophyNeon.tex, opacity: 0.9 }, ADD));
+    var trophyNeonMesh = new T.Mesh(new T.PlaneGeometry(2.0, 0.625), trophyNeonMat);
+    trophyNeonMesh.rotation.y = Math.PI / 2;
+    trophyNeonMesh.position.set(-4.965, 3.62, -0.55);
+    g.add(trophyNeonMesh);
+    // placa oscura detrás del neón, para que resalte sobre la pared lila
+    box(g, 0.03, 0.66, 2.05, '#2A1F3D', -4.985, 3.62, -0.55);
+
+    // tres cuadros entre el café y la puerta, debajo del reloj y el calendario (se ven desde la cámara inicial);
+    // si hay más campañas, quedan las tres últimas
+    var TROPHY_SLOTS = [
+      [1.55, -1.25],
+      [1.55, -0.55],
+      [1.55, 0.15]
+    ]; // [y, z]
+    var trophyG = new T.Group();
+    g.add(trophyG);
+    var trophyList = []; // { rec, g, pop }
+    var trophyCount = 0;
+    function drawTrophy(c, rec) {
+      var W = 256,
+        H = 300;
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = '#2A1F3D';
+      c.fillRect(0, 0, W, H);
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      if (!rec) {
+        // cuadro vacío: invita a lanzar la primera campaña
+        c.setLineDash([12, 10]);
+        c.strokeStyle = 'rgba(255,179,236,0.7)';
+        c.lineWidth = 5;
+        c.strokeRect(14, 14, W - 28, H - 28);
+        c.setLineDash([]);
+        c.fillStyle = '#FFB3EC';
+        c.font = '500 30px ' + FONT;
+        c.fillText('Aquí colgarán', W / 2, H / 2 - 22);
+        c.fillText('tus campañas', W / 2, H / 2 + 20);
+        return;
+      }
+      var goal = rec.success >= rec.goal;
+      var accent = goal ? '#5EE7C0' : '#C9A6FF';
+      c.strokeStyle = accent;
+      c.lineWidth = 8;
+      c.strokeRect(8, 8, W - 16, H - 16);
+      c.fillStyle = '#FFFFFF';
+      c.font = '600 32px ' + FONT;
+      c.fillText('Campaña ' + rec.n, W / 2, 46);
+      c.fillStyle = '#C9B8E8';
+      c.font = '500 22px ' + FONT;
+      c.fillText(rec.which === 'tomorrow' ? 'con tus cambios' : 'la primera', W / 2, 78);
+      c.fillStyle = accent;
+      c.font = '600 72px ' + FONT;
+      c.fillText(rec.success + '/' + rec.goal, W / 2, 140);
+      c.fillStyle = '#E9DDFB';
+      c.font = '500 22px ' + FONT;
+      c.fillText('aceptaciones', W / 2, 188);
+      // barra de avance hacia la meta
+      rr(c, 30, 210, W - 60, 16, 8);
+      c.fillStyle = '#463863';
+      c.fill();
+      rr(c, 30, 210, Math.max(16, (W - 60) * Math.min(1, rec.success / rec.goal)), 16, 8);
+      c.fillStyle = accent;
+      c.fill();
+      c.fillStyle = goal ? '#5EE7C0' : '#C9B8E8';
+      c.font = '600 24px ' + FONT;
+      c.fillText(goal ? '⭐ ¡Meta cumplida!' : rec.applied ? rec.applied + (rec.applied === 1 ? ' cambio' : ' cambios') : 'sin cambios', W / 2, 258);
+    }
+    function makeFrame(rec, slot) {
+      var fg = new T.Group();
+      var s = TROPHY_SLOTS[slot];
+      fg.position.set(-4.96, s[0], s[1]);
+      var frame = box(fg, 0.05, 0.74, 0.64, '#1E1729', 0, 0, 0);
+      var t = canvasTex(256, 300);
+      drawTrophy(t.ctx, rec);
+      t.tex.needsUpdate = true;
+      var pic = new T.Mesh(new T.PlaneGeometry(0.56, 0.66), new T.MeshBasicMaterial({ map: t.tex }));
+      pic.rotation.y = Math.PI / 2;
+      pic.position.x = 0.03;
+      fg.add(pic);
+      frame.userData.trophy = pic.userData.trophy = rec || { empty: true };
+      trophyG.add(fg);
+      return fg;
+    }
+    var placeholder = makeFrame(null, 0);
+    O.trophies = {
+      pickables: [trophyG],
+      // rec: { which, success, goal, applied }
+      add: function (rec) {
+        trophyCount++;
+        rec.n = trophyCount;
+        if (trophyList.length >= TROPHY_SLOTS.length) {
+          var old = trophyList.shift();
+          trophyG.remove(old.g);
+        }
+        trophyList.push({ rec: rec, g: null, pop: 0 });
+        // se vuelven a colgar en orden: el más antiguo arriba a la izquierda
+        trophyList.forEach(function (tr, i) {
+          if (tr.g) trophyG.remove(tr.g);
+          tr.g = makeFrame(tr.rec, i);
+        });
+        trophyList[trophyList.length - 1].pop = 1;
+        placeholder.visible = false;
+      },
+      clear: function () {
+        trophyList.forEach(function (tr) {
+          trophyG.remove(tr.g);
+        });
+        trophyList = [];
+        trophyCount = 0;
+        placeholder.visible = true;
+      },
+      update: function (dt) {
+        trophyList.forEach(function (tr) {
+          if (tr.pop > 0) {
+            tr.pop = Math.max(0, tr.pop - dt * 1.6);
+            var k = 1 - tr.pop;
+            tr.g.scale.setScalar(k < 1 ? 0.3 + 0.7 * k + Math.sin(k * Math.PI) * 0.25 : 1);
+          }
+        });
+      }
+    };
+
     // ------------------------------------------------------------ puntos de interés para el botcito
     O.points = {
       chair: [-1.4, -2.4],
@@ -483,6 +808,8 @@
       lamp: [5.3, -2.95],
       bedside: [5.5, -2.45],
       bed: { x: 6.7, y: 0.92, z: -2.1 },
+      bedFront: [6.7, -1.2], // al pie de la cama, en el piso
+      bedSeat: [6.7, -1.85], // sentado en el borde del pie de la cama, mirando a la cámara
       party: [-2.6, 0.9],
       sideX: 5.0, // pasillo entre los tubos y la cama, hacia el gato y la planta
       bedCorner: [5.0, -1.4], // frente a la esquina de la cama, para pasar de atrás al pasillo sin chocar
@@ -510,6 +837,7 @@
       c.fillStyle = '#25243A';
       c.fillText(name, 180, 64);
       plaque.tex.needsUpdate = true;
+      drawNeon(name);
     };
 
     O.setCompany = function (company, img) {
@@ -560,11 +888,26 @@
     // ------------------------------------------------------------ día y noche
     var lastSky = 0.12;
     O.day = 0.12;
+    O.room = 0; // luz del cuarto (0 apagada, 1 prendida); solo se nota de noche
+    O.setRoomLight = function (k) {
+      O.room = k;
+    };
     O.setDaylight = function (v) {
       O.day = v;
-      O.hemi.intensity = 0.32 + 0.3 * v;
-      O.sun.intensity = 0.05 + 0.55 * v;
+      var night = 1 - v;
+      // de día, más claro, para distinguir bien el color de cada bolita
+      O.hemi.intensity = 0.34 + 0.5 * v + 0.55 * O.room * night;
+      O.sun.intensity = 0.05 + 0.7 * v;
+      if (O.ceilLight) O.ceilLight.intensity = 0.9 * O.room * night;
       O.sun.color.set(lerpHex('#9FB0FF', '#FFF3DC', v));
+      if (washes) {
+        washes[0].opacity = 0.55 + 0.4 * (1 - v);
+        washes[1].opacity = 0.4 + 0.35 * (1 - v);
+        washes[2].opacity = 0.35 + 0.3 * (1 - v);
+        if (trophyNeonMat) trophyNeonMat.opacity = 0.7 + 0.3 * (1 - v);
+        O.neonLights[0].intensity = O.neonLights[1].intensity = 0.5 + 0.7 * (1 - v);
+        O.neonLights[2].intensity = 0.35 + 0.5 * (1 - v);
+      }
       if (Math.abs(v - lastSky) > 0.012) {
         lastSky = v;
         drawSky(v);
@@ -579,6 +922,7 @@
     // ------------------------------------------------------------ animación del ambiente
     O.update = function (t, dt) {
       dt = Math.min(dt || 0.016, 0.1);
+      O.trophies.update(dt);
       // gato
       var tg = catMode === 'eat' ? EAT : REST;
       var dx = tg.x - cat.position.x,

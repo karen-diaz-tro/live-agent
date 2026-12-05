@@ -50,6 +50,11 @@
     day: 0.12,
     dayTarget: 0.12,
     status: 'sleeping',
+    light: false, // luz del cuarto
+    roomK: 0,
+    bedSeat: false, // sentado en la cama (tiempo libre)
+    restT: 0,
+    restI: 0,
     faceUntil: 0,
     faceTemp: null,
     simTime: 0,
@@ -336,8 +341,28 @@
     var r = el.getBoundingClientRect();
     nd.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
     rc.setFromCamera(nd, camera);
-    var hits = rc.intersectObjects([bot.root, office.dashMesh, office.board.pivot].concat(funnel.pickables, decisions.pickables), true);
+    var hits = rc.intersectObjects([bot.root, office.dashMesh, office.board.pivot, office.lightSwitch.pick].concat(funnel.pickables, decisions.pickables, office.trophies.pickables), true);
     if (!hits.length) return;
+    if (hits[0].object.userData.lightSwitch) {
+      toggleLight();
+      return;
+    }
+    // un cuadro del muro de logros: el botcito lo cuenta
+    var tr = hits[0].object.userData.trophy;
+    if (tr) {
+      if (tr.empty) say(C.say.trophyEmpty, 3.2);
+      else
+        say(
+          fmt(tr.success >= tr.goal ? C.say.trophyGoal : C.say.trophy, {
+            n: tr.n,
+            success: tr.success,
+            goal: tr.goal,
+            changes: tr.applied ? tr.applied + (tr.applied === 1 ? ' cambio' : ' cambios') : 'sin cambios'
+          }),
+          4
+        );
+      return;
+    }
     if (hits[0].object.userData.key) {
       openLights(hits[0].object.userData.key);
       return;
@@ -421,9 +446,12 @@
     lightsFilter = null;
   var LEGEND = [
     ['Aceptó el plan', C.colors.success],
-    ['Buzón de voz', C.colors.voicemail],
     ['No contestó', C.colors.noAnswer],
-    ['Contestó y no aceptó', C.colors.answered],
+    ['Buzón de voz', C.colors.voicemail],
+    ['No es titular', C.colors.notHolder],
+    ['Llamada cortada', C.colors.cut],
+    ['Volver a llamar', C.colors.callback],
+    ['No interesado', C.colors.notInterested],
     ['En curso', C.colors.talking],
     ['Aún no se marca', '#2A2940']
   ];
@@ -460,7 +488,7 @@
         var st = camp.lightState(i);
         if (st === 1) hex = C.colors.ringing;
         else if (st === 2) hex = C.colors.talking;
-        else if (st === 3) hex = c.o === 'success' ? C.colors.success : c.o === 'voicemail' ? C.colors.voicemail : c.o === 'noAnswer' ? C.colors.noAnswer : C.colors.answered;
+        else if (st === 3) hex = C.colors[c.o] || C.colors.answered;
         // abierto desde un tubo: solo se destacan las llamadas de ese resultado
         if (lightsFilter && !(st === 3 && c.o === lightsFilter)) a = 0.16;
       } else if (lightsFilter) a = 0.16;
@@ -1144,12 +1172,14 @@
     );
   }
 
-  // el botcito va a dormir. Si el día terminó, apaga la lámpara antes de acostarse.
+  // Terminó la campaña: cae la noche, pero la luz del cuarto queda prendida para revisar los tubos.
+  // El botcito se sienta en la cama a disfrutar su tiempo libre y pide que le apaguen la luz.
   function seqBedtime() {
     var p = office.points;
     push(
       Do(function () {
         S.dayTarget = 0.1;
+        S.light = true;
         office.setLamp(true);
         bot.headset = false;
         bot.face = 'cansado';
@@ -1166,36 +1196,123 @@
         setStatus('walking');
       })
     );
-    push(Move([[p.lamp[0], p.chair[1]], p.lamp], 2.4));
+    push(Move([[p.sideX, p.chair[1]], [p.sideX, p.bedFront[1]], p.bedFront], 2.4));
+    push(SitOnBed());
     push(
       Do(function () {
-        targetYaw = 0;
-        bot.arms = 'lamp';
-        bot.face = 'concentrado';
-      })
-    );
-    push(Wait(0.9));
-    push(
-      Do(function () {
-        office.setLamp(false);
-      })
-    );
-    push(Wait(0.6));
-    push(
-      Do(function () {
-        bot.arms = 'down';
-        bot.face = 'cansado';
-      })
-    );
-    push(Move([p.bedside], 2));
-    push(GoToBed());
-    push(
-      Do(function () {
-        bot.face = 'dormido';
-        setStatus('sleeping');
+        S.bedSeat = true;
+        bot.face = 'sonriente';
+        setStatus('resting');
+        S.restI = 0;
+        S.restT = 7; // primero se lee lo que dijo al terminar
         finishDay();
       })
     );
+  }
+
+  // sentarse en el borde del pie de la cama (desde el piso, frente a la cama)
+  function SitOnBed() {
+    var seat = office.points.bedSeat;
+    var f, s0;
+    return Tween(
+      0.9,
+      function (p) {
+        bot.root.position.x = lerp(f.x, seat[0], p);
+        bot.root.position.z = lerp(f.z, seat[1], p);
+        bot.root.position.y = lerp(f.y, 0.52, p) + Math.sin(p * Math.PI) * 0.12;
+        bot.sit = lerp(s0, 1, p);
+      },
+      function () {
+        f = bot.root.position.clone();
+        s0 = bot.sit;
+        targetYaw = 0;
+      }
+    );
+  }
+  // de sentado en la cama a acostado (al apagar la luz)
+  function LieDown() {
+    var f, s0;
+    return Tween(
+      1.2,
+      function (p) {
+        bot.root.position.x = lerp(f.x, BED.x, p);
+        bot.root.position.z = lerp(f.z, BED.z, p);
+        bot.root.position.y = lerp(f.y, BED.y, p) + Math.sin(p * Math.PI) * 0.15;
+        bot.sit = lerp(s0, 0, p);
+        bot.lie = p;
+      },
+      function () {
+        f = bot.root.position.clone();
+        s0 = bot.sit;
+        targetYaw = 0;
+      }
+    );
+  }
+  // de acostado a sentado en la cama (al prender la luz)
+  function SitUpInBed() {
+    var seat = office.points.bedSeat;
+    return Tween(
+      1.1,
+      function (p) {
+        bot.root.position.x = lerp(BED.x, seat[0], p);
+        bot.root.position.z = lerp(BED.z, seat[1], p);
+        bot.root.position.y = lerp(BED.y, 0.52, p) + Math.sin(p * Math.PI) * 0.15;
+        bot.sit = p;
+        bot.lie = 1 - p;
+      },
+      function () {
+        targetYaw = 0;
+      }
+    );
+  }
+
+  // el interruptor de la pared: apaga o prende la luz del cuarto
+  function toggleLight() {
+    if (S.phase === 'running' || S.phase === 'running-wake') {
+      say(C.say.lightsBusy, 2.6);
+      return;
+    }
+    S.light = !S.light;
+    office.setLamp(S.light);
+    if (!S.light) {
+      // con la luz apagada, se acuesta a dormir
+      if (S.bedSeat) {
+        clearQ();
+        S.bedSeat = false;
+        push(
+          Do(function () {
+            bot.face = 'cansado';
+            bot.arms = 'wave';
+            say(C.say.lightsOff, 2.4);
+          })
+        );
+        push(Wait(0.9));
+        push(
+          Do(function () {
+            bot.arms = 'down';
+          })
+        );
+        push(LieDown());
+        push(
+          Do(function () {
+            bot.face = 'dormido';
+            setStatus('sleeping');
+          })
+        );
+      }
+    } else if (bot.lie > 0.5 && !cur && Q.length === 0) {
+      // prendieron la luz: se despierta y se sienta en la cama
+      push(SitUpInBed());
+      push(
+        Do(function () {
+          S.bedSeat = true;
+          bot.face = 'sonriente';
+          setStatus('resting');
+          say(S.phase === 'idle' ? C.say.lightsOnIdle : C.say.lightsOnDone, 3.5);
+          S.restT = 7;
+        })
+      );
+    }
   }
 
   function seqParty() {
@@ -1364,21 +1481,23 @@
   function finishDay() {
     S.phase = 'done';
     S.lastStats = S.camp.stats;
+    // cuelga el cuadro de esta campaña en el muro de logros
+    office.trophies.add({
+      which: S.which,
+      success: S.camp.stats.success,
+      goal: C.goal,
+      applied: S.which === 'tomorrow' ? (S.forceApplied || S.applied || []).length : 0
+    });
     setButtons();
     drawDash();
     if (S.which === 'tomorrow') openSummary();
   }
 
   // luces del tablero
-  var HEX = {
-    idle: 0x2a2940,
-    success: parseInt(C.colors.success.slice(1), 16),
-    voicemail: parseInt(C.colors.voicemail.slice(1), 16),
-    noAnswer: parseInt(C.colors.noAnswer.slice(1), 16),
-    answered: parseInt(C.colors.answered.slice(1), 16),
-    ringing: parseInt(C.colors.ringing.slice(1), 16),
-    talking: parseInt(C.colors.talking.slice(1), 16)
-  };
+  var HEX = { idle: 0x2a2940 };
+  Object.keys(C.colors).forEach(function (k) {
+    HEX[k] = parseInt(C.colors[k].slice(1), 16);
+  });
   function updateLights() {
     var camp = S.camp;
     if (!camp) return;
@@ -1394,7 +1513,7 @@
       } else if (st === 2) {
         office.board.set(i, HEX.talking, 0.7 + 0.3 * Math.sin(real * 3 + i));
       } else {
-        var hex = c.o === 'success' ? HEX.success : c.o === 'voicemail' ? HEX.voicemail : c.o === 'noAnswer' ? HEX.noAnswer : HEX.answered;
+        var hex = HEX[c.o] !== undefined ? HEX[c.o] : HEX.answered;
         var since = (u - (c.answered ? c.end : c.connect)) * camp.duration;
         office.board.set(i, hex, since < 0.5 ? 1 : 0.62);
       }
@@ -1700,6 +1819,13 @@
     groupLbls[k] = sp;
   });
 
+  // botón sobre el interruptor de la luz: se ve cuando no hay campaña corriendo
+  var swLbl = el_('button', 'swLbl', '');
+  swLbl.type = 'button';
+  swLbl.addEventListener('click', toggleLight);
+  markersEl.appendChild(swLbl);
+  var swLast = '';
+
   var markers = []; // { id, tube, el, slot }
   function addMarker(s) {
     if (!s.tube) return;
@@ -1796,6 +1922,17 @@
     Object.keys(groupLbls).forEach(function (k) {
       place(groupLbls[k], funnel.groupAnchor(k, anchorV), 22);
     });
+    var busy = S.phase === 'running' || S.phase === 'running-wake';
+    swLbl.hidden = busy;
+    if (!busy) {
+      var swTxt = S.light ? '💡 Apagar la luz' : '💡 Prender la luz';
+      if (swTxt !== swLast) {
+        swLast = swTxt;
+        swLbl.textContent = swTxt;
+      }
+      swLbl.classList.toggle('pulse', S.bedSeat && S.light);
+      place(swLbl, office.lightSwitch.pos, -6);
+    }
     markers.forEach(function (m) {
       // más alto en los tubos impares (igual que sus números), para que marcadores vecinos no se encimen
       funnel.anchor(m.tube, anchorV, 0.3 + m.slot * 0.28);
@@ -1995,7 +2132,10 @@
     if (which === 'today') showNotice(C.notices.today, 9);
     // desde la cama o desde donde esté, el botcito arranca su día
     clearQ();
+    bubble.classList.remove('on'); // ya no está en su tiempo libre
     S.phase = 'running-wake';
+    var wasOnBed = S.bedSeat; // sentado en la cama: primero se levanta y se baja
+    S.bedSeat = false;
     S.camp = null;
     S.hlId = null;
     funnel.load(null);
@@ -2003,8 +2143,13 @@
     resetDashboard();
     bSim.disabled = true;
     bNext.disabled = true;
+    S.light = true;
     if (bot.lie > 0.5) seqWake();
     else {
+      if (wasOnBed) {
+        push(StandUpIf());
+        push(Move([office.points.bedFront, [office.points.sideX, office.points.chair[1]]], 2.2));
+      }
       push(
         Do(function () {
           S.dayTarget = 1;
@@ -2069,6 +2214,9 @@
     S.dayTarget = 0.12;
     S.day = 0.12;
     S.faceTemp = null;
+    S.light = false;
+    S.bedSeat = false;
+    office.trophies.clear();
     office.setLamp(false);
     office.deskCup.visible = false;
     office.board.reset();
@@ -2202,11 +2350,11 @@
       push(
         Do(function () {
           bot.arms = 'down';
-          bot.face = 'dormido';
+          bot.face = S.bedSeat ? 'sonriente' : 'dormido';
         })
       );
     } else if (S.phase === 'done') {
-      say(C.say.asleep, 2);
+      say(S.bedSeat ? C.say.rest[S.restI++ % C.say.rest.length] : C.say.asleep, 3);
     }
   }
 
@@ -2229,13 +2377,27 @@
     var dt = rdt * S.speed;
     S.simTime += dt;
 
-    // día y noche
+    // día y noche, y la luz del cuarto (se prende y se apaga rápido, no depende de la velocidad)
     S.day += (S.dayTarget - S.day) * (1 - Math.exp(-dt * 0.9));
+    S.roomK += ((S.light ? 1 : 0) - S.roomK) * (1 - Math.exp(-rdt * 7));
+    office.setRoomLight(S.roomK);
     office.setDaylight(S.day);
+    // el halo del interruptor brilla cuando el botcito espera que le apaguen (o prendan) la luz
+    var swHint = S.phase === 'running' || S.phase === 'running-wake' ? 0 : S.bedSeat && S.light ? 0.55 + 0.35 * Math.sin(t * 3) : 0.35;
+    office.lightSwitch.set(S.light, swHint);
+    // tiempo libre: sentado en la cama con la luz prendida, va diciendo sus frases
+    if (S.bedSeat && S.light && S.phase === 'done' && !cur && Q.length === 0) {
+      S.restT -= rdt;
+      if (S.restT <= 0) {
+        say(C.say.rest[S.restI++ % C.say.rest.length], 4.5);
+        S.restT = 7.5;
+      }
+    }
     if (Math.abs(S.day - lastSky) > 0.01) {
       lastSky = S.day;
-      stage.style.setProperty('--sky1', lerpHex('#2B2A52', '#F6F4FD', S.day));
-      stage.style.setProperty('--sky2', lerpHex('#12112A', '#DCE2F7', S.day));
+      // fondo oscuro siempre (ambiente neón); de día, un poco más claro
+      stage.style.setProperty('--sky1', lerpHex('#221A30', '#3A2D4E', S.day));
+      stage.style.setProperty('--sky2', lerpHex('#0C0912', '#1A1326', S.day));
     }
 
     // guion y campaña
@@ -2390,6 +2552,13 @@
     }
     // &saltar=60 adelanta 60 segundos de demo (con &vel=2, equivalen a 120 s de campaña)
     if (qp.get('saltar')) fastForward(parseFloat(qp.get('saltar')) || 0);
+    // &interruptor=1 toca el interruptor de la luz (después de saltar) y deja pasar 3 s
+    if (qp.get('interruptor')) {
+      for (var ti = 0; ti < (parseInt(qp.get('interruptor'), 10) || 1); ti++) {
+        toggleLight();
+        fastForward(3);
+      }
+    }
   } catch (e) {
     console.error(e);
   }

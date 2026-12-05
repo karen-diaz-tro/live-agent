@@ -16,7 +16,7 @@ Three.js y la tipografía vienen dentro de la carpeta.
 2. **Personalizar.** Cambia el nombre, el color del botcito, el nombre de la empresa y el logo. Todo cambia en vivo.
 3. **Simular campaña.** El botcito se despierta, se sienta y la campaña de 400 llamadas corre sola: se encienden las lucecitas de la mini tablet del escritorio y el dashboard de la pared sube en vivo.
    Mientras trabaja se levanta a hacer su día a día: le sirve comida al gato y lo acaricia, toma café, hace una pausa activa con pesas y sentadillas, y riega la plantita.
-4. **El muro de resultados.** Al costado derecho del escritorio, a su misma altura, hay una fila recta de tubos de vidrio, paralela a la pared del fondo y bien separados: ningún tubo tapa a otro ni al escritorio, y el gimnasio sigue en su lugar. La sala está ordenada por zonas: café y escritorio al fondo con el logo, el tablero de meta y el dashboard en la pared, gimnasio adelante a la izquierda, los tubos al centro, y la cama, la planta y el rincón del gato a la derecha. Cada llamada que termina sale de la tablet como una bolita y cae en el tubo de su resultado: una bolita es una llamada. Así se ve de un vistazo dónde se pierden las llamadas (sin contacto: no contestó, buzón; contestaron: no es titular, cortada, volver a llamar, no interesado). Las aceptaciones van a un tablero de meta, colgado en la pared del fondo, con un hueco por cada una de las 24: se ve cuántos faltan. Toca un tubo o su número para ver esas llamadas en la tablet.
+4. **El muro de resultados.** Al costado derecho del escritorio, a su misma altura, hay una fila recta de tubos de vidrio, paralela a la pared del fondo y bien separados: ningún tubo tapa a otro ni al escritorio, y el gimnasio sigue en su lugar. La sala está ordenada por zonas: café y escritorio al fondo con el logo, el tablero de meta y el dashboard en la pared, gimnasio adelante a la izquierda, los tubos al centro, y la cama, la planta y el rincón del gato a la derecha. Cada llamada que termina sale de la tablet como una bolita y cae en el tubo de su resultado: una bolita es una llamada, y cada resultado tiene su color (el mismo en la tablet): gris no contestó, naranja buzón, violeta no es titular, rojo cortada, azul volver a llamar, rosado no interesado y verde aceptó. Así se ve de un vistazo dónde se pierden las llamadas (sin contacto: no contestó, buzón; contestaron: no es titular, cortada, volver a llamar, no interesado). Las aceptaciones van a un tablero de meta, colgado en la pared del fondo, con un hueco por cada una de las 24: se ve cuántos faltan. Toca un tubo o su número para ver esas llamadas en la tablet.
    En la campaña de mañana, un anillo lila en cada tubo marca la altura que tuvo hoy, y el tablero dice cuántas hubo ayer.
 5. **Impacto.** Además de las llamadas, el dashboard muestra cuatro métricas simples (quiénes contestan, quiénes aceptan, pendientes de recontactar y el motivo principal de «no») y cuántas horas habría tomado a un agente humano. En la campaña de mañana se comparan con las de hoy.
 6. **Haz clic** en el botcito para que cuente cómo va la campaña, y en el dashboard para verlo en grande.
@@ -24,8 +24,10 @@ Three.js y la tipografía vienen dentro de la carpeta.
    El «!» y la tarjeta están enlazados: toca el «!» para ir a su sugerencia, o pasa el mouse por la tarjeta para ver brillar su evidencia en el muro. Al aplicarla, el «!» pasa a ✓.
    Las sugerencias no tienen hora fija: cada una tiene una regla (`detect` en `js/config.js`) que mira las cifras en vivo, solo cuenta llamadas ya resueltas y pide un mínimo de casos antes de opinar. Si llegan varias juntas, entran de a una. Si se aplica «Lanzar en la tarde», la campaña de mañana sale a las 2:00 p. m. y los buzones dejan de amontonarse al inicio.
    **La oficina recuerda tus decisiones.** Cada sugerencia que aplicas deja un objeto en la sala en ese momento, y sigue ahí en la próxima campaña: una nota «Próxima campaña: 2 p. m.» en el reloj de pared (que siempre marca la hora de la campaña), notas en la libreta del guion del escritorio (amarilla para el precio, rosa para la insistencia), una caja «Base nueva» en el mesón del café, el día marcado en el calendario y el router, que antes parpadeaba en ámbar y destellaba en rojo con cada llamada cortada, en verde fijo. Toca un objeto para ver su sugerencia.
-8. Al terminar, cae la noche, el botcito apaga la lámpara y se va a dormir.
+8. Al terminar, cae la noche pero la luz del cuarto queda prendida, para revisar los tubos con calma. El botcito se sienta en la cama a disfrutar su tiempo libre y va diciendo frases («¡Ya terminé mi trabajo!», «Mañana es un día duro… ¿me apagas la luz?»). En la pared de la puerta hay un interruptor con un halo rosado (y el botón «💡 Apagar la luz»): al tocarlo se apaga la luz y el botcito se acuesta a dormir. Si la vuelves a prender, se sienta otra vez. Antes de la campaña también sirve: prende la luz y el botcito despierta.
 9. **Lanzar la próxima campaña con tus cambios.** Es la misma campaña, pero mejora solo en lo que aplicaste. El dashboard muestra una línea tenue con la campaña anterior. Si llegas a la meta, hay fiesta. Al final aparece el resumen «Antes vs. Ahora», que explica qué logró cada decisión.
+
+**Muro de logros.** En la pared de la puerta, debajo del reloj y el calendario, cada campaña terminada cuelga un cuadro: «Campaña 1 · 16/24 aceptaciones», «Campaña 2 · 28/24 ⭐ ¡Meta cumplida!», con cuántos cambios se aplicaron. Quedan los tres últimos. Arriba, un neón rosado con unos audífonos, una onda de voz y la palabra «Logros». Toca un cuadro y el botcito lo cuenta.
 
 «Reiniciar demo» lo devuelve todo al principio y conserva el nombre, el color y el logo. «1x / 2x» cambia la velocidad.
 
@@ -79,12 +81,15 @@ fonts/            Fredoka (licencia OFL, incluida)
 
 Todo el 3D se dibuja desde cero con formas básicas. No hay modelos ni imágenes descargados.
 
+Ambientación neón: pared del fondo oscura y pared lateral lila, luces moradas que bañan las paredes desde arriba, un letrero de neón con el nombre del empleado digital (cambia en «Personalizar»), el escritorio con borde cian y alfombras a cuadros. Los neones brillan más de noche. Los brillos son texturas dibujadas en el momento, sin efectos de posproceso.
+
 ## Atajos de prueba
 
 Se agregan a la dirección de `index.html` y sirven para revisar o grabar la demo sin esperar:
 
 - `?auto=hoy` lanza la campaña de hoy sola. `&vel=2` la acelera.
 - `?auto=manana` corre la de hoy, aplica todas las sugerencias y lanza la de mañana (`&aplicar=precio,horario` aplica solo esas).
+- `&interruptor=1` toca el interruptor de la luz después de saltar (`=2` lo toca dos veces).
 - `&saltar=40` adelanta 40 segundos de demo. `&dist=10` acerca la cámara (de 4 a 30), `&giro=1.2` la gira (de 0,08 a 1,5) y `&mover=300,0` la arrastra de lado esos pixeles.
 
 Ejemplo: `index.html?auto=hoy&vel=2&saltar=36` deja la campaña de hoy a mitad de camino.

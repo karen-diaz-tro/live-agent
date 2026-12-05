@@ -511,13 +511,18 @@
     },
 
     // Colores de las lucecitas y del dashboard
+    // Cada resultado tiene su color: el mismo en los tubos, la tablet y el tablero ampliado.
     colors: {
-      success: '#2FD98C',
-      voicemail: '#F2C230',
-      noAnswer: '#8B8FA8',
-      answered: '#9B8CFF', // contestó, pero no aceptó
+      success: '#2FD98C', // verde
+      noAnswer: '#8B8FA8', // gris
+      voicemail: '#FF8A3D', // naranja
+      notHolder: '#B57BFF', // violeta
+      cut: '#FF4D6D', // rojo
+      callback: '#3D9BFF', // azul
+      notInterested: '#FF6FB5', // rosado
+      answered: '#9B8CFF', // contestó, pero no aceptó (resumen)
       ringing: '#BFE3FF',
-      talking: '#6FD0FF'
+      talking: '#FFFFFF'
     },
 
     // Colores del botcito: [nombre, hex]
@@ -538,7 +543,8 @@
       cat: ['Cuidando al gato', '#F0A25C'],
       gym: ['Pausa activa', '#F29EB8'],
       plant: ['Regando la planta', '#4CBF8A'],
-      done: ['Campaña terminada', '#8B7DFF']
+      done: ['Campaña terminada', '#8B7DFF'],
+      resting: ['Tiempo libre', '#B57BFF']
     },
 
     // Frases del botcito
@@ -560,7 +566,24 @@
       endPartial: 'Mejoramos: pasamos de {before} a {after} aceptaciones.',
       endNoGain: 'Las aceptaciones no subieron: antes {before}, ahora {after}.',
       progress: 'Llevo {dialed} de {total} llamadas y {success} éxitos.',
-      asleep: 'Zzz…'
+      asleep: 'Zzz…',
+      // sentado en la cama, con la luz prendida, cuando terminó la campaña (van rotando)
+      rest: [
+        '¡Ya terminé mi trabajo por hoy!',
+        'Mientras la luz esté prendida, puedes revisar los tubos: cada bolita es una llamada.',
+        'Es mi tiempo libre 😌',
+        'Mañana es un día duro… ¿me apagas la luz?',
+        'El interruptor está en la pared, junto a la puerta 💡',
+        'Toca un tubo para ver esas llamadas en la tablet.'
+      ],
+      lightsOff: '¡Buenas noches! 💤',
+      lightsOnDone: '¡Ay, la luz! Ya estaba soñando con llamadas…',
+      lightsOnIdle: '¡Hola! Cuando quieras, toca «Simular campaña» y empiezo.',
+      lightsBusy: 'Estoy trabajando: la luz se queda prendida.',
+      // muro de logros
+      trophy: 'Campaña {n}: {success} de {goal} aceptaciones, {changes}.',
+      trophyGoal: 'Campaña {n}: ¡{success} de {goal}! Meta cumplida, {changes}.',
+      trophyEmpty: 'Aquí colgaré un cuadro por cada campaña que terminemos.'
     },
 
     notices: {

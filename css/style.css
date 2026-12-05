@@ -81,7 +81,7 @@ button, input { font: inherit; color: inherit; }
 .tubeLbl:hover, .tubeLbl:focus-visible { z-index: 2; }
 .tubeLbl:hover .nm, .tubeLbl:focus-visible .nm, .tubeLbl:hover .prev, .tubeLbl:focus-visible .prev { display: block; }
 .tubeLbl.goal { border-color: #2FBF8A; }
-.tubeLbl.hl { border: 2px solid #F2C230; }
+.tubeLbl.hl { border: 2px solid #FF6FD8; box-shadow: 0 0 8px rgba(255, 111, 216, 0.7); }
 .grpLbl {
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
   color: var(--ink2); background: var(--card); border-radius: 999px; padding: 1px 10px; opacity: 0.92;
@@ -90,14 +90,25 @@ button, input { font: inherit; color: inherit; }
   pointer-events: auto; cursor: pointer; width: 26px; height: 26px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; padding: 0;
   font-size: 0.95rem; font-weight: 700; line-height: 1;
-  background: #F2C230; color: #2A2410; border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  /* neón, a juego con la sala: fondo oscuro, borde y signo rosados con brillo */
+  background: #2A1F3D; color: #FFB3EC; border: 2px solid #FF6FD8;
+  box-shadow: 0 0 10px rgba(255, 111, 216, 0.75), 0 2px 8px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 0 6px rgba(255, 111, 216, 0.9);
 }
-.mk.ok { background: var(--accent-bg); color: var(--accent-ink); }
-.mk.hl { box-shadow: 0 0 0 4px rgba(242, 194, 48, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3); }
+.mk.ok { background: #1E3A33; color: #7CF5D0; border-color: #5EE7C0; box-shadow: 0 0 10px rgba(94, 231, 192, 0.7), 0 2px 8px rgba(0, 0, 0, 0.35); text-shadow: 0 0 6px rgba(94, 231, 192, 0.9); }
+.mk.hl { box-shadow: 0 0 0 4px rgba(255, 111, 216, 0.45), 0 0 18px rgba(255, 111, 216, 0.9); }
+/* botón sobre el interruptor de la luz */
+.swLbl {
+  position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer;
+  padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+  background: #2A1F3D; color: #FFE7F8; border: 2px solid #FF6FD8; box-shadow: 0 0 10px rgba(255, 111, 216, 0.6);
+}
+.swLbl.pulse { animation: swPulse 1.6s ease-in-out infinite; }
+@keyframes swPulse { 0%, 100% { box-shadow: 0 0 6px rgba(255, 111, 216, 0.5); } 50% { box-shadow: 0 0 18px rgba(255, 111, 216, 1); } }
+@media (prefers-reduced-motion: reduce) { .swLbl.pulse { animation: none; } }
 .sug.flash { animation: sugFlash 1.6s ease-out; }
-@keyframes sugFlash { 0%, 40% { box-shadow: 0 0 0 3px #F2C230; } 100% { box-shadow: 0 0 0 0 transparent; } }
-@media (prefers-reduced-motion: reduce) { .sug.flash { animation: none; box-shadow: 0 0 0 3px #F2C230; } }
+@keyframes sugFlash { 0%, 40% { box-shadow: 0 0 0 3px #FF6FD8; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .sug.flash { animation: none; box-shadow: 0 0 0 3px #FF6FD8; } }
 
 /* barra superior */
 .top {
