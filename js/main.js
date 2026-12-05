@@ -500,7 +500,7 @@
   // ---- diálogos (dashboard ampliado y resumen): guardan el foco al abrir y lo devuelven al cerrar
   var lastFocus = null;
   function openDialogs() {
-    return [$('call'), $('lights'), $('zoom'), $('summary')].filter(function (d) {
+    return [$('call'), $('guion'), $('lights'), $('zoom'), $('summary')].filter(function (d) {
       return !d.hidden;
     });
   }
@@ -718,6 +718,253 @@
     if (e.target === callEl) closeCall();
   });
 
+  // ---- asesoría de Lía: guion de ventas con ramas, árbol animado y propuesta en Word
+  var guionEl = $('guion'),
+    gCv = $('gCanvas');
+  var G = { tone: 'formal', data: null, lay: null, dpr: 1, t0: 0, raf: 0, T: 0, sel: null, hover: null, timers: [] };
+  (function () {
+    var lg = $('gLegend');
+    Object.keys(OD.Guion.TYPES).forEach(function (k) {
+      var sp = el_('span');
+      var dot = el_('i');
+      dot.style.background = OD.Guion.TYPES[k].color;
+      sp.appendChild(dot);
+      sp.appendChild(document.createTextNode(OD.Guion.TYPES[k].name));
+      lg.appendChild(sp);
+    });
+    lg.appendChild(el_('span', 'gRefHint', '↪ atajo a un paso que ya está en el árbol'));
+  })();
+  Array.prototype.forEach.call(guionEl.querySelectorAll('.gTone'), function (b) {
+    b.addEventListener('click', function () {
+      setTone(b.dataset.tone);
+    });
+    // flechas dentro del grupo de tonos, como en un grupo de opciones
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      e.stopPropagation();
+      var next = G.tone === 'formal' ? 'cercano' : 'formal';
+      setTone(next);
+      guionEl.querySelector('.gTone[data-tone="' + next + '"]').focus();
+    });
+  });
+  function setTone(t) {
+    G.tone = t;
+    Array.prototype.forEach.call(guionEl.querySelectorAll('.gTone'), function (b) {
+      var on = b.dataset.tone === t;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+  // sugerencias que salieron en el panel: el guion las usa como evidencia
+  function seenSugs() {
+    return Array.prototype.map.call(sugList.children, function (li) {
+      return li.dataset.id;
+    });
+  }
+  function gShow(step) {
+    $('gForm').hidden = step !== 'form';
+    $('gWork').hidden = step !== 'work';
+    $('gResult').hidden = step !== 'result';
+    guionEl.querySelector('.guionCard').classList.toggle('wide', step === 'result');
+  }
+  function gClearTimers() {
+    G.timers.forEach(clearTimeout);
+    G.timers = [];
+    cancelAnimationFrame(G.raf);
+    G.raf = 0;
+  }
+  function openGuion() {
+    $('gSub').textContent = 'Asesoría de ' + custom.name + ' · Ventas';
+    $('gTitle').textContent = 'Guion con ramas';
+    $('gLead').textContent =
+      custom.name + ' estudia el objetivo de la campaña y lo que vio en las llamadas, y te arma un guion con caminos, objeciones y el vocabulario que conviene usar.';
+    var goal = $('gGoal');
+    goal.innerHTML = '';
+    var rows = [
+      ['Campaña', '«' + C.campaignName + '» · ' + custom.company],
+      ['Objetivo', 'Pasar al plan de 20 GB (el doble de gigas)'],
+      ['Precio', '$9.900 más al mes']
+    ];
+    var seen = seenSugs()
+      .map(function (id) {
+        var s = C.suggestions.filter(function (x) {
+          return x.id === id;
+        })[0];
+        return s && (id === 'precio' || id === 'insistencia' || id === 'recontacto') ? s.title : null;
+      })
+      .filter(Boolean);
+    if (seen.length) rows.push(['Lo que vio', seen.join(' · ')]);
+    rows.forEach(function (r) {
+      var d = el_('div');
+      d.appendChild(el_('span', '', r[0]));
+      d.appendChild(el_('b', '', r[1]));
+      goal.appendChild(d);
+    });
+    $('gCompany').value = custom.company;
+    setTone(G.tone);
+    gClearTimers();
+    gShow('form');
+    rememberFocus();
+    guionEl.hidden = false;
+    $('gCompany').focus();
+  }
+  function closeGuion() {
+    if (guionEl.hidden) return;
+    gClearTimers();
+    guionEl.hidden = true;
+    restoreFocus();
+  }
+  function buildGuion() {
+    var empresa = $('gCompany').value.trim() || custom.company;
+    G.data = OD.Guion.build({ bot: custom.name, empresa: empresa, tono: G.tone, seen: seenSugs(), campaign: C.campaignName });
+    $('gTitle').textContent = 'Guion para ' + empresa;
+    gShow('work');
+    // Lía se pone a analizar en la oficina (se ve detrás del diálogo translúcido)
+    tempFace('analizando', 3.2);
+    say('Déjame estudiar la campaña…', 2.6);
+    var lines = ['Estudio el objetivo de la campaña…', 'Reviso por qué dijeron que no…', 'Armo los caminos y las objeciones…'];
+    var gap = bot.reduceMotion ? 350 : 750;
+    lines.forEach(function (t, i) {
+      G.timers.push(
+        setTimeout(function () {
+          $('gStatus').textContent = t;
+        }, i * gap)
+      );
+    });
+    G.timers.push(
+      setTimeout(function () {
+        gShow('result');
+        startTree();
+        tempFace('sonriente', 2);
+        say('¡Listo! Toca cada paso para ver qué digo.', 3);
+        $('gDownload').focus();
+      }, lines.length * gap)
+    );
+  }
+  function startTree() {
+    G.lay = OD.Guion.layout();
+    G.dpr = Math.min(2, window.devicePixelRatio || 1);
+    gCv.width = Math.round(G.lay.W * G.dpr);
+    gCv.height = Math.round(G.lay.H * G.dpr);
+    G.sel = null;
+    G.hover = null;
+    renderDetail(null);
+    var total = OD.Guion.totalT(G.lay);
+    if (bot.reduceMotion) {
+      G.T = Infinity;
+      selectStep('N1');
+      return;
+    }
+    G.t0 = performance.now();
+    (function frame(now) {
+      G.T = ((now - G.t0) / 1000) * (total / 2.8);
+      if (G.T >= total) {
+        G.T = Infinity;
+        G.raf = 0;
+        selectStep('N1');
+        return;
+      }
+      drawTree();
+      G.raf = requestAnimationFrame(frame);
+    })(G.t0);
+  }
+  function drawTree() {
+    if (!G.lay) return;
+    var ctx = gCv.getContext('2d');
+    ctx.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
+    OD.Guion.draw(ctx, G.lay, { T: G.T, sel: G.sel, hover: G.hover });
+  }
+  function selectStep(id) {
+    G.sel = id;
+    drawTree();
+    renderDetail(id);
+  }
+  // detalle del paso elegido: la frase en el tono elegido, la alternativa y a dónde lleva cada respuesta
+  function renderDetail(id) {
+    var box = $('gDetail');
+    box.innerHTML = '';
+    if (!id || !G.data) {
+      box.appendChild(el_('p', 'gHint', 'Mira cómo crecen las ramas…'));
+      return;
+    }
+    var s = G.data.byId[id],
+      tp = OD.Guion.TYPES[s.type];
+    var head = el_('div', 'gdHead');
+    var dot = el_('i');
+    dot.style.background = tp.color;
+    head.appendChild(dot);
+    head.appendChild(el_('b', '', s.n + '. ' + s.title));
+    head.appendChild(el_('span', '', tp.name));
+    box.appendChild(head);
+    if (s.heard) box.appendChild(el_('p', 'gdHeard', 'Cuando el cliente dice ' + s.heard));
+    var q = el_('blockquote', '', '«' + s.text + '»');
+    q.style.borderColor = tp.color;
+    box.appendChild(q);
+    box.appendChild(el_('p', 'gdAlt', 'En tono ' + (G.data.tone === 'formal' ? 'cercano' : 'formal') + ': «' + s.alt + '»'));
+    if (s.note) box.appendChild(el_('p', 'gdNote', 'Clave: ' + s.note));
+    if (s.routes.length) {
+      var rt = el_('div', 'gdRoutes');
+      s.routes.forEach(function (r) {
+        var b = el_('button', 'gRoute');
+        b.type = 'button';
+        b.appendChild(el_('span', '', r.say));
+        var to = el_('b', '', '→ ' + r.title);
+        to.style.color = OD.Guion.TYPES[r.type].color;
+        b.appendChild(to);
+        b.addEventListener('click', function () {
+          selectStep(r.to);
+        });
+        rt.appendChild(b);
+      });
+      box.appendChild(rt);
+    } else if (s.end) box.appendChild(el_('p', 'gdEnd', '→ ' + s.end));
+  }
+  function treePoint(e) {
+    var r = gCv.getBoundingClientRect();
+    return OD.Guion.hit(G.lay, ((e.clientX - r.left) / r.width) * G.lay.W, ((e.clientY - r.top) / r.height) * G.lay.H);
+  }
+  gCv.addEventListener('click', function (e) {
+    if (!G.lay || G.raf) return;
+    var it = treePoint(e);
+    if (it) selectStep(it.id);
+  });
+  gCv.addEventListener('mousemove', function (e) {
+    if (!G.lay || G.raf) return;
+    var it = treePoint(e);
+    gCv.style.cursor = it ? 'pointer' : '';
+    if (it !== G.hover) {
+      G.hover = it;
+      drawTree();
+    }
+  });
+  gCv.addEventListener('mouseleave', function () {
+    if (G.hover) {
+      G.hover = null;
+      drawTree();
+    }
+  });
+  $('gBuild').addEventListener('click', buildGuion);
+  $('gCompany').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') buildGuion();
+  });
+  $('gBack').addEventListener('click', function () {
+    gClearTimers();
+    gShow('form');
+    $('gCompany').focus();
+  });
+  $('gDownload').addEventListener('click', function () {
+    if (!G.data) return;
+    var bytes = OD.Docx.build(G.data, OD.Guion.png(2));
+    var name = ('Propuesta guion ventas - ' + G.data.empresa).replace(/[\\/:*?"<>|]+/g, '').trim();
+    OD.Docx.download(bytes, name + '.docx');
+    say('¡Te dejé la propuesta en Word!', 3);
+  });
+  $('gClose').addEventListener('click', closeGuion);
+  guionEl.addEventListener('click', function (e) {
+    if (e.target === guionEl) closeGuion();
+  });
+
   function openZoom() {
     rememberFocus();
     zoomEl.hidden = false;
@@ -755,6 +1002,10 @@
     if (e.key === 'Escape') {
       if (!callEl.hidden) {
         closeCall();
+        return;
+      }
+      if (!guionEl.hidden) {
+        closeGuion();
         return;
       }
       closeLights();
@@ -1877,7 +2128,8 @@
 
   // cuando sale la campaña de mañana, las decisiones quedan fijas
   function lockPanel() {
-    var bs = sugList.querySelectorAll('button');
+    // la asesoría del guion sigue disponible: no cambia las decisiones
+    var bs = sugList.querySelectorAll('button:not(.askBtn)');
     for (var i = 0; i < bs.length; i++) bs[i].disabled = true;
   }
 
@@ -1963,6 +2215,15 @@
     });
     act.appendChild(btn);
     act.appendChild(el_('span', 'effect', 'Mañana: ' + s.effect.charAt(0).toLowerCase() + s.effect.slice(1)));
+    // en las sugerencias de guion, el cliente puede pedirle a Lía que le arme el guion con ramas
+    if (s.button === 'Ajustar guion') {
+      var ask = el_('button', 'btn ghost askBtn', '✦ Pedir asesoría a ' + custom.name);
+      ask.type = 'button';
+      ask.addEventListener('click', function () {
+        openGuion(s.id);
+      });
+      act.appendChild(ask);
+    }
     li.appendChild(act);
 
     sugList.insertBefore(li, sugList.firstChild);
@@ -2386,6 +2647,7 @@
     stopConfetti();
     closeZoom();
     closeSummary();
+    closeGuion();
     clearPanel();
     S.todayStats = null;
     S.phase = 'idle';

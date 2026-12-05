@@ -311,7 +311,78 @@ button, input { font: inherit; color: inherit; }
 /* detalle de una llamada y resumen: también translúcidos, con más desenfoque porque tienen texto largo */
 #call, #summary { background: rgba(5, 6, 6, 0.35); }
 .callCard, .summaryCard { background: rgba(21, 23, 23, 0.84); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* asesoría de Lía: guion con ramas */
+.askBtn { background: transparent; border: 1px dashed var(--accent-bg); color: var(--accent-bg); }
+.sugAct .askBtn { font-size: 0.9rem; min-height: 36px; padding: 6px 14px; }
+.askBtn:hover { background: rgba(43, 224, 122, 0.1); border-style: solid; }
+#guion { background: rgba(5, 6, 6, 0.35); }
+.guionCard {
+  width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; display: flex; flex-direction: column; gap: 14px;
+  background: rgba(21, 23, 23, 0.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.guionCard.wide { width: min(1240px, 100%); }
+.guionCard h2 { margin: 2px 0 0; font-weight: 600; }
+.gCloseBtn { padding: 6px 16px; min-height: 38px; font-size: 0.92rem; flex: none; }
+.gForm { display: flex; flex-direction: column; gap: 14px; }
+.gLead { margin: 0; color: var(--ink2); line-height: 1.5; }
+.gGoal { display: grid; gap: 6px; background: rgba(43, 224, 122, 0.06); border: 1px solid rgba(43, 224, 122, 0.28); border-radius: 12px; padding: 10px 14px; }
+.gGoal div { display: flex; gap: 10px; font-size: 0.92rem; }
+.gGoal span { color: var(--ink2); min-width: 78px; }
+.gGoal b { font-weight: 500; }
+.gTones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gTone {
+  text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+}
+.gTone b { font-weight: 600; }
+.gTone span { font-size: 0.85rem; color: var(--ink2); }
+.gTone:hover { border-color: var(--ink2); }
+.gTone[aria-checked="true"] { border: 2px solid var(--accent-bg); background: rgba(43, 224, 122, 0.08); padding: 9px 11px; }
+.gForm .btn { align-self: flex-start; }
+.gWork { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 0; }
+.gWork p { margin: 0; color: var(--ink2); }
+.gDots { display: flex; gap: 8px; }
+.gDots i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-bg); animation: gDot 1s ease-in-out infinite; }
+.gDots i:nth-child(2) { animation-delay: 0.15s; }
+.gDots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes gDot { 0%, 100% { opacity: 0.25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+.gResult {
+  display: grid; gap: 12px 18px; grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "tree detail" "legend detail" "acts acts";
+}
+.gTreeWrap { grid-area: tree; max-height: calc(100vh - 230px); overflow: auto; border-radius: 16px; background: rgba(11, 12, 12, 0.72); }
+#gCanvas { display: block; width: 100%; height: auto; min-width: 760px; }
+.gResult .legend { grid-area: legend; font-size: 0.82rem; }
+.gRefHint { color: #7D8380; }
+.gDetail { grid-area: detail; display: flex; flex-direction: column; gap: 10px; align-self: start; }
+.gHint { color: var(--ink2); margin: 0; }
+.gdHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gdHead i { width: 12px; height: 12px; border-radius: 50%; }
+.gdHead b { font-size: 1.08rem; font-weight: 600; }
+.gdHead span { font-size: 0.8rem; color: var(--ink2); width: 100%; padding-left: 20px; margin-top: -6px; }
+.gdHeard { margin: 0; font-size: 0.9rem; color: var(--ink2); }
+.gDetail blockquote { margin: 0; padding: 10px 14px; border-left: 4px solid; background: rgba(255, 255, 255, 0.04); border-radius: 0 10px 10px 0; line-height: 1.5; }
+.gdAlt, .gdNote, .gdEnd { margin: 0; font-size: 0.85rem; color: var(--ink2); line-height: 1.45; }
+.gdNote { color: var(--ink); }
+.gdRoutes { display: flex; flex-direction: column; gap: 6px; }
+.gRoute {
+  display: flex; justify-content: space-between; gap: 10px; text-align: left; background: transparent;
+  border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; cursor: pointer; font-size: 0.86rem;
+}
+.gRoute span { color: var(--ink2); }
+.gRoute b { font-weight: 600; white-space: nowrap; }
+.gRoute:hover { border-color: var(--ink2); }
+.gActs { grid-area: acts; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 899px) {
+  .gResult { grid-template-columns: 1fr; grid-template-areas: "tree" "legend" "detail" "acts"; }
+  .gTreeWrap { max-height: 50vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gDots i { animation: none; opacity: 0.8; }
+}
+
 @media (prefers-reduced-transparency: reduce) {
-  #zoom, #lights, #call, #summary { background: rgba(5, 6, 6, 0.78); }
-  .lightsCard, .callCard, .summaryCard, .bubble, .notice, .tag { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #zoom, #lights, #call, #summary, #guion { background: rgba(5, 6, 6, 0.78); }
+  .lightsCard, .callCard, .summaryCard, .guionCard, .bubble, .notice, .tag { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

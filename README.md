@@ -69,6 +69,23 @@ la demo no usa ninguna clave ni conexión. En producción, Claude analizaría la
 Qué aporta cada sugerencia, sola, a las aceptaciones: precio +4, recontactar +3, lanzar en la tarde +2,
 actualizar la base +1, suavizar la insistencia +1 (sobre todo cambia molestias por «llámame después»), revisar la línea +1.
 
+## Asesoría de Lía: guion con ramas
+
+En las sugerencias de guion («Cuelgan justo después del precio» y «Algunos clientes se molestan cuando el bot insiste»)
+aparece el botón **✦ Pedir asesoría a Lía**. El cliente escribe para qué empresa es la propuesta y elige el tono
+(formal, de usted, o cercano, de tú). Lía se pone a analizar en la oficina y arma un guion de ventas con ramas:
+
+- Un **árbol animado**: las ramas crecen desde el saludo, con un color por tipo de paso (verde: venta, ámbar: objeción,
+  azul: volver a llamar o enviar información, gris: despedida). Al tocar un paso se ve su frase, la misma frase en el
+  otro tono y a dónde lleva cada respuesta del cliente.
+- **Descargar propuesta en Word**: un `.docx` real, generado en el navegador sin internet ni librerías, con el encabezado
+  «Horizonts · by ipcom». Incluye los principios (con los datos de la campaña que respaldan cada uno), el árbol como
+  imagen, el guion paso a paso con tablas «si el cliente dice…», las objeciones, el vocabulario y los próximos pasos.
+
+El contenido está en `js/guion.js` y salió del borrador revisado en `docs/guion-ventas-borrador.md`.
+En producción, Claude armaría el guion con el objetivo y las conversaciones reales de la campaña.
+Los modismos por país se definen aparte.
+
 ## Estructura
 
 ```
@@ -81,6 +98,8 @@ js/office.js      la oficina en 3D y la mini tablet de lucecitas
 js/funnel.js      el muro de resultados: tubos, tablero de meta y bolitas
 js/decisions.js   los objetos que dejan en la sala las sugerencias aplicadas
 js/dashboard.js   el dashboard de la pared
+js/guion.js       la asesoría de Lía: contenido del guion de ventas y dibujo del árbol
+js/docx.js        la propuesta en Word (.docx armado en el navegador)
 js/main.js        la cámara, el guion del botcito, el panel de sugerencias y el resumen
 lib/              Three.js r128 (licencia MIT, incluida)
 fonts/            Poppins (licencia OFL, incluida)

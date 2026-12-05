@@ -107,6 +107,52 @@
     </div>
   </div>
 
+  <div class="zoom" id="guion" hidden>
+    <div class="card guionCard" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+      <div class="callHead">
+        <div>
+          <div class="callSub" id="gSub"></div>
+          <h2 id="gTitle">Guion con ramas</h2>
+        </div>
+        <button class="btn gCloseBtn" id="gClose" type="button">Cerrar</button>
+      </div>
+
+      <div class="gForm" id="gForm">
+        <p class="gLead" id="gLead"></p>
+        <div class="gGoal" id="gGoal"></div>
+        <div class="field">
+          <label for="gCompany">¿Para qué empresa es la propuesta?</label>
+          <input id="gCompany" type="text" maxlength="40" autocomplete="off">
+        </div>
+        <div class="field">
+          <span class="lab" id="gToneLab">Tono del guion</span>
+          <div class="gTones" role="radiogroup" aria-labelledby="gToneLab">
+            <button class="gTone" type="button" role="radio" data-tone="formal" aria-checked="true"><b>Formal</b><span>Trata de usted: «¿Se lo activo?»</span></button>
+            <button class="gTone" type="button" role="radio" data-tone="cercano" aria-checked="false"><b>Cercano</b><span>Trata de tú: «¿Te lo activo?»</span></button>
+          </div>
+        </div>
+        <button class="btn primary" id="gBuild" type="button">Armar el guion</button>
+      </div>
+
+      <div class="gWork" id="gWork" hidden aria-live="polite">
+        <div class="gDots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p id="gStatus"></p>
+      </div>
+
+      <div class="gResult" id="gResult" hidden>
+        <div class="gTreeWrap">
+          <canvas id="gCanvas" role="img" aria-label="Árbol del guion de ventas. Toca un paso para ver su frase."></canvas>
+        </div>
+        <div class="legend" id="gLegend"></div>
+        <div class="gDetail" id="gDetail" aria-live="polite"></div>
+        <div class="gActs">
+          <button class="btn" id="gBack" type="button">Cambiar tono o empresa</button>
+          <button class="btn primary" id="gDownload" type="button">Descargar propuesta en Word</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="zoom" id="zoom" hidden>
     <div class="zoomBox" role="dialog" aria-modal="true" aria-label="Dashboard de la campaña">
       <canvas id="zoomCanvas" width="1920" height="1080" role="img" aria-label="Dashboard de la campaña"></canvas>
@@ -127,6 +173,8 @@
 <script src="js/office.js"></script>
 <script src="js/funnel.js"></script>
 <script src="js/decisions.js"></script>
+<script src="js/guion.js"></script>
+<script src="js/docx.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
