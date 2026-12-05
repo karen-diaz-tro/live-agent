@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oficina Digital</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div class="overlay" id="tubeLabels" aria-label="Muro de resultados"></div>
+    <div class="overlay" id="markers" aria-label="Patrones detectados"></div>
+    <div class="tag" id="tag"><span class="dot" id="dot"></span><span id="tagText"></span></div>
+    <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+    <p class="srOnly" id="dashText"></p>
+  </div>
+
+  <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+  <header class="top">
+    <div class="brand"><strong>Oficina Digital</strong><span>Complemento de Horizonts</span></div>
+    <div class="tools">
+      <button class="chip" id="bPan" type="button" aria-pressed="false" title="Mover la cámara de lado (también: clic derecho, Shift + arrastrar o flechas)">✋ Mover</button>
+      <button class="chip" id="bHome" type="button">Vista inicial</button>
+      <button class="chip" id="bReset" type="button">Reiniciar demo</button>
+      <div class="seg" role="group" aria-label="Velocidad de la demo">
+        <button class="chip" id="s1" type="button" aria-pressed="true">1x</button>
+        <button class="chip" id="s2" type="button" aria-pressed="false">2x</button>
+      </div>
+      <button class="chip panelToggle" id="bPanel" type="button" aria-expanded="false" aria-controls="panel">Sugerencias <span class="badge" id="badge" hidden>0</span></button>
+    </div>
+  </header>
+
+  <aside class="panel" id="panel" aria-label="Sugerencias de tu empleado digital">
+    <div class="panelHead">
+      <h2 id="panelTitle">Sugerencias</h2>
+      <span class="count" id="panelCount"></span>
+      <button class="chip panelClose" id="bPanelClose" type="button">Cerrar</button>
+    </div>
+    <p class="empty" id="panelEmpty"></p>
+    <ol class="sugList" id="sugList"></ol>
+  </aside>
+
+  <section class="card custom" id="custom" hidden aria-label="Personalizar tu empleado digital">
+    <div class="field">
+      <label for="fName">Nombre del empleado digital</label>
+      <input id="fName" type="text" maxlength="14" autocomplete="off">
+    </div>
+    <div class="field">
+      <span class="lab" id="lColor">Color</span>
+      <div class="swatches" id="fColors" role="group" aria-labelledby="lColor"></div>
+    </div>
+    <div class="field">
+      <label for="fCompany">Nombre de tu empresa</label>
+      <input id="fCompany" type="text" maxlength="20" autocomplete="off">
+    </div>
+    <div class="field">
+      <span class="lab" id="lLogo">Logo de tu empresa</span>
+      <div class="logoRow">
+        <input id="fLogo" type="file" accept="image/*">
+        <label class="chip fileBtn" for="fLogo">Subir logo</label>
+        <button class="chip" id="bNoLogo" type="button">Quitar logo</button>
+      </div>
+    </div>
+    <button class="btn primary" id="bCustomDone" type="button">Listo</button>
+  </section>
+
+  <div class="dock">
+    <button class="btn" id="bCustom" type="button" aria-expanded="false" aria-controls="custom">Personalizar</button>
+    <button class="btn primary" id="bSim" type="button">Simular campaña</button>
+    <button class="btn primary" id="bNext" type="button" hidden>Lanzar la próxima campaña con tus cambios</button>
+    <button class="btn primary" id="bSummary" type="button" hidden>Ver el resumen</button>
+  </div>
+
+  <div class="zoom" id="summary" hidden>
+    <div class="card summaryCard" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+      <h2 id="sumTitle"></h2>
+      <p class="sumLead" id="sumLead"></p>
+      <table class="sumTable" id="sumTable"></table>
+      <div id="sumWhy"></div>
+      <button class="btn primary" id="sumClose" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="zoom" id="lights" hidden>
+    <div class="card lightsCard" role="dialog" aria-modal="true" aria-labelledby="lightsTitle">
+      <h2 id="lightsTitle">Las 400 llamadas de la campaña</h2>
+      <p class="sumLead">Cada lucecita es una llamada. Toca una para ver qué pasó.</p>
+      <canvas id="lightsCanvas" width="1000" height="640" role="img" aria-label="Tablero con una lucecita por cada llamada de la campaña"></canvas>
+      <div class="legend" id="lightsLegend"></div>
+      <button class="btn primary" id="lightsClose" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="zoom" id="call" hidden>
+    <div class="card callCard" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+      <div class="callHead">
+        <div>
+          <div class="callSub" id="callSub"></div>
+          <h2 id="callTitle"></h2>
+        </div>
+        <span class="callBadge" id="callBadge"></span>
+      </div>
+      <div id="callBody"></div>
+      <button class="btn primary" id="callClose" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="zoom" id="zoom" hidden>
+    <div class="zoomBox" role="dialog" aria-modal="true" aria-label="Dashboard de la campaña">
+      <canvas id="zoomCanvas" width="1280" height="720" role="img" aria-label="Dashboard de la campaña"></canvas>
+      <button class="btn" id="zoomClose" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="fallback" id="fallback" hidden>
+    Tu navegador no pudo iniciar el 3D. Prueba con una versión actualizada de Chrome, Edge, Firefox o Safari.
+  </div>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/botcito.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/office.js"></script>
+<script src="js/funnel.js"></script>
+<script src="js/decisions.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

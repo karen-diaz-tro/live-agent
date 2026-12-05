@@ -1,0 +1,98 @@
+# Oficina Digital
+
+Supervisa a tu empleado digital y descubre cómo mejorarlo.
+
+Oficina Digital es un complemento para los clientes de **Horizonts**: una oficina en 3D donde el empleado digital
+trabaja durante una campaña de 400 llamadas, muestra cómo va y, al terminar, le dice al cliente qué mejorar.
+
+## Cómo abrirlo
+
+Haz doble clic en `index.html`. No hay que instalar nada ni tener internet:
+Three.js y la tipografía vienen dentro de la carpeta.
+
+## Qué mirar
+
+1. **La oficina.** Es una sala amplia (13 x 9). Arrastra para girarla y usa la rueda (o pellizca en celular) para acercar: el zoom va hacia donde apunta el mouse. Para moverte de lado, activa «✋ Mover» y arrastra con la mano, o arrastra con clic derecho, con Shift o con las flechas del teclado (en celular, arrastra con dos dedos). «Vista inicial» vuelve a la cámara de siempre.
+2. **Personalizar.** Cambia el nombre, el color del botcito, el nombre de la empresa y el logo. Todo cambia en vivo.
+3. **Simular campaña.** El botcito se despierta, se sienta y la campaña de 400 llamadas corre sola: se encienden las lucecitas de la mini tablet del escritorio y el dashboard de la pared sube en vivo.
+   Mientras trabaja se levanta a hacer su día a día: le sirve comida al gato y lo acaricia, toma café, hace una pausa activa con pesas y sentadillas, y riega la plantita.
+4. **El muro de resultados.** Al costado derecho del escritorio, a su misma altura, hay una fila recta de tubos de vidrio, paralela a la pared del fondo y bien separados: ningún tubo tapa a otro ni al escritorio, y el gimnasio sigue en su lugar. La sala está ordenada por zonas: café y escritorio al fondo con el logo, el tablero de meta y el dashboard en la pared, gimnasio adelante a la izquierda, los tubos al centro, y la cama, la planta y el rincón del gato a la derecha. Cada llamada que termina sale de la tablet como una bolita y cae en el tubo de su resultado: una bolita es una llamada. Así se ve de un vistazo dónde se pierden las llamadas (sin contacto: no contestó, buzón; contestaron: no es titular, cortada, volver a llamar, no interesado). Las aceptaciones van a un tablero de meta, colgado en la pared del fondo, con un hueco por cada una de las 24: se ve cuántos faltan. Toca un tubo o su número para ver esas llamadas en la tablet.
+   En la campaña de mañana, un anillo lila en cada tubo marca la altura que tuvo hoy, y el tablero dice cuántas hubo ayer.
+5. **Impacto.** Además de las llamadas, el dashboard muestra cuatro métricas simples (quiénes contestan, quiénes aceptan, pendientes de recontactar y el motivo principal de «no») y cuántas horas habría tomado a un agente humano. En la campaña de mañana se comparan con las de hoy.
+6. **Haz clic** en el botcito para que cuente cómo va la campaña, y en el dashboard para verlo en grande.
+7. **Sugerencias.** Cuando el botcito detecta un patrón, se levanta, camina hasta adelante del primer tubo y señala hacia la fila: aparece un «!» sobre ese tubo y brillan las bolitas que lo prueban (por ejemplo, solo los «no» por el precio). Al mismo tiempo entra una sugerencia al panel de la derecha (en celular, con el botón «Sugerencias»). Cada una trae la hora, qué pasó con sus cifras («21 de las primeras 60 llamadas cayeron en el buzón (35 %)»), qué hacer, la regla que la activó y un botón para aplicarla en la próxima campaña. Se puede deshacer hasta lanzar la próxima campaña.
+   El «!» y la tarjeta están enlazados: toca el «!» para ir a su sugerencia, o pasa el mouse por la tarjeta para ver brillar su evidencia en el muro. Al aplicarla, el «!» pasa a ✓.
+   Las sugerencias no tienen hora fija: cada una tiene una regla (`detect` en `js/config.js`) que mira las cifras en vivo, solo cuenta llamadas ya resueltas y pide un mínimo de casos antes de opinar. Si llegan varias juntas, entran de a una. Si se aplica «Lanzar en la tarde», la campaña de mañana sale a las 2:00 p. m. y los buzones dejan de amontonarse al inicio.
+   **La oficina recuerda tus decisiones.** Cada sugerencia que aplicas deja un objeto en la sala en ese momento, y sigue ahí en la próxima campaña: una nota «Próxima campaña: 2 p. m.» en el reloj de pared (que siempre marca la hora de la campaña), notas en la libreta del guion del escritorio (amarilla para el precio, rosa para la insistencia), una caja «Base nueva» en el mesón del café, el día marcado en el calendario y el router, que antes parpadeaba en ámbar y destellaba en rojo con cada llamada cortada, en verde fijo. Toca un objeto para ver su sugerencia.
+8. Al terminar, cae la noche, el botcito apaga la lámpara y se va a dormir.
+9. **Lanzar la próxima campaña con tus cambios.** Es la misma campaña, pero mejora solo en lo que aplicaste. El dashboard muestra una línea tenue con la campaña anterior. Si llegas a la meta, hay fiesta. Al final aparece el resumen «Antes vs. Ahora», que explica qué logró cada decisión.
+
+«Reiniciar demo» lo devuelve todo al principio y conserva el nombre, el color y el logo. «1x / 2x» cambia la velocidad.
+
+## Datos de prueba
+
+La operadora (Telenova), la campaña «Mejora tu plan», los clientes y las cifras son inventados.
+Las cifras y los textos de las sugerencias viven en `js/config.js`. Cada campaña suma exactamente 400 llamadas.
+Las cifras son inventadas, pero están en rangos habituales de una campaña saliente con voicebot a clientes actuales:
+contesta cerca del 45 %, y acepta el 4 % de las llamadas marcadas (9 % de quienes contestan).
+
+Si el cliente no aplica una sugerencia, esa cifra se queda igual que hoy. Los efectos son moderados: ninguna sugerencia
+por sí sola llega a la meta de 24. Hay que combinar al menos tres (por ejemplo, «Ajustar el guion del precio»,
+«Recontactar» y «Lanzar en la tarde»).
+
+Las métricas son de operación (contestan, aceptan, pendientes de recontactar, motivos de rechazo y horas equivalentes de un agente humano). Salen de cifras inventadas (`today`, `motives`, `callMinutes`, `humanWrap` en `js/config.js`) y se marcan como «cifras de demostración» y «estimados».
+Las horas humanas suponen que una persona hace las llamadas una tras otra, gasta 1,5 min por llamada en marcar y anotar, y pasa el 80 % de su jornada al teléfono: unas 21 h para las 400 llamadas que el empleado digital hace en 4 h.
+
+Las conversaciones que se muestran en «Ver lo que leyó Claude» son de ejemplo y están pregeneradas:
+la demo no usa ninguna clave ni conexión. En producción, Claude analizaría las conversaciones reales de cada campaña.
+
+| | Campaña de hoy | Campaña de mañana (aplicando todo) |
+|---|---|---|
+| Contestadas | 180 (45 %) | 204 (51 %) |
+| Buzón de voz | 100 | 76 |
+| No contestó | 120 | 120 |
+| No es titular | 24 | 12 |
+| Llamadas cortadas | 8 | 3 |
+| Volver a llamar | 25 | 32 |
+| No interesado | 107 | 129 |
+| Éxito (meta: 24) | 16 (4 %) | 28 (7 %) |
+
+Qué aporta cada sugerencia, sola, a las aceptaciones: precio +4, recontactar +3, lanzar en la tarde +2,
+actualizar la base +1, suavizar la insistencia +1 (sobre todo cambia molestias por «llámame después»), revisar la línea +1.
+
+## Estructura
+
+```
+index.html        la página
+css/style.css     estilos de los botones y paneles
+js/config.js      cifras, textos y colores (todo lo que se puede ajustar)
+js/sim.js         simulador de las 400 llamadas
+js/botcito.js     el botcito: cuerpo, caras, brazos, caminata
+js/office.js      la oficina en 3D y la mini tablet de lucecitas
+js/funnel.js      el muro de resultados: tubos, tablero de meta y bolitas
+js/decisions.js   los objetos que dejan en la sala las sugerencias aplicadas
+js/dashboard.js   el dashboard de la pared
+js/main.js        la cámara, el guion del botcito, el panel de sugerencias y el resumen
+lib/              Three.js r128 (licencia MIT, incluida)
+fonts/            Fredoka (licencia OFL, incluida)
+```
+
+Todo el 3D se dibuja desde cero con formas básicas. No hay modelos ni imágenes descargados.
+
+## Atajos de prueba
+
+Se agregan a la dirección de `index.html` y sirven para revisar o grabar la demo sin esperar:
+
+- `?auto=hoy` lanza la campaña de hoy sola. `&vel=2` la acelera.
+- `?auto=manana` corre la de hoy, aplica todas las sugerencias y lanza la de mañana (`&aplicar=precio,horario` aplica solo esas).
+- `&saltar=40` adelanta 40 segundos de demo. `&dist=10` acerca la cámara (de 4 a 30), `&giro=1.2` la gira (de 0,08 a 1,5) y `&mover=300,0` la arrastra de lado esos pixeles.
+
+Ejemplo: `index.html?auto=hoy&vel=2&saltar=36` deja la campaña de hoy a mitad de camino.
+
+## Campañas grandes
+
+La demo simula 400 llamadas, una luz por llamada. Con miles de llamadas, la tablet agruparía varias llamadas por luz (por ejemplo, 25 por luz con 10.000) y el color sería el resultado dominante del grupo.
+
+## Detalle de una llamada
+
+Con un clic en la tablet se abre el tablero ampliado, con las 400 lucecitas en grande y su leyenda de colores. Con un clic en cualquier lucecita se abre el detalle de esa llamada: una conversación de ejemplo (inventada), lo que concluyó Claude y la sugerencia que salió de ahí. Los guiones están en `callScripts` de `js/config.js`: cada resultado tiene entre 2 y 4 conversaciones de ejemplo que van rotando, así dos llamadas del mismo tipo no muestran la misma. Usan el nombre y la empresa que elija el cliente en «Personalizar».
