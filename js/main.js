@@ -412,8 +412,46 @@
       kpis: OD.kpis(stats),
       topMotive: topMotive(stats),
       prevKpis: prevKpis,
-      hours: stats.dialed > 0 ? OD.humanHours(stats) : null
+      hours: stats.dialed > 0 ? OD.humanHours(stats) : null,
+      feed: recentCalls(camp, 6),
+      active: activeCalls(camp),
+      bot: {
+        name: custom.name,
+        color: custom.color,
+        status: (C.status[S.status] || C.status.working)[0],
+        statusColor: (C.status[S.status] || C.status.working)[1],
+        sugs: $('sugList').children.length,
+        applied: S.applied.length
+      }
     };
+  }
+  // últimas llamadas que el empleado digital terminó de revisar (la más reciente primero)
+  function recentCalls(camp, n) {
+    var out = [];
+    if (!camp) return out;
+    for (var i = camp.cursor - 1; i >= 0 && out.length < n; i--) {
+      var e = camp.events[i];
+      if (e.type === 'end' || (e.type === 'decide' && !e.c.answered)) {
+        out.push({
+          n: e.c.i + 1,
+          time: clockText(e.u),
+          o: e.c.o,
+          motive: e.c.motive && C.motives[e.c.motive] ? C.motives[e.c.motive].name : null,
+          fresh: !camp.finished && camp.u - e.u < 0.005
+        });
+      }
+    }
+    return out;
+  }
+  // llamadas timbrando o en conversación en este momento
+  function activeCalls(camp) {
+    if (!camp || camp.finished) return 0;
+    var n = 0;
+    for (var i = 0; i < camp.calls.length; i++) {
+      var st = camp.lightState(i);
+      if (st === 1 || st === 2) n++;
+    }
+    return n;
   }
   function emptyStats() {
     return { dialed: 0, decided: 0, ended: 0, answered: 0, noAnswer: 0, voicemail: 0, notHolder: 0, cut: 0, callback: 0, notInterested: 0, success: 0, motives: {} };
@@ -652,6 +690,7 @@
   }
   function drawZoom() {
     var view = dashView();
+    view.mode = 'zoom';
     OD.drawDashboard(zoomCanvas.getContext('2d'), zoomCanvas.width, zoomCanvas.height, view);
     zoomCanvas.setAttribute('aria-label', dashText(view));
   }
@@ -727,6 +766,11 @@
       t +=
         ' Resumen, cifras de demostración: contestaron ' + s.answered + ' de ' + s.decided + ', aceptaron ' + s.success + ' de ' + s.ended +
         ', piden que los llamen después ' + k.pending + ', motivo principal de rechazo ' + topMotive(s).text + '.';
+    }
+    if (v.bot) t += ' ' + v.bot.name + ': ' + v.bot.status + ', ' + v.active + ' llamadas en curso, ' + v.bot.sugs + ' sugerencias.';
+    if (v.feed && v.feed.length) {
+      var f = v.feed[0];
+      t += ' Última llamada revisada: n.º ' + f.n + ' a las ' + f.time + ', ' + outcomeName(f.o).toLowerCase() + '.';
     }
     return t;
   }

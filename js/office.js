@@ -193,7 +193,7 @@
     logoG.add(logoMesh);
 
     // ------------------------------------------------------------ dashboard (pared)
-    O.dash = canvasTex(1024, 576);
+    O.dash = canvasTex(1536, 864); // más resolución que la pantalla, para que el texto se lea nítido en 3D
     var dashG = new T.Group();
     dashG.position.set(1.0, 2.45, -3.95); // centrado sobre el escritorio y los tubos
     g.add(dashG);
@@ -881,7 +881,8 @@
     };
 
     O.drawDash = function (view) {
-      OD.drawDashboard(O.dash.ctx, 1024, 576, view);
+      view.mode = 'wall';
+      OD.drawDashboard(O.dash.ctx, O.dash.canvas.width, O.dash.canvas.height, view);
       O.dash.tex.needsUpdate = true;
     };
 
