@@ -2363,6 +2363,10 @@
         L.prev.textContent = ptxt;
         L.el.setAttribute('aria-label', outcomeName(key) + ': ' + (key === 'success' ? n + ' de la meta de ' + C.goal : n + (n === 1 ? ' llamada' : ' llamadas')) + (prev ? ', ayer ' + (prev[key] || 0) : '') + '. Ver estas llamadas');
       }
+      // un tubo vacío no lleva número: aparece cuando cae la primera bolita (la meta sí se ve siempre: 0 / 24)
+      var empty = key !== 'success' && n === 0;
+      if (L.el.hidden !== empty) L.el.hidden = empty;
+      if (empty) return;
       L.el.classList.toggle('hl', !!hl && hl.tube === key);
       place(L.el, funnel.anchor(key, anchorV), -4);
     });
