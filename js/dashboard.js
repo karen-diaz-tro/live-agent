@@ -23,6 +23,11 @@
     INK3 = '#7D8380',
     MINT = '#2BE07A',
     LILAC = '#E9ECEA';
+  // en la vista ampliada el tablero es translúcido: detrás se ve la oficina (y Lía trabajando)
+  var GLASS = false;
+  function bgFill() {
+    return GLASS ? hexA(BG, 0.55) : BG;
+  }
 
   // orden de los resultados: de lo mejor (aceptó) a lo que nunca llegó a una conversación
   var ORDER = ['success', 'callback', 'notInterested', 'notHolder', 'cut', 'voicemail', 'noAnswer'];
@@ -114,13 +119,18 @@
   // tarjeta; con notch, la esquina de arriba a la derecha queda «mordida» por un botón redondo
   function card(c, x, y, w, h, notch) {
     rr(c, x, y, w, h, 26);
-    c.fillStyle = CARD;
+    c.fillStyle = GLASS ? hexA(CARD, 0.86) : CARD;
     c.fill();
     c.strokeStyle = LINE;
     c.lineWidth = 1.5;
     c.stroke();
     if (notch) {
-      dot(c, x + w - notch, y + notch, notch + 9, BG);
+      // la mordida: se recorta la tarjeta y se rellena con el mismo fondo de afuera
+      c.save();
+      c.globalCompositeOperation = 'destination-out';
+      dot(c, x + w - notch, y + notch, notch + 9, '#000');
+      c.restore();
+      dot(c, x + w - notch, y + notch, notch + 9, bgFill());
     }
   }
   function pct(a, b) {
@@ -322,7 +332,11 @@
         c.fillStyle = LINE;
         c.fillRect(bx + 14, top + rowH * i, bw - 28, 1);
       }
-      text(c, it[0], bx + 16, ry + 1, INK2, 500, 17);
+      font(c, 600, 22);
+      var nw = c.measureText(String(it[1])).width;
+      fit(c, it[0], bw - 32 - nw - 10, 17, 500, 11);
+      c.fillStyle = INK2;
+      c.fillText(it[0], bx + 16, ry + 1);
       text(c, String(it[1]), bx + bw - 16, ry + 1, it[2], 600, 22, 'right');
     });
   }
@@ -412,7 +426,7 @@
       ty = y + (big ? 80 : 68),
       th = y + h - 20 - ty;
     rr(c, tx, ty, tw, th, 20);
-    c.fillStyle = '#101211';
+    c.fillStyle = GLASS ? 'rgba(16,18,17,0.7)' : '#101211';
     c.fill();
 
     var fs = big ? 23 : 17,
@@ -461,13 +475,14 @@
   OD.drawDashboard = function (ctx, w, h, view) {
     var c = ctx;
     var wall = view.mode === 'wall';
+    GLASS = !wall;
     c.save();
     c.scale(w / W, h / H);
     c.clearRect(0, 0, W, H);
     c.textBaseline = 'middle';
 
     rr(c, 0, 0, W, H, 32);
-    c.fillStyle = BG;
+    c.fillStyle = bgFill();
     c.fill();
     // brillo verde muy suave en una esquina
     var g1 = c.createRadialGradient(W, 0, 10, W, 0, 520);

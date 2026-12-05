@@ -301,3 +301,12 @@ button, input { font: inherit; color: inherit; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
 #lightsCanvas { width: auto; max-width: 100%; max-height: 54vh; align-self: center; }
+
+/* dashboard ampliado y panel de luces: translúcidos, para seguir viendo la oficina (y a Lía) detrás */
+#zoom, #lights { background: rgba(5, 6, 6, 0.3); }
+.lightsCard { background: rgba(21, 23, 23, 0.8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+#lightsCanvas { background: rgba(14, 16, 15, 0.55); }
+@media (prefers-reduced-transparency: reduce) {
+  #zoom, #lights { background: rgba(5, 6, 6, 0.78); }
+  .lightsCard { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
