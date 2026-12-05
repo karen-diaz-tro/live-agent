@@ -1753,30 +1753,83 @@
     S.hlUntil = performance.now() + (ms || 4500);
   }
 
-  // detectó algo: se levanta, va al tubo donde está la evidencia y lo señala
+  // detectó algo: se levanta y recorre los tubos analizándolos, se detiene en algunos y termina
+  // señalando el tubo donde está la evidencia. El recorrido cambia cada vez, para que no se repita.
+  // Revisa desde atrás de los tubos (entre la fila y la pared del fondo): así mira los tubos y a la cámara
+  // a la vez, como quien revisa una vitrina. El gato curiosea por delante, así que no se cruzan.
+  var BEHIND = 0.75; // distancia detrás de la fila
+  var patN = 0;
+  var tubeV = new T.Vector3();
+  function rnd(a, b) {
+    return a + Math.floor(Math.random() * (b - a + 1));
+  }
   function patternGesture(s) {
     say(C.say.pattern, 2.6);
     if (!botFree() || !s.tube) {
       flashEvidence(s.id);
       return;
     }
-    var p = office.points,
-      st = funnel.stand;
-    // en la punta de la fila: camina por detrás del escritorio, baja por su costado derecho y señala
-    // a lo largo de los tubos (no queda ni delante ni detrás de ninguno)
-    leaveDesk('thinking', null, [[p.deskSideX, p.chair[1]], [p.deskSideX, st.z], [st.x, st.z]]);
-    push(face(st.face));
+    var p = office.points;
+    var keys = C.tubes.map(function (t) {
+      return t.key;
+    });
+    var xs = keys.map(function (k) {
+      return funnel.anchor(k, tubeV).x;
+    });
+    var ti = Math.max(0, keys.indexOf(s.tube)),
+      last = xs.length - 1;
+    // paradas antes del tubo de la evidencia:
+    //  - por el camino: uno o dos tubos anteriores, en orden
+    //  - de ida y vuelta: llega hasta un tubo más allá y se devuelve
+    var stops = [];
+    var goPast = ti < last && (patN % 2 === 1 || ti === 0);
+    patN++;
+    if (goPast) {
+      stops.push(rnd(ti + 1, last));
+    } else {
+      var a = rnd(0, ti - 1);
+      stops.push(a);
+      if (ti - a > 1 && Math.random() < 0.6) stops.push(rnd(a + 1, ti - 1));
+    }
+    stops.push(ti);
+
+    var laneZ = funnel.anchor(keys[ti], tubeV).z - BEHIND;
+    // por detrás del escritorio, por el pasillo de la pared del fondo, hasta quedar detrás de la fila
+    leaveDesk('thinking', null, [[p.deskSideX, p.chair[1]]]);
     push(
       Do(function () {
-        bot.arms = 'pattern';
-        bot.face = 'pensativo';
-        say(s.title, 3.4);
-        flashEvidence(s.id, 4200);
+        bot.face = 'analizando';
+        say(C.say.analyze[rnd(0, C.say.analyze.length - 1)], 2.4);
       })
     );
-    push(Wait(2.6));
+    stops.forEach(function (i, n) {
+      var isTarget = n === stops.length - 1;
+      // justo detrás del tubo, de frente a la sala: mira el tubo y se le ve la cara
+      push(Move([[xs[i], laneZ]], 1.3));
+      push(face(0));
+      push(Face('analizando', 'down'));
+      if (!isTarget) {
+        // se inclina a mirar las bolitas de cerca
+        push(Tween(0.35, function (k) { bot.lean = 0.28 * k; }));
+        push(Wait(0.8 + Math.random() * 0.7));
+        push(Tween(0.3, function (k) { bot.lean = 0.28 * (1 - k); }));
+      } else {
+        push(Wait(0.5));
+        push(
+          Do(function () {
+            bot.lean = 0;
+            bot.arms = 'pattern';
+            bot.face = 'pensativo';
+            say(s.title, 3.4);
+            flashEvidence(s.id, 4200);
+          })
+        );
+        push(Wait(2.6));
+      }
+    });
     push(Face('sonriente', 'down'));
-    backToDesk([[p.deskSideX, st.z], [p.deskSideX, p.chair[1]]]);
+    // de vuelta por el mismo pasillo de atrás
+    backToDesk([[xs[ti], p.chair[1]]]);
   }
   function status() {
     return S.status;
@@ -1956,6 +2009,8 @@
   swLbl.addEventListener('click', toggleLight);
   markersEl.appendChild(swLbl);
   var swLast = '';
+  var swBelow = office.lightSwitch.pos.clone();
+  swBelow.y -= 0.36; // borde inferior de la placa del interruptor
 
   var markers = []; // { id, tube, el, slot }
   function addMarker(s) {
@@ -2062,7 +2117,8 @@
         swLbl.textContent = swTxt;
       }
       swLbl.classList.toggle('pulse', S.bedSeat && S.light);
-      place(swLbl, office.lightSwitch.pos, -6);
+      // debajo del interruptor: se ancla en su borde inferior y baja su propia altura
+      place(swLbl, swBelow, swLbl.offsetHeight + 6);
     }
     markers.forEach(function (m) {
       // más alto en los tubos impares (igual que sus números), para que marcadores vecinos no se encimen

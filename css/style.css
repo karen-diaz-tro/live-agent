@@ -90,8 +90,8 @@ button, input { font: inherit; color: inherit; }
 /* botón sobre el interruptor de la luz */
 .swLbl {
   position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer;
-  padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
-  background: #0F2A1B; color: #E3FBEC; border: 2px solid #2BE07A; box-shadow: 0 0 10px rgba(43, 224, 122, 0.5);
+  padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+  background: #0F2A1B; color: #E3FBEC; border: 1.5px solid #2BE07A; box-shadow: 0 0 8px rgba(43, 224, 122, 0.45);
 }
 .swLbl.pulse { animation: swPulse 1.6s ease-in-out infinite; }
 @keyframes swPulse { 0%, 100% { box-shadow: 0 0 6px rgba(43, 224, 122, 0.45); } 50% { box-shadow: 0 0 18px rgba(43, 224, 122, 0.95); } }
@@ -306,7 +306,12 @@ button, input { font: inherit; color: inherit; }
 #zoom, #lights { background: rgba(5, 6, 6, 0.3); }
 .lightsCard { background: rgba(21, 23, 23, 0.8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 #lightsCanvas { background: rgba(14, 16, 15, 0.55); }
+/* globos de lo que dice Lía y avisos: translúcidos, con un desenfoque suave para que se lean sobre la oficina */
+.bubble, .notice, .tag { background: rgba(21, 23, 23, 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* detalle de una llamada y resumen: también translúcidos, con más desenfoque porque tienen texto largo */
+#call, #summary { background: rgba(5, 6, 6, 0.35); }
+.callCard, .summaryCard { background: rgba(21, 23, 23, 0.84); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 @media (prefers-reduced-transparency: reduce) {
-  #zoom, #lights { background: rgba(5, 6, 6, 0.78); }
-  .lightsCard { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #zoom, #lights, #call, #summary { background: rgba(5, 6, 6, 0.78); }
+  .lightsCard, .callCard, .summaryCard, .bubble, .notice, .tag { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

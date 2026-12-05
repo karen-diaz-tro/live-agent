@@ -4,7 +4,7 @@
  * se pintan los ojos. Sin modelos descargados.
  *
  * El director (main.js) cambia estas propiedades y el botcito se mueve suave hacia ellas:
- *   face     'dormido' | 'concentrado' | 'sonriente' | 'pensativo' | 'cansado' | 'feliz'
+ *   face     'dormido' | 'concentrado' | 'sonriente' | 'pensativo' | 'cansado' | 'feliz' | 'analizando'
  *   arms     'down' | 'type' | 'wave' | 'up' | 'cheer' | 'cup' | 'pattern' | 'lamp'
  *   walk     true mientras camina
  *   sit      0..1 (de pie .. sentado)
@@ -415,6 +415,26 @@
       c.quadraticCurveTo(454, 72, 432, 86);
       c.quadraticCurveTo(410, 72, 432, 40);
       c.fill();
+    } else if (name === 'analizando') {
+      // ojos entrecerrados que van de un lado a otro, como leyendo, y una lupa en la esquina
+      var off = this._scan || 0;
+      roundRect(c, L - 30 + off, y - 13, 60, 26, 13);
+      c.fill();
+      roundRect(c, R - 30 + off, y - 13, 60, 26, 13);
+      c.fill();
+      c.beginPath();
+      c.moveTo(236, 204);
+      c.lineTo(276, 198);
+      c.stroke();
+      c.lineWidth = 9;
+      c.beginPath();
+      c.arc(418, 66, 20, 0, Math.PI * 2);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(432, 80);
+      c.lineTo(450, 98);
+      c.stroke();
+      c.lineWidth = 16;
     } else if (name === 'feliz') {
       arch(L, 50, 36);
       arch(R, 50, 36);
@@ -624,7 +644,14 @@
       this._nextBlink = t + 2.5 + Math.random() * 3;
     }
     var blinking = t < this._blinkUntil && BLINKABLE[this.face];
-    var key = this.face + (blinking ? '-b' : '');
+    // analizando: los ojos recorren de un lado a otro (se redibuja en pasos, no en cada cuadro)
+    var scanKey = '';
+    if (this.face === 'analizando') {
+      var sv = Math.round(Math.sin(t * 2.4) * 4);
+      this._scan = sv * 7;
+      scanKey = ':' + sv;
+    }
+    var key = this.face + (blinking ? '-b' : '') + scanKey;
     if (key !== this._lastFaceKey) {
       this._lastFaceKey = key;
       this._drawFace(this.face, !!blinking);
