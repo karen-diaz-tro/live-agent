@@ -527,8 +527,8 @@
 
     // Colores del botcito: [nombre, hex]
     botColors: [
-      ['Rosa', '#F6A9C4'],
-      ['Morado', '#B5A6F2'],
+      ['Blanco', '#EEF1EF'],
+      ['Verde', '#2BE07A'],
       ['Amarillo', '#F8D55B']
     ],
 
@@ -543,8 +543,8 @@
       cat: ['Cuidando al gato', '#F0A25C'],
       gym: ['Pausa activa', '#F29EB8'],
       plant: ['Regando la planta', '#4CBF8A'],
-      done: ['Campaña terminada', '#8B7DFF'],
-      resting: ['Tiempo libre', '#B57BFF']
+      done: ['Campaña terminada', '#2BE07A'],
+      resting: ['Tiempo libre', '#C9CECB']
     },
 
     // Frases del botcito
@@ -583,7 +583,8 @@
       // muro de logros
       trophy: 'Campaña {n}: {success} de {goal} aceptaciones, {changes}.',
       trophyGoal: 'Campaña {n}: ¡{success} de {goal}! Meta cumplida, {changes}.',
-      trophyEmpty: 'Aquí colgaré un cuadro por cada campaña que terminemos.'
+      trophyEmpty: 'Aquí colgaré un cuadro por cada campaña que terminemos.',
+      portrait: '¡Mi familia! Mishi y mi pareja son lo que más quiero.'
     },
 
     notices: {

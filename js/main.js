@@ -70,6 +70,8 @@
     hlUntil: 0,
     hover: null, // sugerencia bajo el mouse o con el foco en el panel
     todayStats: null, // resultados de la campaña de hoy, para el resumen
+    catT: 8, // segundos hasta que el gato vuelva a curiosear los tubos
+    catVisits: 0,
     forceApplied: null // solo para pruebas: ?aplicar=...
   };
   var targetYaw = 0;
@@ -341,10 +343,15 @@
     var r = el.getBoundingClientRect();
     nd.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
     rc.setFromCamera(nd, camera);
-    var hits = rc.intersectObjects([bot.root, office.dashMesh, office.board.pivot, office.lightSwitch.pick].concat(funnel.pickables, decisions.pickables, office.trophies.pickables), true);
+    var hits = rc.intersectObjects([bot.root, office.dashMesh, office.board.pivot, office.lightSwitch.pick, office.portrait].concat(funnel.pickables, decisions.pickables, office.trophies.pickables), true);
     if (!hits.length) return;
     if (hits[0].object.userData.lightSwitch) {
       toggleLight();
+      return;
+    }
+    // el retrato familiar: el botcito lo cuenta
+    if (hits[0].object.userData.portrait) {
+      say(C.say.portrait, 3.5);
       return;
     }
     // un cuadro del muro de logros: el botcito lo cuenta
@@ -491,7 +498,7 @@
     ['Volver a llamar', C.colors.callback],
     ['No interesado', C.colors.notInterested],
     ['En curso', C.colors.talking],
-    ['Aún no se marca', '#2A2940']
+    ['Aún no se marca', '#1F2321']
   ];
   (function () {
     var lg = $('lightsLegend');
@@ -521,7 +528,7 @@
       var col = C.colors.ringing,
         a = 1,
         c = camp && camp.calls[i];
-      var hex = '#2A2940';
+      var hex = '#1F2321';
       if (c) {
         var st = camp.lightState(i);
         if (st === 1) hex = C.colors.ringing;
@@ -999,6 +1006,44 @@
     });
   }
 
+  // corazones que salen de los dos, por turnos: de la cabeza del botcito y de la del gato
+  var heartV = new T.Vector3(),
+    heartBox = new T.Box3();
+  function catHearts(i) {
+    if (i % 2) {
+      office.catHead(heartV);
+      heartV.y += 0.3;
+    } else {
+      heartBox.setFromObject(bot.root);
+      heartV.copy(bot.root.position);
+      heartV.y = heartBox.max.y + 0.1;
+    }
+    office.hearts(heartV.x, heartV.y, heartV.z);
+  }
+
+  // el gato, curioso: durante la campaña se acerca a mirar el tubo donde acaba de caer una bolita.
+  // Tras unas cuantas visitas se le pasa la curiosidad y vuelve a dormir un rato.
+  var catSpotV = new T.Vector3();
+  function catCuriosity(dt) {
+    if (S.phase !== 'running' || !S.camp || S.status === 'cat' || office.catMode() === 'eat') return;
+    S.catT -= dt;
+    if (S.catT > 0) return;
+    S.catVisits++;
+    if (S.catVisits > 5) {
+      S.catVisits = 0;
+      S.catT = 16; // siesta
+      return;
+    }
+    var last = recentCalls(S.camp, 1)[0];
+    var spot = last && funnel.catSpot(last.o, catSpotV);
+    if (!spot) {
+      S.catT = 1.5;
+      return;
+    }
+    office.catWatch(spot.x, spot.z);
+    S.catT = 4.5 + Math.random() * 2.5;
+  }
+
   // ---- el gato: le sirve comida y lo acaricia
   function seqCat() {
     var p = office.points;
@@ -1021,10 +1066,16 @@
         office.catGo('eat');
       })
     );
+    var hb = 0,
+      hn = 0;
     push(
       Timed(1.8, function (t, k) {
         bot.lean = 0.35 * Math.sin(Math.min(1, k * 1.4) * Math.PI * 0.5);
         office.kibble(Math.min(1, k * 2));
+        if (k > 0.3 && t - hb > 0.45) {
+          hb = t;
+          catHearts(hn++);
+        }
       })
     );
     push(
@@ -1038,7 +1089,6 @@
     );
     push(Move([p.catPat], 2.4));
     push(face(Math.atan2(5.95 - p.catPat[0], 2.0 - p.catPat[1])));
-    var hb = 0;
     push(
       Do(function () {
         bot.arms = 'pat';
@@ -1048,9 +1098,9 @@
     push(
       Timed(3.6, function (t, k) {
         office.kibble(1 - 0.85 * k);
-        if (t - hb > 0.6) {
+        if (t - hb > 0.4) {
           hb = t;
-          office.hearts(2.9, 0.85, 2.0);
+          catHearts(hn++);
         }
       })
     );
@@ -1419,7 +1469,7 @@
   confMesh.visible = false;
   scene.add(confMesh);
   var confData = [];
-  var confColors = ['#F6A9C4', '#B5A6F2', '#F8D55B', '#7CF5D0', '#8FD3FF', '#FF9F6B'];
+  var confColors = ['#2BE07A', '#FFFFFF', '#F8D55B', '#1FC468', '#C9CECB', '#9FEFC2'];
   var confActive = false;
   var dummy = new T.Object3D();
   var cc = new T.Color();
@@ -1486,6 +1536,8 @@
     S.did = {};
     S.phase = 'running';
     S.faceTemp = null;
+    S.catT = 8;
+    S.catVisits = 0;
     office.board.reset();
     S.camp.on(function (name) {
       if (name === 'goal') onGoal();
@@ -1538,7 +1590,7 @@
   }
 
   // luces del tablero
-  var HEX = { idle: 0x2a2940 };
+  var HEX = { idle: 0x1f2321 };
   Object.keys(C.colors).forEach(function (k) {
     HEX[k] = parseInt(C.colors[k].slice(1), 16);
   });
@@ -2316,6 +2368,7 @@
     b.addEventListener('click', function () {
       custom.color = cl[1];
       bot.setColor(cl[1]);
+      office.setPortraitColor(cl[1]);
       swBtns.forEach(function (x) {
         x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
       });
@@ -2440,8 +2493,8 @@
     if (Math.abs(S.day - lastSky) > 0.01) {
       lastSky = S.day;
       // fondo oscuro siempre (ambiente neón); de día, un poco más claro
-      stage.style.setProperty('--sky1', lerpHex('#221A30', '#3A2D4E', S.day));
-      stage.style.setProperty('--sky2', lerpHex('#0C0912', '#1A1326', S.day));
+      stage.style.setProperty('--sky1', lerpHex('#1A1D1C', '#2A2E2C', S.day));
+      stage.style.setProperty('--sky2', lerpHex('#080909', '#121413', S.day));
     }
 
     // guion y campaña
@@ -2451,6 +2504,7 @@
       updateLights();
       watchCampaign();
     }
+    catCuriosity(dt);
     updateConfetti(dt);
 
     // el botcito
@@ -2524,6 +2578,7 @@
   function init() {
     bot.setColor(custom.color);
     bot.bodyMat.color.set(custom.color);
+    office.setPortraitColor(custom.color);
     office.setName(custom.name);
     applyCompany();
     putToBed();
@@ -2537,7 +2592,7 @@
 
   // la tipografía se carga aparte: al llegar, se vuelven a dibujar los textos del 3D
   if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load('600 30px Fredoka'), document.fonts.load('500 20px Fredoka')])
+    Promise.all([document.fonts.load('600 30px Poppins'), document.fonts.load('500 20px Poppins')])
       .then(function () {
         office.setName(custom.name);
         applyCompany();

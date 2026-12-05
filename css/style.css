@@ -1,37 +1,27 @@
-@font-face { font-family: Fredoka; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/fredoka-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: Fredoka; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/fredoka-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: Fredoka; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/fredoka-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2"); }
 
+/* paleta Horizonts: negro y grafito, con el verde de la marca como acento (siempre oscura) */
 :root {
-  --ink: #25243A;
-  --ink2: #5B5A78;
-  --card: #FFFFFF;
-  --line: #D8D9EC;
-  --accent-bg: #15795F;
-  --accent-ink: #FFFFFF;
-  --focus: #1E9E7A;
-  --sky1: #1b1a33;
-  --sky2: #0f0e22;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #EEEDFB;
-    --ink2: #A9A8C9;
-    --chip-bg: #2E2D4A;
-    --card: #24233B;
-    --line: #3A3959;
-    --accent-bg: #5EE7C0;
-    --accent-ink: #0E2A22;
-    --focus: #5EE7C0;
-    color-scheme: dark;
-  }
+  --ink: #F2F4F3;
+  --ink2: #A3AAA6;
+  --chip-bg: #202322;
+  --card: #151717;
+  --line: #2A2E2C;
+  --accent-bg: #2BE07A;
+  --accent-ink: #06140C;
+  --focus: #2BE07A;
+  --alert: #F2C230;
+  --sky1: #1a1d1c;
+  --sky2: #080909;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
-  font-family: Fredoka, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   background: var(--sky2);
   line-height: 1.4;
@@ -74,14 +64,14 @@ button, input { font: inherit; color: inherit; }
 }
 .tubeLbl b { font-size: 0.8rem; font-weight: 600; }
 .tubeLbl .nm { display: none; font-size: 0.75rem; color: var(--ink2); white-space: nowrap; }
-.tubeLbl .prev { font-size: 0.68rem; color: #7A6CE0; white-space: nowrap; }
+.tubeLbl .prev { font-size: 0.68rem; color: #C9CECB; white-space: nowrap; }
 /* en los tubos, «ayer» se ve con el anillo del 3D; el texto aparece al pasar el mouse. En la meta se ve siempre */
 .tubeLbl:not(.goal) .prev { display: none; }
 .tubeLbl .prev:empty { display: none !important; }
 .tubeLbl:hover, .tubeLbl:focus-visible { z-index: 2; }
 .tubeLbl:hover .nm, .tubeLbl:focus-visible .nm, .tubeLbl:hover .prev, .tubeLbl:focus-visible .prev { display: block; }
-.tubeLbl.goal { border-color: #2FBF8A; }
-.tubeLbl.hl { border: 2px solid #FF6FD8; box-shadow: 0 0 8px rgba(255, 111, 216, 0.7); }
+.tubeLbl.goal { border-color: #2BE07A; }
+.tubeLbl.hl { border: 2px solid var(--alert); box-shadow: 0 0 8px rgba(242, 194, 48, 0.6); }
 .grpLbl {
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
   color: var(--ink2); background: var(--card); border-radius: 999px; padding: 1px 10px; opacity: 0.92;
@@ -90,25 +80,25 @@ button, input { font: inherit; color: inherit; }
   pointer-events: auto; cursor: pointer; width: 26px; height: 26px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; padding: 0;
   font-size: 0.95rem; font-weight: 700; line-height: 1;
-  /* neón, a juego con la sala: fondo oscuro, borde y signo rosados con brillo */
-  background: #2A1F3D; color: #FFB3EC; border: 2px solid #FF6FD8;
-  box-shadow: 0 0 10px rgba(255, 111, 216, 0.75), 0 2px 8px rgba(0, 0, 0, 0.35);
-  text-shadow: 0 0 6px rgba(255, 111, 216, 0.9);
+  /* aviso: fondo oscuro, borde y signo ámbar con un brillo suave */
+  background: #1E1A0C; color: #FFD86B; border: 2px solid var(--alert);
+  box-shadow: 0 0 10px rgba(242, 194, 48, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 0 6px rgba(242, 194, 48, 0.7);
 }
-.mk.ok { background: #1E3A33; color: #7CF5D0; border-color: #5EE7C0; box-shadow: 0 0 10px rgba(94, 231, 192, 0.7), 0 2px 8px rgba(0, 0, 0, 0.35); text-shadow: 0 0 6px rgba(94, 231, 192, 0.9); }
-.mk.hl { box-shadow: 0 0 0 4px rgba(255, 111, 216, 0.45), 0 0 18px rgba(255, 111, 216, 0.9); }
+.mk.ok { background: #0F2A1B; color: #7DF0AE; border-color: #2BE07A; box-shadow: 0 0 10px rgba(43, 224, 122, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35); text-shadow: 0 0 6px rgba(43, 224, 122, 0.7); }
+.mk.hl { box-shadow: 0 0 0 4px rgba(242, 194, 48, 0.4), 0 0 18px rgba(242, 194, 48, 0.8); }
 /* botón sobre el interruptor de la luz */
 .swLbl {
   position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer;
   padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
-  background: #2A1F3D; color: #FFE7F8; border: 2px solid #FF6FD8; box-shadow: 0 0 10px rgba(255, 111, 216, 0.6);
+  background: #0F2A1B; color: #E3FBEC; border: 2px solid #2BE07A; box-shadow: 0 0 10px rgba(43, 224, 122, 0.5);
 }
 .swLbl.pulse { animation: swPulse 1.6s ease-in-out infinite; }
-@keyframes swPulse { 0%, 100% { box-shadow: 0 0 6px rgba(255, 111, 216, 0.5); } 50% { box-shadow: 0 0 18px rgba(255, 111, 216, 1); } }
+@keyframes swPulse { 0%, 100% { box-shadow: 0 0 6px rgba(43, 224, 122, 0.45); } 50% { box-shadow: 0 0 18px rgba(43, 224, 122, 0.95); } }
 @media (prefers-reduced-motion: reduce) { .swLbl.pulse { animation: none; } }
 .sug.flash { animation: sugFlash 1.6s ease-out; }
-@keyframes sugFlash { 0%, 40% { box-shadow: 0 0 0 3px #FF6FD8; } 100% { box-shadow: 0 0 0 0 transparent; } }
-@media (prefers-reduced-motion: reduce) { .sug.flash { animation: none; box-shadow: 0 0 0 3px #FF6FD8; } }
+@keyframes sugFlash { 0%, 40% { box-shadow: 0 0 0 3px var(--alert); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .sug.flash { animation: none; box-shadow: 0 0 0 3px var(--alert); } }
 
 /* barra superior */
 .top {
@@ -189,7 +179,7 @@ button, input { font: inherit; color: inherit; }
 
 /* dashboard ampliado */
 .zoom {
-  position: absolute; inset: 0; z-index: 20; background: rgba(12, 11, 28, 0.72); display: flex;
+  position: absolute; inset: 0; z-index: 20; background: rgba(5, 6, 6, 0.78); display: flex;
   align-items: center; justify-content: center; padding: 16px;
 }
 .zoomBox { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; }
@@ -306,7 +296,7 @@ button, input { font: inherit; color: inherit; }
 /* tablero ampliado */
 .lightsCard { max-width: 1040px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-height: 94vh; overflow: auto; }
 .lightsCard h2 { margin: 0; }
-#lightsCanvas { width: 100%; height: auto; border-radius: 14px; background: #1B1A2E; cursor: pointer; touch-action: manipulation; }
+#lightsCanvas { width: 100%; height: auto; border-radius: 14px; background: #0E100F; cursor: pointer; touch-action: manipulation; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; color: var(--ink2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }

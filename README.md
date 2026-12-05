@@ -17,9 +17,9 @@ Three.js y la tipografía vienen dentro de la carpeta.
 3. **Simular campaña.** El botcito se despierta, se sienta y la campaña de 400 llamadas corre sola: se encienden las lucecitas de la mini tablet del escritorio y el dashboard de la pared sube en vivo.
    Mientras trabaja se levanta a hacer su día a día: le sirve comida al gato y lo acaricia, toma café, hace una pausa activa con pesas y sentadillas, y riega la plantita.
 4. **El muro de resultados.** Al costado derecho del escritorio, a su misma altura, hay una fila recta de tubos de vidrio, paralela a la pared del fondo y bien separados: ningún tubo tapa a otro ni al escritorio, y el gimnasio sigue en su lugar. La sala está ordenada por zonas: café y escritorio al fondo con el logo, el tablero de meta y el dashboard en la pared, gimnasio adelante a la izquierda, los tubos al centro, y la cama, la planta y el rincón del gato a la derecha. Cada llamada que termina sale de la tablet como una bolita y cae en el tubo de su resultado: una bolita es una llamada, y cada resultado tiene su color (el mismo en la tablet): gris no contestó, naranja buzón, violeta no es titular, rojo cortada, azul volver a llamar, rosado no interesado y verde aceptó. Así se ve de un vistazo dónde se pierden las llamadas (sin contacto: no contestó, buzón; contestaron: no es titular, cortada, volver a llamar, no interesado). Las aceptaciones van a un tablero de meta, colgado en la pared del fondo, con un hueco por cada una de las 24: se ve cuántos faltan. Toca un tubo o su número para ver esas llamadas en la tablet.
-   En la campaña de mañana, un anillo lila en cada tubo marca la altura que tuvo hoy, y el tablero dice cuántas hubo ayer.
-5. **El dashboard.** Tiene dos versiones del mismo tablero, con el estilo oscuro y los acentos neón de la sala:
-   - **En la pared** (se lee de lejos): las aceptaciones contra la meta en grande, con el porcentaje y una marca lila de la campaña anterior; una dona con el reparto de los resultados, y «Lo que revisó» el empleado digital, con las últimas llamadas que terminó (la más reciente marcada en menta).
+   En la campaña de mañana, un anillo blanco en cada tubo marca la altura que tuvo hoy, y el tablero dice cuántas hubo ayer.
+5. **El dashboard.** Tiene dos versiones del mismo tablero, con el mismo estilo negro y verde de la sala:
+   - **En la pared** (se lee de lejos): las aceptaciones contra la meta en grande, con el porcentaje y una marca blanca de la campaña anterior; una dona con el reparto de los resultados, y «Lo que revisó» el empleado digital, con las últimas llamadas que terminó (la más reciente marcada en verde).
    - **Ampliado** (clic en el dashboard): además, la tarjeta del empleado digital (su estado, llamadas en curso, sugerencias y cuántas se aplicaron), el embudo marcadas → contestaron → aceptaron, quiénes piden que los llamen, el motivo principal del «no» y cuántas horas habría tomado a un agente humano.
    En la campaña de mañana se ve cuánto llevaba la de hoy en el mismo momento.
 6. **Haz clic** en el botcito para que cuente cómo va la campaña, y en el dashboard para verlo en grande.
@@ -27,10 +27,14 @@ Three.js y la tipografía vienen dentro de la carpeta.
    El «!» y la tarjeta están enlazados: toca el «!» para ir a su sugerencia, o pasa el mouse por la tarjeta para ver brillar su evidencia en el muro. Al aplicarla, el «!» pasa a ✓.
    Las sugerencias no tienen hora fija: cada una tiene una regla (`detect` en `js/config.js`) que mira las cifras en vivo, solo cuenta llamadas ya resueltas y pide un mínimo de casos antes de opinar. Si llegan varias juntas, entran de a una. Si se aplica «Lanzar en la tarde», la campaña de mañana sale a las 2:00 p. m. y los buzones dejan de amontonarse al inicio.
    **La oficina recuerda tus decisiones.** Cada sugerencia que aplicas deja un objeto en la sala en ese momento, y sigue ahí en la próxima campaña: una nota «Próxima campaña: 2 p. m.» en el reloj de pared (que siempre marca la hora de la campaña), notas en la libreta del guion del escritorio (amarilla para el precio, rosa para la insistencia), una caja «Base nueva» en el mesón del café, el día marcado en el calendario y el router, que antes parpadeaba en ámbar y destellaba en rojo con cada llamada cortada, en verde fijo. Toca un objeto para ver su sugerencia.
-8. Al terminar, cae la noche pero la luz del cuarto queda prendida, para revisar los tubos con calma. El botcito se sienta en la cama a disfrutar su tiempo libre y va diciendo frases («¡Ya terminé mi trabajo!», «Mañana es un día duro… ¿me apagas la luz?»). En la pared de la puerta hay un interruptor con un halo rosado (y el botón «💡 Apagar la luz»): al tocarlo se apaga la luz y el botcito se acuesta a dormir. Si la vuelves a prender, se sienta otra vez. Antes de la campaña también sirve: prende la luz y el botcito despierta.
+8. Al terminar, cae la noche pero la luz del cuarto queda prendida, para revisar los tubos con calma. El botcito se sienta en la cama a disfrutar su tiempo libre y va diciendo frases («¡Ya terminé mi trabajo!», «Mañana es un día duro… ¿me apagas la luz?»). En la pared de la puerta hay un interruptor con un halo verde (y el botón «💡 Apagar la luz»): al tocarlo se apaga la luz y el botcito se acuesta a dormir. Si la vuelves a prender, se sienta otra vez. Antes de la campaña también sirve: prende la luz y el botcito despierta.
 9. **Lanzar la próxima campaña con tus cambios.** Es la misma campaña, pero mejora solo en lo que aplicaste. El dashboard muestra una línea tenue con la campaña anterior. Si llegas a la meta, hay fiesta. Al final aparece el resumen «Antes vs. Ahora», que explica qué logró cada decisión.
 
-**Muro de logros.** En la pared de la puerta, debajo del reloj y el calendario, cada campaña terminada cuelga un cuadro: «Campaña 1 · 16/24 aceptaciones», «Campaña 2 · 28/24 ⭐ ¡Meta cumplida!», con cuántos cambios se aplicaron. Quedan los tres últimos. Arriba, un neón rosado con unos audífonos, una onda de voz y la palabra «Logros». Toca un cuadro y el botcito lo cuenta.
+**Retrato familiar.** En la pared de la puerta, junto al interruptor, cuelga un retrato del empleado digital con su gato Mishi y su pareja. El empleado digital sale con el color y el nombre que elijas en «Personalizar». Tócalo y el botcito te habla de su familia.
+
+**Mishi, el gato.** Cuando el botcito le sirve comida y lo acaricia, salen corazones de los dos. Durante la campaña, Mishi se siente atraído por las bolitas: se acerca al tubo donde acaba de caer una, se queda mirando hacia arriba moviendo la cola y de vez en cuando les tira un zarpazo. Tras unas cuantas visitas se le pasa la curiosidad y vuelve a dormir a su cojín. Si le sirven comida, va corriendo al plato.
+
+**Muro de logros.** En la pared de la puerta, debajo del reloj y el calendario, cada campaña terminada cuelga un cuadro: «Campaña 1 · 16/24 aceptaciones», «Campaña 2 · 28/24 ⭐ ¡Meta cumplida!», con cuántos cambios se aplicaron. Quedan los tres últimos. Arriba, un neón verde con unos audífonos, una onda de voz y la palabra «Logros». Toca un cuadro y el botcito lo cuenta.
 
 «Reiniciar demo» lo devuelve todo al principio y conserva el nombre, el color y el logo. «1x / 2x» cambia la velocidad.
 
@@ -79,12 +83,12 @@ js/decisions.js   los objetos que dejan en la sala las sugerencias aplicadas
 js/dashboard.js   el dashboard de la pared
 js/main.js        la cámara, el guion del botcito, el panel de sugerencias y el resumen
 lib/              Three.js r128 (licencia MIT, incluida)
-fonts/            Fredoka (licencia OFL, incluida)
+fonts/            Poppins (licencia OFL, incluida)
 ```
 
 Todo el 3D se dibuja desde cero con formas básicas. No hay modelos ni imágenes descargados.
 
-Ambientación neón: pared del fondo oscura y pared lateral lila, luces moradas que bañan las paredes desde arriba, un letrero de neón con el nombre del empleado digital (cambia en «Personalizar»), el escritorio con borde cian y alfombras a cuadros. Los neones brillan más de noche. Los brillos son texturas dibujadas en el momento, sin efectos de posproceso.
+Estilo Horizonts: negro y grafito, con el verde de la marca (`#2BE07A`) solo como acento, y la tipografía Poppins. Paredes grafito, luces blancas que bañan las paredes desde arriba, un letrero de neón verde con el nombre del empleado digital (cambia en «Personalizar»), el escritorio con borde verde y alfombras a cuadros en grises. Los avisos («!») son ámbar y lo aplicado (✓) es verde. Los neones brillan más de noche. Los brillos son texturas dibujadas en el momento, sin efectos de posproceso.
 
 ## Atajos de prueba
 

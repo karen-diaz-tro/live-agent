@@ -9,7 +9,7 @@
 (function () {
   var T = window.THREE;
   var OD = window.OD;
-  var FONT = 'Fredoka, system-ui, sans-serif';
+  var FONT = 'Poppins, system-ui, sans-serif';
 
   function stdMat(color, o) {
     return new T.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.85, metalness: 0, flatShading: true }, o || {}));
@@ -64,14 +64,14 @@
     }
     return size;
   }
-  // alfombra a cuadros (cols x rows), en tonos malva
+  // alfombra a cuadros (cols x rows), en tonos grafito
   function checkerMat(cols, rows) {
     var w = cols * 32,
       h = rows * 32;
     var t = canvasTex(w, h);
     for (var i = 0; i < cols; i++)
       for (var j = 0; j < rows; j++) {
-        t.ctx.fillStyle = (i + j) % 2 ? '#C79AB6' : '#EBD3DE';
+        t.ctx.fillStyle = (i + j) % 2 ? '#2E3330' : '#363C39';
         t.ctx.fillRect(i * 32, j * 32, 32, 32);
       }
     t.tex.needsUpdate = true;
@@ -89,7 +89,7 @@
     scene.add(g);
 
     // ------------------------------------------------------------ luces
-    O.hemi = new T.HemisphereLight(0xf1e4ff, 0x7e5c8e, 1);
+    O.hemi = new T.HemisphereLight(0xf4f6f5, 0x505653, 1);
     g.add(O.hemi);
     O.sun = new T.DirectionalLight(0xfff3dc, 0.9);
     O.sun.position.set(8, 11, 8);
@@ -111,9 +111,9 @@
     var floorTex = canvasTex(256, 256);
     (function () {
       var c = floorTex.ctx;
-      c.fillStyle = '#E6CBBF';
+      c.fillStyle = '#4C524F';
       c.fillRect(0, 0, 256, 256);
-      c.strokeStyle = 'rgba(140,90,90,0.18)';
+      c.strokeStyle = 'rgba(0,0,0,0.25)';
       c.lineWidth = 3;
       c.strokeRect(1.5, 1.5, 253, 253);
       floorTex.tex.wrapS = floorTex.tex.wrapT = T.RepeatWrapping;
@@ -125,14 +125,14 @@
     floor.position.set(1.5, -0.15, 0.5);
     floor.receiveShadow = true;
     g.add(floor);
-    box(g, 13.5, 0.3, 9.5, '#7A5246', 1.5, -0.45, 0.5);
+    box(g, 13.5, 0.3, 9.5, '#1A1D1C', 1.5, -0.45, 0.5);
 
-    box(g, 13.5, 4.3, 0.25, '#3B2B55', 1.5, 2.15, -4.125);
-    box(g, 0.25, 4.3, 9.5, '#D8B4E2', -5.125, 2.15, 0.5);
-    box(g, 13.5, 0.08, 0.3, '#F3E7DD', 1.5, 4.34, -4.125);
-    box(g, 0.3, 0.08, 9.5, '#F3E7DD', -5.125, 4.34, 0.5);
-    box(g, 13, 0.18, 0.06, '#2A1F38', 1.5, 0.09, -3.97);
-    box(g, 0.06, 0.18, 9, '#B48CC4', -4.97, 0.09, 0.5);
+    box(g, 13.5, 4.3, 0.25, '#1E2220', 1.5, 2.15, -4.125);
+    box(g, 0.25, 4.3, 9.5, '#2C312E', -5.125, 2.15, 0.5);
+    box(g, 13.5, 0.08, 0.3, '#141716', 1.5, 4.34, -4.125);
+    box(g, 0.3, 0.08, 9.5, '#141716', -5.125, 4.34, 0.5);
+    box(g, 13, 0.18, 0.06, '#0F1110', 1.5, 0.09, -3.97);
+    box(g, 0.06, 0.18, 9, '#1A1D1C', -4.97, 0.09, 0.5);
 
     // alfombra bajo el escritorio y la silla (no llega a los tubos)
     box(g, 3.5, 0.03, 2.9, checkerMat(7, 6), -0.85, 0.015, -1.65);
@@ -197,7 +197,7 @@
     var dashG = new T.Group();
     dashG.position.set(1.0, 2.45, -3.95); // centrado sobre el escritorio y los tubos
     g.add(dashG);
-    box(dashG, 4.3, 2.5, 0.1, '#25243A', 0, 0, 0);
+    box(dashG, 4.3, 2.5, 0.1, '#0E100F', 0, 0, 0);
     O.dashMesh = new T.Mesh(new T.PlaneGeometry(4.0, 2.25), new T.MeshBasicMaterial({ map: O.dash.tex }));
     O.dashMesh.position.z = 0.056;
     dashG.add(O.dashMesh);
@@ -218,22 +218,22 @@
     // ------------------------------------------------------------ escritorio y silla
     var wood = '#CE9D70';
     // escritorio de 2,4 de ancho: de x = -2,05 a 0,35
-    box(g, 2.4, 0.1, 1.1, '#2F2640', -0.85, 0.85, -1.2);
+    box(g, 2.4, 0.1, 1.1, '#1C1F1E', -0.85, 0.85, -1.2);
     [
       [-1.95, -1.65],
       [-1.95, -0.75],
       [0.25, -1.65],
       [0.25, -0.75]
     ].forEach(function (p) {
-      box(g, 0.08, 0.8, 0.08, '#231C30', p[0], 0.4, p[1]);
+      box(g, 0.08, 0.8, 0.08, '#121413', p[0], 0.4, p[1]);
     });
-    box(g, 0.6, 0.62, 0.95, '#352A47', -0.08, 0.5, -1.2);
+    box(g, 0.6, 0.62, 0.95, '#262A28', -0.08, 0.5, -1.2);
     // chair
-    var chairC = '#7D74D6';
+    var chairC = '#3A403D';
     box(g, 0.72, 0.1, 0.72, chairC, -1.4, 0.46, -2.4);
     box(g, 0.72, 0.9, 0.1, chairC, -1.4, 0.95, -2.8);
-    cyl(g, 0.06, 0.06, 0.4, '#3A3950', -1.4, 0.24, -2.4, 10);
-    cyl(g, 0.36, 0.36, 0.05, '#3A3950', -1.4, 0.03, -2.4, 14);
+    cyl(g, 0.06, 0.06, 0.4, '#3A3F3D', -1.4, 0.24, -2.4, 10);
+    cyl(g, 0.36, 0.36, 0.05, '#3A3F3D', -1.4, 0.03, -2.4, 14);
 
     // mini tablet (400 lucecitas): apoyada de lado, frente al botcito, sin taparlo
     var COLS = 25,
@@ -246,11 +246,11 @@
     g.add(boardPivot);
     var TW = COLS * GAP + 0.1,
       TH = ROWS * GAP + 0.1;
-    box(boardPivot, TW, TH, 0.035, '#E8E6F6', 0, TH / 2, 0); // marco claro
-    box(boardPivot, TW - 0.04, TH - 0.04, 0.02, '#1B1A2E', 0, TH / 2, 0.012);
+    box(boardPivot, TW, TH, 0.035, '#2A2E2C', 0, TH / 2, 0); // marco grafito
+    box(boardPivot, TW - 0.04, TH - 0.04, 0.02, '#0E100F', 0, TH / 2, 0.012);
     var lightMesh = new T.InstancedMesh(new T.BoxGeometry(SZ, SZ, 0.012), new T.MeshBasicMaterial({ color: 0xffffff }), COLS * ROWS);
     var m4 = new T.Matrix4();
-    var col = new T.Color(0x2a2940);
+    var col = new T.Color(0x1f2321);
     for (var i = 0; i < COLS * ROWS; i++) {
       var cx = (i % COLS) - (COLS - 1) / 2;
       var cy = ROWS - 1 - Math.floor(i / COLS);
@@ -260,7 +260,7 @@
     }
     lightMesh.instanceMatrix.needsUpdate = true;
     boardPivot.add(lightMesh);
-    box(g, 0.5, 0.05, 0.05, '#C7C3E8', -1.4, 0.93, -1.42); // soporte trasero de la tablet
+    box(g, 0.5, 0.05, 0.05, '#3A3F3D', -1.4, 0.93, -1.42); // soporte trasero de la tablet
 
     var lightKey = new Int32Array(COLS * ROWS).fill(-1);
     var tmp = new T.Color();
@@ -316,41 +316,41 @@
     g.add(O.deskCup);
 
     // ------------------------------------------------------------ cafetería
-    box(g, 1.0, 0.9, 1.9, '#F3F0FB', -4.5, 0.45, -2.6);
-    box(g, 1.06, 0.06, 1.96, '#C7C3E8', -4.5, 0.93, -2.6);
-    box(g, 0.4, 0.56, 0.36, '#4A4864', -4.62, 1.24, -3.05);
-    box(g, 0.44, 0.06, 0.4, '#3A3950', -4.62, 1.55, -3.05);
-    box(g, 0.1, 0.04, 0.1, '#7CF5D0', -4.4, 1.35, -3.05, { emissive: 0x2fd9a0, emissiveIntensity: 0.9 });
-    var mug = cyl(g, 0.09, 0.08, 0.14, '#F29EB8', -4.35, 1.03, -2.2, 12);
+    box(g, 1.0, 0.9, 1.9, '#E9ECEA', -4.5, 0.45, -2.6);
+    box(g, 1.06, 0.06, 1.96, '#3A3F3D', -4.5, 0.93, -2.6);
+    box(g, 0.4, 0.56, 0.36, '#4A504D', -4.62, 1.24, -3.05);
+    box(g, 0.44, 0.06, 0.4, '#3A3F3D', -4.62, 1.55, -3.05);
+    box(g, 0.1, 0.04, 0.1, '#2BE07A', -4.4, 1.35, -3.05, { emissive: 0x2be07a, emissiveIntensity: 0.9 });
+    var mug = cyl(g, 0.09, 0.08, 0.14, '#2BE07A', -4.35, 1.03, -2.2, 12);
     mug.rotation.y = 0.3;
     // estante pequeño
     box(g, 0.12, 0.05, 1.2, '#CE9D70', -4.93, 2.0, -2.6);
     cyl(g, 0.08, 0.07, 0.13, '#FFFFFF', -4.88, 2.1, -2.9, 10);
-    cyl(g, 0.08, 0.07, 0.13, '#7CF5D0', -4.88, 2.1, -2.55, 10);
+    cyl(g, 0.08, 0.07, 0.13, '#2BE07A', -4.88, 2.1, -2.55, 10);
     cyl(g, 0.08, 0.07, 0.13, '#F8D55B', -4.88, 2.1, -2.2, 10);
 
     // ------------------------------------------------------------ mini gym
-    box(g, 1.15, 0.05, 2.2, '#9BE8D0', -3.2, 0.03, 2.4);
+    box(g, 1.15, 0.05, 2.2, '#1F2D27', -3.2, 0.03, 2.4);
     var db = new T.Group();
     db.position.set(-3.0, 0.13, 2.0);
-    cyl(db, 0.03, 0.03, 0.34, '#3A3950', 0, 0, 0, 8).rotation.z = Math.PI / 2;
+    cyl(db, 0.03, 0.03, 0.34, '#3A3F3D', 0, 0, 0, 8).rotation.z = Math.PI / 2;
     [-0.17, 0.17].forEach(function (x) {
-      var d = cyl(db, 0.1, 0.1, 0.08, '#3A3950', x, 0, 0, 10);
+      var d = cyl(db, 0.1, 0.1, 0.08, '#3A3F3D', x, 0, 0, 10);
       d.rotation.z = Math.PI / 2;
     });
     g.add(db);
     O.dumbbells = db;
-    sph(g, 0.34, '#F29EB8', -4.2, 0.34, 3.1);
-    sph(g, 0.14, '#4A4864', -2.6, 0.17, 3.0, 1, 0.9, 1);
+    sph(g, 0.34, '#2BE07A', -4.2, 0.34, 3.1);
+    sph(g, 0.14, '#4A504D', -2.6, 0.17, 3.0, 1, 0.9, 1);
 
     // ------------------------------------------------------------ cama y lámpara
-    box(g, 1.75, 0.3, 2.45, '#8E86D8', 6.7, 0.15, -2.78);
-    box(g, 1.62, 0.22, 2.3, '#F7DCE8', 6.7, 0.41, -2.78);
-    box(g, 1.85, 0.95, 0.1, '#8E86D8', 6.7, 0.78, -3.97);
+    box(g, 1.75, 0.3, 2.45, '#2F3432', 6.7, 0.15, -2.78);
+    box(g, 1.62, 0.22, 2.3, '#E4E7E5', 6.7, 0.41, -2.78);
+    box(g, 1.85, 0.95, 0.1, '#2F3432', 6.7, 0.78, -3.97);
     box(g, 0.95, 0.14, 0.58, '#FFFFFF', 6.7, 0.59, -3.05);
     box(g, 0.56, 0.56, 0.5, '#CE9D70', 5.3, 0.28, -3.7);
-    cyl(g, 0.12, 0.12, 0.04, '#3A3950', 5.3, 0.58, -3.7, 12);
-    cyl(g, 0.025, 0.025, 0.3, '#3A3950', 5.3, 0.75, -3.7, 8);
+    cyl(g, 0.12, 0.12, 0.04, '#3A3F3D', 5.3, 0.58, -3.7, 12);
+    cyl(g, 0.025, 0.025, 0.3, '#3A3F3D', 5.3, 0.75, -3.7, 8);
     O.lampShadeMat = new T.MeshStandardMaterial({ color: 0xffe6b8, emissive: 0xffc27a, emissiveIntensity: 0.05, roughness: 0.6, flatShading: true });
     var shade = cyl(g, 0.13, 0.22, 0.26, O.lampShadeMat, 5.3, 1.0, -3.7, 14);
     shade.castShadow = false;
@@ -391,7 +391,7 @@
       var ear = new T.Mesh(new T.ConeGeometry(0.07, 0.14, 4), stdMat('#E08C45'));
       ear.position.set(s * 0.13, 0.22, 0);
       headG.add(ear);
-      var eye = new T.Mesh(new T.SphereGeometry(0.03, 8, 6), stdMat('#25243A'));
+      var eye = new T.Mesh(new T.SphereGeometry(0.03, 8, 6), stdMat('#111312'));
       eye.position.set(s * 0.09, 0.03, 0.19);
       headG.add(eye);
     });
@@ -412,7 +412,7 @@
       cat.add(lg);
       legs.push(lg);
     });
-    cyl(g, 0.2, 0.16, 0.07, '#7CF5D0', 5.45, 0.04, 2.0, 14);
+    cyl(g, 0.2, 0.16, 0.07, '#2BE07A', 5.45, 0.04, 2.0, 14);
     // croquetas en el plato
     var kibble = new T.Group();
     kibble.position.set(5.45, 0.08, 2.0);
@@ -436,12 +436,31 @@
     g.add(foodBag);
     O.foodBag = foodBag;
 
-    // estado del gato: 'rest' (dormido) o 'eat' (comiendo en el plato)
+    // estado del gato: 'rest' (dormido en su cojín), 'eat' (comiendo en el plato) o
+    // 'watch' (curioso: mirando las bolitas de un tubo)
     var catMode = 'rest',
       catT = 0,
       catMoving = false;
+    var WATCH = { x: 0, z: 0, ry: Math.PI }; // mira hacia los tubos (hacia el fondo de la sala)
+    var watchLeft = 0, // segundos de curiosidad que le quedan; al acabarse vuelve a su cojín
+      swipeT = 0;
     O.catGo = function (mode) {
       catMode = mode;
+    };
+    // se acerca a mirar un tubo (x, z: dónde sentarse). Si está comiendo, la comida gana.
+    O.catWatch = function (x, z) {
+      if (catMode === 'eat') return;
+      catMode = 'watch';
+      WATCH.x = x;
+      WATCH.z = z;
+      watchLeft = 9;
+    };
+    O.catMode = function () {
+      return catMode;
+    };
+    // cabeza del gato en la sala (para que le salgan corazones)
+    O.catHead = function (out) {
+      return headG.getWorldPosition(out);
     };
     function angLerp(a0, a1, k) {
       var d = ((a1 - a0 + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
@@ -494,8 +513,8 @@
     };
 
     // ------------------------------------------------------------ ambientación neón
-    // Luces moradas que bañan las paredes desde arriba, letrero de neón con el nombre del empleado
-    // digital y bordes cian en el escritorio. Brillan más de noche (ver setDaylight).
+    // Luces blancas que bañan las paredes desde arriba, letrero de neón verde con el nombre del empleado
+    // digital y bordes verdes en el escritorio. Brillan más de noche (ver setDaylight).
     var ADD = { transparent: true, depthWrite: false, blending: T.AdditiveBlending };
     // haz de luz: brillante arriba y se apaga hacia abajo
     function washTex(r, gg, b) {
@@ -525,9 +544,9 @@
       t.tex.needsUpdate = true;
       return t.tex;
     }
-    var washMat = new T.MeshBasicMaterial(Object.assign({ map: washTex(190, 110, 255), opacity: 0.8 }, ADD));
-    var washMatSide = new T.MeshBasicMaterial(Object.assign({ map: washTex(255, 140, 230), opacity: 0.6 }, ADD));
-    var fixtureMat = stdMat('#2A1F38');
+    var washMat = new T.MeshBasicMaterial(Object.assign({ map: washTex(235, 242, 238), opacity: 0.8 }, ADD));
+    var washMatSide = new T.MeshBasicMaterial(Object.assign({ map: washTex(43, 224, 122), opacity: 0.6 }, ADD));
+    var fixtureMat = stdMat('#0F1110');
     var washes = [];
     // pared del fondo
     [-3.9, -1.3, 1.8, 4.45].forEach(function (x) {
@@ -546,7 +565,7 @@
     });
     washes.push(washMat, washMatSide);
     // luces de color: tiñen los objetos de la sala
-    O.neonLights = [new T.PointLight(0xb06cff, 0.8, 8, 2), new T.PointLight(0xb06cff, 0.8, 8, 2), new T.PointLight(0x3ff0ff, 0.6, 3, 2)];
+    O.neonLights = [new T.PointLight(0xeef3f0, 0.8, 8, 2), new T.PointLight(0xeef3f0, 0.8, 8, 2), new T.PointLight(0x2be07a, 0.6, 3, 2)];
     O.neonLights[0].position.set(-2.2, 3.4, -3.2);
     O.neonLights[1].position.set(3.6, 3.4, -3.2);
     O.neonLights[2].position.set(-0.85, 0.45, -0.3);
@@ -567,22 +586,22 @@
       c.textBaseline = 'middle';
       fitText(c, name, 900, 250, 600);
       c.lineJoin = 'round';
-      c.shadowColor = '#3FF4FF';
+      c.shadowColor = '#2BE07A';
       c.shadowBlur = 42;
       c.lineWidth = 14;
-      c.strokeStyle = 'rgba(63,244,255,0.85)';
+      c.strokeStyle = 'rgba(43,224,122,0.85)';
       c.strokeText(name, 512, 165);
       c.shadowBlur = 18;
       c.strokeText(name, 512, 165);
       c.shadowBlur = 0;
       c.lineWidth = 5;
-      c.strokeStyle = '#EFFFFF';
+      c.strokeStyle = '#EFFFF5';
       c.strokeText(name, 512, 165);
       neon.tex.needsUpdate = true;
     }
 
-    // escritorio con borde de neón cian y su reflejo en el piso
-    var cyanMat = new T.MeshBasicMaterial({ color: 0x5ff6ff });
+    // escritorio con borde de neón verde y su reflejo en el piso
+    var cyanMat = new T.MeshBasicMaterial({ color: 0x2be07a });
     [
       [2.44, 0.03, 0.03, -0.85, 0.8, -0.64],
       [2.44, 0.03, 0.03, -0.85, 0.8, -1.76],
@@ -593,7 +612,7 @@
       m.position.set(s[3], s[4], s[5]);
       g.add(m);
     });
-    var deskGlowMat = new T.MeshBasicMaterial(Object.assign({ map: spotTex(80, 240, 255), opacity: 0.55 }, ADD));
+    var deskGlowMat = new T.MeshBasicMaterial(Object.assign({ map: spotTex(43, 224, 122), opacity: 0.55 }, ADD));
     var deskGlow = new T.Mesh(new T.PlaneGeometry(3.6, 2.2), deskGlowMat);
     deskGlow.rotation.x = -Math.PI / 2;
     deskGlow.position.set(-0.85, 0.04, -1.2);
@@ -601,14 +620,14 @@
     washes.push(deskGlowMat);
 
     // ------------------------------------------------------------ interruptor de la luz (pared de la puerta)
-    // Se toca con el mouse: apaga o prende la luz del cuarto. Un halo rosado lo hace fácil de encontrar.
+    // Se toca con el mouse: apaga o prende la luz del cuarto. Un halo verde lo hace fácil de encontrar.
     var swG = new T.Group();
     swG.position.set(-4.97, 1.3, 2.3);
     g.add(swG);
-    var swPlate = box(swG, 0.03, 0.3, 0.2, '#F7F2FA', 0, 0, 0);
-    var swKey = box(swG, 0.05, 0.11, 0.08, '#D9CFE6', 0.03, 0, 0);
+    var swPlate = box(swG, 0.03, 0.3, 0.2, '#E9ECEA', 0, 0, 0);
+    var swKey = box(swG, 0.05, 0.11, 0.08, '#C9CECB', 0.03, 0, 0);
     swPlate.userData.lightSwitch = swKey.userData.lightSwitch = true;
-    var swHaloMat = new T.MeshBasicMaterial(Object.assign({ map: spotTex(255, 120, 220), opacity: 0 }, ADD));
+    var swHaloMat = new T.MeshBasicMaterial(Object.assign({ map: spotTex(43, 224, 122), opacity: 0 }, ADD));
     var swHalo = new T.Mesh(new T.PlaneGeometry(0.8, 0.8), swHaloMat);
     swHalo.rotation.y = Math.PI / 2;
     swHalo.position.x = -0.012;
@@ -627,8 +646,155 @@
     O.ceilLight.position.set(1.5, 4.0, 0.5);
     g.add(O.ceilLight);
 
+    // ------------------------------------------------------------ retrato familiar (pared de la puerta, junto al interruptor)
+    // El empleado digital con su gato Mishi y su pareja. Toma el color y el nombre que elija el cliente.
+    var portrait = canvasTex(512, 420);
+    var portraitG = new T.Group();
+    portraitG.position.set(-4.96, 2.25, 3.35);
+    g.add(portraitG);
+    var pFrame = box(portraitG, 0.05, 0.98, 1.16, '#CE9D70', 0, 0, 0);
+    var pMesh = new T.Mesh(new T.PlaneGeometry(1.04, 0.86), new T.MeshBasicMaterial({ map: portrait.tex }));
+    pMesh.rotation.y = Math.PI / 2;
+    pMesh.position.x = 0.03;
+    portraitG.add(pMesh);
+    pFrame.userData.portrait = pMesh.userData.portrait = true;
+    O.portrait = portraitG;
+    var portraitColor = '#EEF1EF',
+      portraitName = '';
+    // un botcito dibujado de frente: cabeza redonda, visor oscuro con ojos felices y antena
+    function bot2D(c, x, y, s, color, eyes) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.ellipse(x, y + s * 1.05, s * 0.6, s * 0.55, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = '#3A3F3D';
+      c.lineWidth = s * 0.07;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(x, y - s * 0.95);
+      c.lineTo(x, y - s * 1.32);
+      c.stroke();
+      c.fillStyle = eyes;
+      c.beginPath();
+      c.arc(x, y - s * 1.38, s * 0.12, 0, Math.PI * 2);
+      c.fill();
+      var gr = c.createRadialGradient(x - s * 0.35, y - s * 0.4, s * 0.1, x, y, s);
+      gr.addColorStop(0, 'rgba(255,255,255,0.55)');
+      gr.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = color;
+      c.beginPath();
+      c.arc(x, y, s, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = gr;
+      c.fill();
+      rr(c, x - s * 0.74, y - s * 0.3, s * 1.48, s * 0.72, s * 0.36);
+      c.fillStyle = '#111312';
+      c.fill();
+      c.strokeStyle = eyes;
+      c.lineWidth = s * 0.1;
+      [-1, 1].forEach(function (k) {
+        c.beginPath();
+        c.arc(x + k * s * 0.32, y + s * 0.1, s * 0.15, Math.PI * 1.15, Math.PI * 1.85);
+        c.stroke();
+      });
+      c.lineWidth = s * 0.07;
+      c.beginPath();
+      c.arc(x, y + s * 0.1, s * 0.13, Math.PI * 0.2, Math.PI * 0.8);
+      c.stroke();
+    }
+    function cat2D(c, x, y, k) {
+      c.strokeStyle = '#E08C45';
+      c.lineWidth = k * 0.16;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(x + k * 0.5, y + k * 0.6);
+      c.quadraticCurveTo(x + k * 1.05, y + k * 0.5, x + k * 0.9, y - k * 0.05);
+      c.stroke();
+      c.fillStyle = '#F0A25C';
+      c.beginPath();
+      c.ellipse(x, y + k * 0.45, k * 0.62, k * 0.48, 0, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#E08C45';
+      [-1, 1].forEach(function (s) {
+        c.beginPath();
+        c.moveTo(x + s * k * 0.38, y - k * 0.5);
+        c.lineTo(x + s * k * 0.12, y - k * 0.42);
+        c.lineTo(x + s * k * 0.36, y - k * 0.2);
+        c.fill();
+      });
+      c.fillStyle = '#F0A25C';
+      c.beginPath();
+      c.arc(x, y - k * 0.12, k * 0.42, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = '#3A2A1E';
+      c.lineWidth = k * 0.06;
+      [-1, 1].forEach(function (s) {
+        c.beginPath();
+        c.arc(x + s * k * 0.16, y - k * 0.14, k * 0.08, Math.PI * 1.1, Math.PI * 1.9);
+        c.stroke();
+      });
+      c.fillStyle = '#E8707A';
+      c.beginPath();
+      c.arc(x, y - k * 0.02, k * 0.045, 0, Math.PI * 2);
+      c.fill();
+    }
+    function heart2D(c, x, y, s, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.moveTo(x, y + s * 0.9);
+      c.bezierCurveTo(x - s * 1.5, y - s * 0.1, x - s * 0.6, y - s * 1.2, x, y - s * 0.35);
+      c.bezierCurveTo(x + s * 0.6, y - s * 1.2, x + s * 1.5, y - s * 0.1, x, y + s * 0.9);
+      c.fill();
+    }
+    function drawPortrait() {
+      var c = portrait.ctx;
+      c.clearRect(0, 0, 512, 420);
+      c.fillStyle = '#F4EFE6'; // paspartú
+      c.fillRect(0, 0, 512, 420);
+      // la foto: fondo cálido, con luces desenfocadas y un piso suave
+      c.save();
+      rr(c, 28, 26, 456, 316, 10);
+      c.clip();
+      var bg = c.createLinearGradient(0, 26, 0, 342);
+      bg.addColorStop(0, '#F8DDBD');
+      bg.addColorStop(1, '#EDB48C');
+      c.fillStyle = bg;
+      c.fillRect(28, 26, 456, 316);
+      [[90, 80, 34], [420, 70, 26], [460, 190, 40], [70, 220, 22]].forEach(function (b) {
+        c.fillStyle = 'rgba(255,255,255,0.22)';
+        c.beginPath();
+        c.arc(b[0], b[1], b[2], 0, Math.PI * 2);
+        c.fill();
+      });
+      c.fillStyle = 'rgba(120,70,40,0.12)';
+      c.beginPath();
+      c.ellipse(256, 330, 220, 40, 0, 0, Math.PI * 2);
+      c.fill();
+      // la pareja (otro color, para distinguirla) y el empleado digital, juntitos
+      var partner = portraitColor.toUpperCase() === '#F8D55B' ? '#EEF1EF' : '#F8D55B';
+      bot2D(c, 338, 168, 74, partner, '#7FD0FF');
+      bot2D(c, 180, 176, 70, portraitColor, '#2BE07A');
+      heart2D(c, 258, 70, 20, '#F2628A');
+      // Mishi adelante, al centro
+      cat2D(c, 258, 268, 68);
+      c.restore();
+      // pie de foto
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      var cap = (portraitName || 'Lía') + ', Mishi y su pareja';
+      fitText(c, cap, 440, 30, 500);
+      c.fillStyle = '#3A3F3D';
+      c.fillText(cap, 256, 382);
+      portrait.tex.needsUpdate = true;
+    }
+    // color del cuerpo del empleado digital en el retrato
+    O.setPortraitColor = function (color) {
+      portraitColor = color;
+      drawPortrait();
+    };
+
     // ------------------------------------------------------------ muro de logros (pared de la puerta)
-    // Cada campaña terminada cuelga un cuadro con sus aceptaciones. Arriba, un neón rosado con unos
+    // Cada campaña terminada cuelga un cuadro con sus aceptaciones. Arriba, un neón verde con unos
     // audífonos y una onda de voz, en lo alto de la pared, sobre el reloj y el calendario.
     var trophyNeon = canvasTex(1024, 320);
     (function () {
@@ -636,8 +802,8 @@
       function glow(fn) {
         c.lineCap = 'round';
         c.lineJoin = 'round';
-        c.strokeStyle = 'rgba(255,111,216,0.85)';
-        c.shadowColor = '#FF6FD8';
+        c.strokeStyle = 'rgba(43,224,122,0.85)';
+        c.shadowColor = '#2BE07A';
         c.shadowBlur = 36;
         c.lineWidth = 13;
         fn();
@@ -645,7 +811,7 @@
         fn();
         c.shadowBlur = 0;
         c.lineWidth = 4.5;
-        c.strokeStyle = '#FFF0FB';
+        c.strokeStyle = '#EFFFF5';
         fn();
       }
       // audífonos
@@ -683,8 +849,8 @@
     trophyNeonMesh.rotation.y = Math.PI / 2;
     trophyNeonMesh.position.set(-4.965, 3.62, -0.55);
     g.add(trophyNeonMesh);
-    // placa oscura detrás del neón, para que resalte sobre la pared lila
-    box(g, 0.03, 0.66, 2.05, '#2A1F3D', -4.985, 3.62, -0.55);
+    // placa oscura detrás del neón, para que resalte sobre la pared
+    box(g, 0.03, 0.66, 2.05, '#151717', -4.985, 3.62, -0.55);
 
     // tres cuadros entre el café y la puerta, debajo del reloj y el calendario (se ven desde la cámara inicial);
     // si hay más campañas, quedan las tres últimas
@@ -701,48 +867,48 @@
       var W = 256,
         H = 300;
       c.clearRect(0, 0, W, H);
-      c.fillStyle = '#2A1F3D';
+      c.fillStyle = '#151717';
       c.fillRect(0, 0, W, H);
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       if (!rec) {
         // cuadro vacío: invita a lanzar la primera campaña
         c.setLineDash([12, 10]);
-        c.strokeStyle = 'rgba(255,179,236,0.7)';
+        c.strokeStyle = 'rgba(43,224,122,0.6)';
         c.lineWidth = 5;
         c.strokeRect(14, 14, W - 28, H - 28);
         c.setLineDash([]);
-        c.fillStyle = '#FFB3EC';
+        c.fillStyle = '#2BE07A';
         c.font = '500 30px ' + FONT;
         c.fillText('Aquí colgarán', W / 2, H / 2 - 22);
         c.fillText('tus campañas', W / 2, H / 2 + 20);
         return;
       }
       var goal = rec.success >= rec.goal;
-      var accent = goal ? '#5EE7C0' : '#C9A6FF';
+      var accent = goal ? '#2BE07A' : '#E9ECEA';
       c.strokeStyle = accent;
       c.lineWidth = 8;
       c.strokeRect(8, 8, W - 16, H - 16);
       c.fillStyle = '#FFFFFF';
       c.font = '600 32px ' + FONT;
       c.fillText('Campaña ' + rec.n, W / 2, 46);
-      c.fillStyle = '#C9B8E8';
+      c.fillStyle = '#9AA19D';
       c.font = '500 22px ' + FONT;
       c.fillText(rec.which === 'tomorrow' ? 'con tus cambios' : 'la primera', W / 2, 78);
       c.fillStyle = accent;
       c.font = '600 72px ' + FONT;
       c.fillText(rec.success + '/' + rec.goal, W / 2, 140);
-      c.fillStyle = '#E9DDFB';
+      c.fillStyle = '#D5DAD7';
       c.font = '500 22px ' + FONT;
       c.fillText('aceptaciones', W / 2, 188);
       // barra de avance hacia la meta
       rr(c, 30, 210, W - 60, 16, 8);
-      c.fillStyle = '#463863';
+      c.fillStyle = '#2A2E2C';
       c.fill();
       rr(c, 30, 210, Math.max(16, (W - 60) * Math.min(1, rec.success / rec.goal)), 16, 8);
       c.fillStyle = accent;
       c.fill();
-      c.fillStyle = goal ? '#5EE7C0' : '#C9B8E8';
+      c.fillStyle = goal ? '#2BE07A' : '#9AA19D';
       c.font = '600 24px ' + FONT;
       c.fillText(goal ? '⭐ ¡Meta cumplida!' : rec.applied ? rec.applied + (rec.applied === 1 ? ' cambio' : ' cambios') : 'sin cambios', W / 2, 258);
     }
@@ -750,7 +916,7 @@
       var fg = new T.Group();
       var s = TROPHY_SLOTS[slot];
       fg.position.set(-4.96, s[0], s[1]);
-      var frame = box(fg, 0.05, 0.74, 0.64, '#1E1729', 0, 0, 0);
+      var frame = box(fg, 0.05, 0.74, 0.64, '#0E100F', 0, 0, 0);
       var t = canvasTex(256, 300);
       drawTrophy(t.ctx, rec);
       t.tex.needsUpdate = true;
@@ -828,16 +994,18 @@
       rr(c, 2, 2, 356, 96, 18);
       c.fillStyle = '#FFFFFF';
       c.fill();
-      c.fillStyle = '#7A79A0';
+      c.fillStyle = '#6B716E';
       c.font = '500 20px ' + FONT;
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText('Empleado digital', 180, 24);
       fitText(c, name, 320, 46, 600);
-      c.fillStyle = '#25243A';
+      c.fillStyle = '#111312';
       c.fillText(name, 180, 64);
       plaque.tex.needsUpdate = true;
       drawNeon(name);
+      portraitName = name;
+      drawPortrait();
     };
 
     O.setCompany = function (company, img) {
@@ -854,15 +1022,15 @@
           h = img.height * k;
         c.drawImage(img, 256 - w / 2, 144 - h / 2, w, h);
       } else {
-        c.fillStyle = '#25243A';
+        c.fillStyle = '#111312';
         c.beginPath();
         c.arc(256, 108, 58, 0, Math.PI * 2);
         c.fill();
-        c.fillStyle = '#7CF5D0';
+        c.fillStyle = '#2BE07A';
         c.font = '600 70px ' + FONT;
         c.fillText((company || '?').charAt(0).toUpperCase(), 256, 112);
         fitText(c, company, 420, 52, 600);
-        c.fillStyle = '#25243A';
+        c.fillStyle = '#111312';
         c.fillText(company, 256, 220);
       }
       logo.tex.needsUpdate = true;
@@ -870,11 +1038,11 @@
       var d = doorSign.ctx;
       d.clearRect(0, 0, 512, 160);
       rr(d, 2, 2, 508, 156, 26);
-      d.fillStyle = '#25243A';
+      d.fillStyle = '#111312';
       d.fill();
       d.textAlign = 'center';
       d.textBaseline = 'middle';
-      d.fillStyle = '#7CF5D0';
+      d.fillStyle = '#2BE07A';
       fitText(d, company, 440, 70, 600);
       d.fillText(company, 256, 82);
       doorSign.tex.needsUpdate = true;
@@ -900,13 +1068,13 @@
       O.hemi.intensity = 0.34 + 0.5 * v + 0.55 * O.room * night;
       O.sun.intensity = 0.05 + 0.7 * v;
       if (O.ceilLight) O.ceilLight.intensity = 0.9 * O.room * night;
-      O.sun.color.set(lerpHex('#9FB0FF', '#FFF3DC', v));
+      O.sun.color.set(lerpHex('#C8D0DA', '#FFF6E8', v));
       if (washes) {
-        washes[0].opacity = 0.55 + 0.4 * (1 - v);
-        washes[1].opacity = 0.4 + 0.35 * (1 - v);
+        washes[0].opacity = 0.22 + 0.22 * (1 - v);
+        washes[1].opacity = 0.18 + 0.22 * (1 - v);
         washes[2].opacity = 0.35 + 0.3 * (1 - v);
         if (trophyNeonMat) trophyNeonMat.opacity = 0.7 + 0.3 * (1 - v);
-        O.neonLights[0].intensity = O.neonLights[1].intensity = 0.5 + 0.7 * (1 - v);
+        O.neonLights[0].intensity = O.neonLights[1].intensity = 0.45 + 0.4 * (1 - v);
         O.neonLights[2].intensity = 0.35 + 0.5 * (1 - v);
       }
       if (Math.abs(v - lastSky) > 0.012) {
@@ -925,13 +1093,23 @@
       dt = Math.min(dt || 0.016, 0.1);
       O.trophies.update(dt);
       // gato
-      var tg = catMode === 'eat' ? EAT : REST;
+      var tg = catMode === 'eat' ? EAT : catMode === 'watch' ? WATCH : REST;
       var dx = tg.x - cat.position.x,
         dz = tg.z - cat.position.z,
         dist = Math.sqrt(dx * dx + dz * dz);
       catMoving = dist > 0.03;
+      var watching = catMode === 'watch' && !catMoving;
+      // la curiosidad se le pasa sola: sin bolitas nuevas que mirar, vuelve a dormir
+      if (watching) {
+        watchLeft -= dt;
+        if (watchLeft <= 0) catMode = 'rest';
+      }
+      headG.rotation.x = 0;
+      headG.rotation.y = 0;
+      legs[0].position.z = 0.3;
       if (catMoving) {
-        var step = Math.min(dist, 1.1 * dt);
+        // a la comida va corriendo
+        var step = Math.min(dist, (catMode === 'eat' ? 1.8 : 1.1) * dt);
         cat.position.x += (dx / dist) * step;
         cat.position.z += (dz / dist) * step;
         cat.rotation.y = angLerp(cat.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 8));
@@ -948,13 +1126,25 @@
         if (catMode === 'eat') {
           headG.position.y = 0.3 + Math.sin(t * 7) * 0.025;
           headG.position.z = 0.5;
+        } else if (watching) {
+          // mira hacia arriba, siguiendo las bolitas, y de vez en cuando les tira un zarpazo
+          headG.position.y = 0.46;
+          headG.position.z = 0.42;
+          headG.rotation.x = -0.45 + Math.sin(t * 2.3) * 0.12;
+          headG.rotation.y = Math.sin(t * 0.9) * 0.3;
+          swipeT += dt;
+          var ph = swipeT % 2.4;
+          var lift = ph < 0.45 ? Math.sin((ph / 0.45) * Math.PI) : 0;
+          legs[0].position.y = 0.1 + lift * 0.22;
+          legs[0].position.z = 0.3 + lift * 0.12;
         } else {
           headG.position.y = 0.42;
           headG.position.z = 0.42;
         }
       }
       catBody.scale.y = 0.7 * (1 + Math.sin(t * 1.6) * 0.03);
-      tail.rotation.z = Math.sin(t * 1.3) * 0.25;
+      // curioso, mueve la cola rápido
+      tail.rotation.z = catMode === 'watch' ? Math.sin(t * 4) * 0.4 : Math.sin(t * 1.3) * 0.25;
       // corazones
       hearts.forEach(function (hs) {
         if (!hs.visible) return;

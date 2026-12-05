@@ -12,7 +12,7 @@
 (function () {
   var T = window.THREE;
   var OD = window.OD;
-  var FONT = 'Fredoka, system-ui, sans-serif';
+  var FONT = 'Poppins, system-ui, sans-serif';
 
   function mat(color, o) {
     return new T.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.8, metalness: 0, flatShading: true }, o || {}));
@@ -92,7 +92,7 @@
     clockG.position.set(-4.96, 2.8, -1.0);
     clockG.rotation.y = Math.PI / 2;
     g.add(clockG);
-    var rim = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 0.06, 32), mat('#7D74D6'));
+    var rim = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 0.06, 32), mat('#2A2E2C'));
     rim.rotation.x = Math.PI / 2;
     clockG.add(rim);
     var face = tex(256, 256);
@@ -108,7 +108,7 @@
       c.beginPath();
       c.arc(128, 128, 126, 0, Math.PI * 2);
       c.fill();
-      c.fillStyle = '#25243A';
+      c.fillStyle = '#111312';
       for (var i = 0; i < 12; i++) {
         var a = (i / 12) * Math.PI * 2;
         c.beginPath();
@@ -127,8 +127,8 @@
         c.lineTo(128 + Math.sin(ang) * len, 128 - Math.cos(ang) * len);
         c.stroke();
       }
-      hand((((h % 12) + mm / 60) / 12) * Math.PI * 2, 58, 11, '#25243A');
-      hand((mm / 60) * Math.PI * 2, 88, 7, '#25243A');
+      hand((((h % 12) + mm / 60) / 12) * Math.PI * 2, 58, 11, '#111312');
+      hand((mm / 60) * Math.PI * 2, 88, 7, '#111312');
       c.fillStyle = '#E8A020';
       c.beginPath();
       c.arc(128, 128, 9, 0, Math.PI * 2);
@@ -169,9 +169,9 @@
           row = Math.floor((d + 1) / 7);
         var x = 20 + col * 30,
           y = 76 + row * 34;
-        lines(c, [String(d + 1)], x + 6, y, 17, 0, d === 4 ? '#25243A' : '#8B8FA8', d === 4 ? 600 : 500);
+        lines(c, [String(d + 1)], x + 6, y, 17, 0, d === 4 ? '#111312' : '#8B8FA8', d === 4 ? 600 : 500);
         if (marked && d === 4) {
-          c.strokeStyle = '#15795F';
+          c.strokeStyle = '#169A50';
           c.lineWidth = 4;
           c.beginPath();
           c.arc(x + 6, y, 15, 0, Math.PI * 2);
@@ -179,7 +179,7 @@
         }
       }
       if (marked) {
-        c.fillStyle = '#15795F';
+        c.fillStyle = '#169A50';
         rr(c, 14, 228, 196, 30, 10);
         c.fill();
         lines(c, ['Recontactar'], 112, 244, 19, 0, '#FFFFFF', 600);
@@ -197,7 +197,7 @@
     bookG.position.set(-0.18, 0.905, -1.07);
     bookG.rotation.y = -0.25;
     g.add(bookG);
-    box(bookG, 0.52, 0.025, 0.38, '#5B57A8', 0, 0, 0);
+    box(bookG, 0.52, 0.025, 0.38, '#1C1F1E', 0, 0, 0);
     var page = tex(256, 188);
     (function () {
       var c = page.ctx;
@@ -211,12 +211,12 @@
         c.lineTo(246, y);
         c.stroke();
       }
-      c.strokeStyle = '#D9C3E8';
+      c.strokeStyle = '#D5DAD7';
       c.beginPath();
       c.moveTo(128, 0);
       c.lineTo(128, 188);
       c.stroke();
-      lines(c, ['Guion'], 64, 28, 24, 0, '#5B57A8', 600);
+      lines(c, ['Guion'], 64, 28, 24, 0, '#1C1F1E', 600);
       page.tex.needsUpdate = true;
     })();
     var pageMesh = new T.Mesh(new T.PlaneGeometry(0.5, 0.36), new T.MeshBasicMaterial({ map: page.tex }));
@@ -246,7 +246,7 @@
       c.fillStyle = '#FFFFFF';
       rr(c, 0, 0, 200, 120, 14);
       c.fill();
-      lines(c, ['Base', 'nueva'], 100, 40, 36, 40, '#15795F', 600);
+      lines(c, ['Base', 'nueva'], 100, 40, 36, 40, '#169A50', 600);
       lbl.tex.needsUpdate = true;
     })();
     var lblMesh = plane(baseG, 0.3, 0.18, lbl, 0.212, 0.15, 0);
@@ -258,9 +258,9 @@
     routerG.position.set(0.12, 0.905, -1.5);
     routerG.rotation.y = -0.3;
     g.add(routerG);
-    box(routerG, 0.3, 0.06, 0.2, '#3A3950', 0, 0.03, 0);
+    box(routerG, 0.3, 0.06, 0.2, '#2A2E2C', 0, 0.03, 0);
     [-0.1, 0.1].forEach(function (x) {
-      var a = box(routerG, 0.02, 0.2, 0.02, '#3A3950', x, 0.15, -0.08);
+      var a = box(routerG, 0.02, 0.2, 0.02, '#2A2E2C', x, 0.15, -0.08);
       a.rotation.z = x * 1.5;
     });
     var ledMat = new T.MeshBasicMaterial({ color: 0xf2c230 });

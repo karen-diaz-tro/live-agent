@@ -9,20 +9,20 @@
  */
 (function () {
   var OD = window.OD;
-  var FONT = 'Fredoka, system-ui, sans-serif';
+  var FONT = 'Poppins, system-ui, sans-serif';
   var W = 1280,
     H = 720;
 
-  // paleta: base oscura de la sala y acentos neón (menta y rosa), como el resto de la oficina
-  var BG = '#17162A',
-    CARD = '#22213A',
-    CARD2 = '#2C2B47',
-    LINE = '#35345A',
+  // paleta Horizonts: negro y grafito, con el verde de la marca solo en lo importante
+  var BG = '#0B0C0C',
+    CARD = '#151717',
+    CARD2 = '#202322',
+    LINE = '#2A2E2C',
     INK = '#FFFFFF',
-    INK2 = '#B7B6D6',
-    INK3 = '#8584A8',
-    MINT = '#5EE7C0',
-    LILAC = '#B9B2F4';
+    INK2 = '#B9BDBB',
+    INK3 = '#7D8380',
+    MINT = '#2BE07A',
+    LILAC = '#E9ECEA';
 
   // orden de los resultados: de lo mejor (aceptó) a lo que nunca llegó a una conversación
   var ORDER = ['success', 'callback', 'notInterested', 'notHolder', 'cut', 'voicemail', 'noAnswer'];
@@ -144,7 +144,7 @@
     c.fillStyle = v.live ? hexA(MINT, 0.14) : CARD2;
     c.fill();
     dot(c, px + (big ? 26 : 22), 54, big ? 8 : 7, v.live ? MINT : '#8B8FA8', v.live ? 12 : 0);
-    text(c, pillText, px + (big ? 44 : 38), 55, v.live ? '#DFFCF2' : '#E8E7F8', 500, big ? 24 : 20);
+    text(c, pillText, px + (big ? 44 : 38), 55, v.live ? '#E3FBEC' : '#E9ECEA', 500, big ? 24 : 20);
   }
 
   // aceptaciones contra la meta: el número grande del tablero
@@ -190,7 +190,7 @@
       c.shadowBlur = 14;
       rr(c, bx, by, Math.max(bh, bw * k), bh, bh / 2);
       var gr = c.createLinearGradient(bx, 0, bx + bw, 0);
-      gr.addColorStop(0, '#2FD98C');
+      gr.addColorStop(0, '#1FC468');
       gr.addColorStop(1, MINT);
       c.fillStyle = gr;
       c.fill();
@@ -282,9 +282,9 @@
       c.restore();
     }
     // carita del botcito
-    dot(c, ax, ay, ar, b.color || '#F6A9C4');
+    dot(c, ax, ay, ar, b.color || '#EEF1EF');
     rr(c, ax - 21, ay - 12, 42, 24, 12);
-    c.fillStyle = '#25243A';
+    c.fillStyle = '#111312';
     c.fill();
     dot(c, ax - 9, ay, 4.5, MINT, 6);
     dot(c, ax + 9, ay, 4.5, MINT, 6);
@@ -298,12 +298,15 @@
     c.fillStyle = INK2;
     c.fillText(clip(c, b.status || '', x + w - tx - 40), tx + 20, ay + 17);
 
-    text(c, v.live ? 'Revisa cada llamada en vivo' : 'Revisa cada llamada de la campaña', x + 28, y + 128, INK3, 500, 17);
+    var lead = v.live ? 'Revisa cada llamada en vivo' : 'Revisa cada llamada de la campaña';
+    fit(c, lead, w - 48, 17, 500, 12);
+    c.fillStyle = INK3;
+    c.fillText(lead, x + 24, y + 128);
 
     // tres cifras, una por fila
     var items = [
       ['Llamadas en curso', v.active || 0, INK],
-      ['Sugerencias', b.sugs || 0, b.sugs ? '#FFB3EC' : INK],
+      ['Sugerencias', b.sugs || 0, b.sugs ? MINT : INK],
       ['Aplicadas', b.applied || 0, b.applied ? MINT : INK]
     ];
     var bx = x + 20,
@@ -333,7 +336,7 @@
     text(c, 'Embudo', x + 28, y + 42, INK2, 500, 22);
     var rows = [
       ['Marcadas', s.dialed, C.ringing, s.dialed ? pct(s.dialed, total) + '% de ' + total : null],
-      ['Contestaron', s.answered, '#9B8CFF', s.decided ? pct(s.answered, s.decided) + '%' : null],
+      ['Contestaron', s.answered, '#E9ECEA', s.decided ? pct(s.answered, s.decided) + '%' : null],
       ['Aceptaron', s.success, C.success, s.ended ? pct(s.success, s.ended) + '%' : null]
     ];
     var ry0 = y + 78,
@@ -409,7 +412,7 @@
       ty = y + (big ? 80 : 68),
       th = y + h - 20 - ty;
     rr(c, tx, ty, tw, th, 20);
-    c.fillStyle = '#1C1B31';
+    c.fillStyle = '#101211';
     c.fill();
 
     var fs = big ? 23 : 17,
@@ -466,15 +469,15 @@
     rr(c, 0, 0, W, H, 32);
     c.fillStyle = BG;
     c.fill();
-    // brillo neón muy suave en las esquinas
+    // brillo verde muy suave en una esquina
     var g1 = c.createRadialGradient(W, 0, 10, W, 0, 520);
-    g1.addColorStop(0, 'rgba(255,111,216,0.10)');
-    g1.addColorStop(1, 'rgba(255,111,216,0)');
+    g1.addColorStop(0, 'rgba(43,224,122,0.07)');
+    g1.addColorStop(1, 'rgba(43,224,122,0)');
     c.fillStyle = g1;
     c.fillRect(0, 0, W, H);
     var g2 = c.createRadialGradient(0, H, 10, 0, H, 520);
-    g2.addColorStop(0, 'rgba(94,231,192,0.08)');
-    g2.addColorStop(1, 'rgba(94,231,192,0)');
+    g2.addColorStop(0, 'rgba(255,255,255,0.03)');
+    g2.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = g2;
     c.fillRect(0, 0, W, H);
 

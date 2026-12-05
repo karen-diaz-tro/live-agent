@@ -17,8 +17,8 @@
 (function () {
   var T = window.THREE;
   var OD = window.OD;
-  var MINT = '#7CF5D0';
-  var FONT = 'Fredoka, system-ui, sans-serif';
+  var MINT = '#2BE07A';
+  var FONT = 'Poppins, system-ui, sans-serif';
   var SCALE = 0.48;
 
   function capsuleGeo(r, len) {
@@ -112,10 +112,10 @@
     this._lastFaceKey = '';
 
     // ---- materiales
-    this.bodyMat = new T.MeshPhysicalMaterial({ color: 0xf6a9c4, roughness: 0.45, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.25 });
-    this.bodyTarget = new T.Color(0xf6a9c4);
-    var darkMat = new T.MeshStandardMaterial({ color: 0x2b2a3a, roughness: 0.5 });
-    this.mintMat = new T.MeshStandardMaterial({ color: 0x7cf5d0, emissive: 0x7cf5d0, emissiveIntensity: 1.1, roughness: 0.4 });
+    this.bodyMat = new T.MeshPhysicalMaterial({ color: 0xeef1ef, roughness: 0.45, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.25 });
+    this.bodyTarget = new T.Color(0xeef1ef);
+    var darkMat = new T.MeshStandardMaterial({ color: 0x1c1f1e, roughness: 0.5 });
+    this.mintMat = new T.MeshStandardMaterial({ color: 0x2be07a, emissive: 0x2be07a, emissiveIntensity: 1.1, roughness: 0.4 });
 
     // ---- torso
     this.torsoG = new T.Group();
@@ -270,9 +270,9 @@
     this.halo = new T.Sprite(
       new T.SpriteMaterial({
         map: radialTexture([
-          [0, 'rgba(124,245,208,0.85)'],
-          [0.45, 'rgba(124,245,208,0.3)'],
-          [1, 'rgba(124,245,208,0)']
+          [0, 'rgba(43,224,122,0.85)'],
+          [0.45, 'rgba(43,224,122,0.3)'],
+          [1, 'rgba(43,224,122,0)']
         ]),
         transparent: true,
         depthWrite: false

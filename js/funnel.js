@@ -55,7 +55,7 @@
     var g = F.group;
     scene.add(g);
 
-    var GROUP_COLOR = { none: '#B4B6CC', contact: '#B9B0F2', success: '#7FE3B8' };
+    var GROUP_COLOR = { none: '#6B716E', contact: '#A3AAA6', success: '#2BE07A' };
     var BALL_COLOR = {
       noAnswer: C.colors.noAnswer,
       voicemail: C.colors.voicemail,
@@ -92,11 +92,11 @@
     // ------------------------------------------------------------ la base de los tubos
     var baseL = -TUBE_W / 2 - 0.05,
       baseR = lastX + TUBE_W / 2 + 0.05;
-    var base = box(row, baseR - baseL, TOP, 0.42, mat('#DCD8F2'), (baseL + baseR) / 2, TOP / 2, 0);
+    var base = box(row, baseR - baseL, TOP, 0.42, mat('#232725'), (baseL + baseR) / 2, TOP / 2, 0);
     base.castShadow = true;
     base.receiveShadow = true;
     // línea de neón en el borde delantero de la base
-    box(row, baseR - baseL, 0.025, 0.025, new T.MeshBasicMaterial({ color: 0x5ff6ff }), (baseL + baseR) / 2, TOP - 0.02, 0.215);
+    box(row, baseR - baseL, 0.025, 0.025, new T.MeshBasicMaterial({ color: 0x2be07a }), (baseL + baseR) / 2, TOP - 0.02, 0.215);
     var groups = {};
     C.tubes.forEach(function (t) {
       var gx = groups[t.group] || (groups[t.group] = [Infinity, -Infinity]);
@@ -114,8 +114,8 @@
 
     // ------------------------------------------------------------ tubos de vidrio
     var glassMat = new T.MeshStandardMaterial({ color: 0xeef3ff, transparent: true, opacity: 0.2, roughness: 0.1, metalness: 0, depthWrite: false });
-    var edgeMat = new T.LineBasicMaterial({ color: 0x8e86d8, transparent: true, opacity: 0.85 }); // se ve de día y de noche
-    var ringMat = new T.MeshBasicMaterial({ color: 0x9b8cff, transparent: true, opacity: 0.6, depthWrite: false });
+    var edgeMat = new T.LineBasicMaterial({ color: 0xaab3ae, transparent: true, opacity: 0.85 }); // se ve de día y de noche
+    var ringMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false });
     var rings = {};
     C.tubes.forEach(function (t) {
       var tx = LX[t.key];
@@ -144,11 +144,11 @@
     var boardG = new T.Group();
     boardG.position.copy(BOARD_POS);
     g.add(boardG);
-    var board = box(boardG, boardW, boardH, 0.05, mat('#F4FBF8'), 0, 0, 0);
+    var board = box(boardG, boardW, boardH, 0.05, mat('#151717'), 0, 0, 0);
     board.userData.key = 'success';
     F.pickables.push(board);
-    box(boardG, boardW + 0.05, 0.035, 0.07, mat('#7FE3B8'), 0, -boardH / 2, 0.01);
-    box(boardG, boardW + 0.05, 0.035, 0.07, mat('#7FE3B8'), 0, boardH / 2, 0.01);
+    box(boardG, boardW + 0.05, 0.035, 0.07, mat('#2BE07A'), 0, -boardH / 2, 0.01);
+    box(boardG, boardW + 0.05, 0.035, 0.07, mat('#2BE07A'), 0, boardH / 2, 0.01);
     // encabezado «Meta»
     var head = document.createElement('canvas');
     head.width = 256;
@@ -160,22 +160,22 @@
     function drawHead(prev) {
       var c = head.getContext('2d');
       c.clearRect(0, 0, 256, 64);
-      c.fillStyle = '#15795F';
+      c.fillStyle = '#2BE07A';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
-      c.font = '600 34px Fredoka, system-ui, sans-serif';
+      c.font = '600 34px Poppins, system-ui, sans-serif';
       c.fillText('Meta · ' + C.goal, 128, prev !== null && prev !== undefined ? 22 : 32);
       if (prev !== null && prev !== undefined) {
-        c.fillStyle = '#7A6CE0';
-        c.font = '500 22px Fredoka, system-ui, sans-serif';
+        c.fillStyle = '#C9CECB';
+        c.font = '500 22px Poppins, system-ui, sans-serif';
         c.fillText('ayer ' + prev, 128, 50);
       }
       headTex.needsUpdate = true;
     }
     drawHead(null);
     // huecos
-    var cupMat = mat('#CFE7DD'),
-      cupPrevMat = mat('#B9B2F4');
+    var cupMat = mat('#2A2E2C'),
+      cupPrevMat = mat('#6B716E');
     var cups = [];
     var goalLocal = [];
     for (var gi = 0; gi < C.goal; gi++) {
@@ -341,6 +341,11 @@
     var standV = toWorld(-0.95, 0, 1.15, new T.Vector3());
     var rowMid = toWorld(lastX / 2, 0, 0, new T.Vector3());
     F.stand = { x: standV.x, z: standV.z, face: Math.atan2(rowMid.x - standV.x, rowMid.z - standV.z) };
+    // dónde se sienta el gato a mirar un tubo: adelante de la base, del lado de la cámara
+    F.catSpot = function (key, out) {
+      if (LX[key] === undefined) return null;
+      return toWorld(LX[key], 0, 0.9, out);
+    };
     F.pick = function (raycaster) {
       var hits = raycaster.intersectObjects(F.pickables, false);
       return hits.length ? hits[0].object.userData.key : null;
