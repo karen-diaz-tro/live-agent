@@ -168,19 +168,27 @@
   }
   function clampTarget() {
     target.x = clamp(target.x, -4.8, 7.8);
+    target.y = clamp(target.y, 0.3, 3.8);
     target.z = clamp(target.z, -3.8, 4.8);
   }
-  // mueve la cámara de lado: lo que está bajo el mouse sigue al mouse
+  // mueve la cámara en el plano de la pantalla: lo que está bajo el mouse sigue al mouse.
+  // Arrastrar hacia arriba o abajo sube o baja la vista (mirando de frente) o la lleva hacia el fondo (mirando desde arriba).
   function panBy(dx, dy) {
     var h = stage.clientHeight || 1;
     var k = (2 * camDist() * Math.tan((camera.fov * Math.PI) / 360)) / h; // unidades de la sala por pixel
     var ca = Math.cos(cam.az),
-      sa = Math.sin(cam.az);
-    // derecha de la pantalla: (cos az, 0, -sin az); hacia el fondo: (-sin az, 0, -cos az)
-    var fwd = (dy * k) / Math.max(0.35, Math.sin(cam.el));
-    target.x += -dx * k * ca - fwd * sa;
-    target.z += dx * k * sa - fwd * ca;
+      sa = Math.sin(cam.az),
+      ce = Math.cos(cam.el),
+      se = Math.sin(cam.el);
+    // derecha de la pantalla: (cos az, 0, -sin az); arriba de la pantalla: (-sin el sin az, cos el, -sin el cos az)
+    target.x += -dx * k * ca + dy * k * -se * sa;
+    target.y += dy * k * ce;
+    target.z += dx * k * sa + dy * k * -se * ca;
     clampTarget();
+  }
+  // doble clic: acerca la cámara a lo que está bajo el mouse (un cuadro, la foto, un tubo…)
+  function focusAt(point) {
+    camTween = { t: 0, from: { az: cam.az, el: cam.el, dist: cam.dist, target: target.clone() }, to: { az: cam.az, el: cam.el, dist: Math.max(D_MIN, Math.min(cam.dist, 6)), target: point.clone() } };
   }
   // acerca o aleja hacia el punto que está bajo el mouse, para no perderse al hacer zoom
   var zoomPlane = new T.Plane(new T.Vector3(0, 1, 0), 0);
@@ -192,10 +200,22 @@
       var r = el.getBoundingClientRect();
       nd.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
       rc.setFromCamera(nd, camera);
-      zoomPlane.constant = -target.y;
-      if (rc.ray.intersectPlane(zoomPlane, zoomHit)) {
+      // primero, el objeto bajo el mouse (pared, cuadro, mueble); si no hay, el plano a la altura de la vista
+      var hit = rc.intersectObjects(scene.children, true).filter(function (h) {
+        return h.object.visible && !(h.object.material && h.object.material.blending === T.AdditiveBlending);
+      })[0];
+      var ok = false;
+      if (hit) {
+        zoomHit.copy(hit.point);
+        ok = true;
+      } else {
+        zoomPlane.constant = -target.y;
+        ok = !!rc.ray.intersectPlane(zoomPlane, zoomHit);
+      }
+      if (ok) {
         var f = 1 - newDist / old;
         target.x += (zoomHit.x - target.x) * f;
+        target.y += (zoomHit.y - target.y) * f;
         target.z += (zoomHit.z - target.z) * f;
         clampTarget();
       }
@@ -305,6 +325,20 @@
   }
   el.addEventListener('pointerup', function (e) {
     endPointer(e, false);
+  });
+  el.addEventListener('dblclick', function (e) {
+    var r = el.getBoundingClientRect();
+    nd.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+    rc.setFromCamera(nd, camera);
+    var hits = rc.intersectObjects(scene.children, true).filter(function (h) {
+      return h.object.visible && !(h.object.material && h.object.material.blending === T.AdditiveBlending);
+    });
+    if (!hits.length) return;
+    var p = hits[0].point.clone();
+    p.x = clamp(p.x, -4.8, 7.8);
+    p.y = clamp(p.y, 0.3, 3.8);
+    p.z = clamp(p.z, -3.8, 4.8);
+    focusAt(p);
   });
   el.addEventListener('pointercancel', function (e) {
     endPointer(e, true);
@@ -1906,7 +1940,8 @@
     tubeLabelsEl.appendChild(b);
     labels[key] = { el: b, num: num, prev: prev, last: '' };
   });
-  var GROUP_NAMES = { none: 'Sin contacto', contact: 'Contestaron', success: 'Aceptaron' };
+  // solo el tablero de meta lleva etiqueta; los tubos ya se leen por su color y su número
+  var GROUP_NAMES = { success: 'Aceptaron' };
   var groupLbls = {};
   Object.keys(GROUP_NAMES).forEach(function (k) {
     var sp = el_('span', 'grpLbl ' + k, GROUP_NAMES[k]);
@@ -2544,10 +2579,11 @@
     if (camTween) {
       camTween.t += rdt / 0.7;
       var k = ease(Math.min(1, camTween.t));
-      cam.az = lerp(camTween.from.az, HOME.az, k);
-      cam.el = lerp(camTween.from.el, HOME.el, k);
-      cam.dist = lerp(camTween.from.dist, HOME.dist, k);
-      target.lerpVectors(camTween.from.target, HOME_TARGET, k);
+      var to = camTween.to || { az: HOME.az, el: HOME.el, dist: HOME.dist, target: HOME_TARGET };
+      cam.az = lerp(camTween.from.az, to.az, k);
+      cam.el = lerp(camTween.from.el, to.el, k);
+      cam.dist = lerp(camTween.from.dist, to.dist, k);
+      target.lerpVectors(camTween.from.target, to.target, k);
       if (camTween.t >= 1) camTween = null;
     }
     var dEff = camDist();

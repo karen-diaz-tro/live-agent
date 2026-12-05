@@ -12,7 +12,7 @@ Three.js y la tipografía vienen dentro de la carpeta.
 
 ## Qué mirar
 
-1. **La oficina.** Es una sala amplia (13 x 9). Arrastra para girarla y usa la rueda (o pellizca en celular) para acercar: el zoom va hacia donde apunta el mouse. Para moverte de lado, activa «✋ Mover» y arrastra con la mano, o arrastra con clic derecho, con Shift o con las flechas del teclado (en celular, arrastra con dos dedos). «Vista inicial» vuelve a la cámara de siempre.
+1. **La oficina.** Es una sala amplia (13 x 9). Arrastra para girarla y usa la rueda (o pellizca en celular) para acercar: el zoom va hacia donde apunta el mouse. Para moverte de lado, hacia arriba o hacia abajo, activa «✋ Mover» y arrastra con la mano, o arrastra con clic derecho, con Shift o con las flechas del teclado (en celular, arrastra con dos dedos). La rueda acerca hacia lo que está bajo el mouse, también en las paredes, y con doble clic la cámara se acerca a ese punto (por ejemplo, al retrato o a la cafetera). «Vista inicial» vuelve a la cámara de siempre.
 2. **Personalizar.** Cambia el nombre, el color del botcito, el nombre de la empresa y el logo. Todo cambia en vivo.
 3. **Simular campaña.** El botcito se despierta, se sienta y la campaña de 400 llamadas corre sola: se encienden las lucecitas de la mini tablet del escritorio y el dashboard de la pared sube en vivo.
    Mientras trabaja se levanta a hacer su día a día: le sirve comida al gato y lo acaricia, toma café, hace una pausa activa con pesas y sentadillas, y riega la plantita.
@@ -30,7 +30,7 @@ Three.js y la tipografía vienen dentro de la carpeta.
 8. Al terminar, cae la noche pero la luz del cuarto queda prendida, para revisar los tubos con calma. El botcito se sienta en la cama a disfrutar su tiempo libre y va diciendo frases («¡Ya terminé mi trabajo!», «Mañana es un día duro… ¿me apagas la luz?»). En la pared de la puerta hay un interruptor con un halo verde (y el botón «💡 Apagar la luz»): al tocarlo se apaga la luz y el botcito se acuesta a dormir. Si la vuelves a prender, se sienta otra vez. Antes de la campaña también sirve: prende la luz y el botcito despierta.
 9. **Lanzar la próxima campaña con tus cambios.** Es la misma campaña, pero mejora solo en lo que aplicaste. El dashboard muestra una línea tenue con la campaña anterior. Si llegas a la meta, hay fiesta. Al final aparece el resumen «Antes vs. Ahora», que explica qué logró cada decisión.
 
-**Retrato familiar.** En la pared de la puerta, junto al interruptor, cuelga un retrato del empleado digital con su gato Mishi y su pareja. El empleado digital sale con el color y el nombre que elijas en «Personalizar». Tócalo y el botcito te habla de su familia.
+**Retrato familiar.** En la pared de la puerta, junto al interruptor, cuelga un retrato del empleado digital con su gato Mishi y su pareja. El empleado digital sale con el color que elijas en «Personalizar». El marco es negro y el fondo de la foto, grafito. Tócalo y el botcito te habla de su familia.
 
 **Mishi, el gato.** Cuando el botcito le sirve comida y lo acaricia, salen corazones de los dos. Durante la campaña, Mishi se siente atraído por las bolitas: se acerca al tubo donde acaba de caer una, se queda mirando hacia arriba moviendo la cola y de vez en cuando les tira un zarpazo. Tras unas cuantas visitas se le pasa la curiosidad y vuelve a dormir a su cojín. Si le sirven comida, va corriendo al plato.
 

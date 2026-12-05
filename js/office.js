@@ -207,9 +207,13 @@
     var doorG = new T.Group();
     doorG.position.set(-4.95, 0, 1.2);
     g.add(doorG);
-    box(doorG, 0.1, 2.4, 1.25, '#D7B58E', 0, 1.2, 0);
-    box(doorG, 0.14, 2.2, 1.0, '#E9CFAE', 0.01, 1.1, 0);
-    sph(doorG, 0.055, '#8E7A5E', 0.1, 1.1, 0.38);
+    // puerta grafito con marco oscuro y manilla metálica, a juego con la sala
+    box(doorG, 0.1, 2.4, 1.25, '#111312', 0, 1.2, 0);
+    box(doorG, 0.14, 2.2, 1.0, '#2A2E2C', 0.01, 1.1, 0);
+    box(doorG, 0.15, 0.9, 0.7, '#252927', 0.012, 1.55, 0); // panel superior
+    box(doorG, 0.15, 0.62, 0.7, '#252927', 0.012, 0.5, 0); // panel inferior
+    box(doorG, 0.1, 0.03, 0.18, '#C9CECB', 0.11, 1.1, 0.33, { roughness: 0.3, metalness: 0.45 });
+    sph(doorG, 0.04, '#C9CECB', 0.15, 1.1, 0.4);
     var signMesh = new T.Mesh(new T.PlaneGeometry(1.3, 0.4), new T.MeshBasicMaterial({ map: doorSign.tex }));
     signMesh.position.set(0.1, 2.7, 0);
     signMesh.rotation.y = Math.PI / 2;
@@ -318,9 +322,54 @@
     // ------------------------------------------------------------ cafetería
     box(g, 1.0, 0.9, 1.9, '#E9ECEA', -4.5, 0.45, -2.6);
     box(g, 1.06, 0.06, 1.96, '#3A3F3D', -4.5, 0.93, -2.6);
-    box(g, 0.4, 0.56, 0.36, '#4A504D', -4.62, 1.24, -3.05);
-    box(g, 0.44, 0.06, 0.4, '#3A3F3D', -4.62, 1.55, -3.05);
-    box(g, 0.1, 0.04, 0.1, '#2BE07A', -4.4, 1.35, -3.05, { emissive: 0x2be07a, emissiveIntensity: 0.9 });
+    // cafetera espresso: cuerpo de acero, grupo con portafiltro, bandeja, vaporizador,
+    // manómetro, tolva de granos y una tacita. Mira hacia la sala (+x).
+    (function () {
+      var cm = new T.Group();
+      cm.position.set(-4.62, 0.96, -3.0);
+      g.add(cm);
+      var steel = stdMat('#C9CECB', { roughness: 0.32, metalness: 0.45, flatShading: false });
+      var steelDark = stdMat('#8C9390', { roughness: 0.4, metalness: 0.4, flatShading: false });
+      var black = stdMat('#151717', { roughness: 0.55, flatShading: false });
+      // base y bandeja de goteo con rejilla
+      box(cm, 0.4, 0.05, 0.44, black, 0.02, 0.025, 0);
+      box(cm, 0.2, 0.012, 0.36, steelDark, 0.1, 0.056, 0);
+      for (var gi = -3; gi <= 3; gi++) box(cm, 0.2, 0.004, 0.008, black, 0.1, 0.063, gi * 0.045);
+      // cuerpo (atrás) y cabezal (arriba, sale hacia adelante)
+      box(cm, 0.2, 0.42, 0.44, steel, -0.08, 0.26, 0);
+      box(cm, 0.38, 0.12, 0.44, steel, 0.01, 0.53, 0);
+      box(cm, 0.39, 0.012, 0.45, black, 0.01, 0.594, 0); // tapa superior
+      // panel frontal del cabezal: pantalla con botones verdes y manómetro
+      box(cm, 0.006, 0.07, 0.16, black, 0.203, 0.53, 0.07);
+      [0.03, 0.07, 0.11].forEach(function (z) {
+        box(cm, 0.008, 0.022, 0.022, '#2BE07A', 0.207, 0.53, z, { emissive: 0x2be07a, emissiveIntensity: 0.8 });
+      });
+      var gauge = cyl(cm, 0.038, 0.038, 0.012, '#F4F6F5', 0.205, 0.53, -0.11, 20, { flatShading: false, roughness: 0.3 });
+      gauge.rotation.z = Math.PI / 2;
+      var rim = cyl(cm, 0.044, 0.044, 0.008, steelDark, 0.2, 0.53, -0.11, 20);
+      rim.rotation.z = Math.PI / 2;
+      var needle = box(cm, 0.004, 0.03, 0.004, '#E5484D', 0.213, 0.535, -0.105);
+      needle.rotation.x = 0.7;
+      // grupo, portafiltro y su mango
+      cyl(cm, 0.05, 0.055, 0.05, steelDark, 0.09, 0.445, 0, 20, { flatShading: false });
+      cyl(cm, 0.055, 0.05, 0.035, black, 0.09, 0.405, 0, 20);
+      var handle = box(cm, 0.17, 0.028, 0.034, black, 0.2, 0.4, 0);
+      handle.rotation.z = -0.08;
+      // tacita de espresso bajo el grupo
+      cyl(cm, 0.032, 0.026, 0.05, '#FFFFFF', 0.09, 0.087, 0, 16, { flatShading: false, roughness: 0.4 });
+      cyl(cm, 0.03, 0.03, 0.004, '#4A2C1A', 0.09, 0.11, 0, 16);
+      // vaporizador
+      var wand = cyl(cm, 0.007, 0.007, 0.22, steel, 0.14, 0.33, 0.17, 8);
+      wand.rotation.z = 0.25;
+      cyl(cm, 0.018, 0.018, 0.03, black, 0.11, 0.45, 0.17, 10);
+      // tolva de granos: vidrio con café adentro
+      cyl(cm, 0.07, 0.05, 0.13, '#5A3520', -0.08, 0.66, 0.1, 16, { flatShading: false });
+      cyl(cm, 0.085, 0.06, 0.18, new T.MeshStandardMaterial({ color: 0xeef3f0, transparent: true, opacity: 0.25, roughness: 0.1, depthWrite: false }), -0.08, 0.69, 0.1, 16);
+      cyl(cm, 0.088, 0.088, 0.02, black, -0.08, 0.79, 0.1, 16);
+      // tazas apiladas sobre la tapa (se calientan ahí)
+      cyl(cm, 0.032, 0.026, 0.05, '#FFFFFF', 0.0, 0.625, -0.13, 14);
+      cyl(cm, 0.032, 0.026, 0.05, '#FFFFFF', 0.07, 0.625, -0.13, 14);
+    })();
     var mug = cyl(g, 0.09, 0.08, 0.14, '#2BE07A', -4.35, 1.03, -2.2, 12);
     mug.rotation.y = 0.3;
     // estante pequeño
@@ -647,20 +696,19 @@
     g.add(O.ceilLight);
 
     // ------------------------------------------------------------ retrato familiar (pared de la puerta, junto al interruptor)
-    // El empleado digital con su gato Mishi y su pareja. Toma el color y el nombre que elija el cliente.
+    // El empleado digital con su gato Mishi y su pareja. Toma el color que elija el cliente.
     var portrait = canvasTex(512, 420);
     var portraitG = new T.Group();
     portraitG.position.set(-4.96, 2.25, 3.35);
     g.add(portraitG);
-    var pFrame = box(portraitG, 0.05, 0.98, 1.16, '#CE9D70', 0, 0, 0);
+    var pFrame = box(portraitG, 0.05, 0.98, 1.16, '#111312', 0, 0, 0);
     var pMesh = new T.Mesh(new T.PlaneGeometry(1.04, 0.86), new T.MeshBasicMaterial({ map: portrait.tex }));
     pMesh.rotation.y = Math.PI / 2;
     pMesh.position.x = 0.03;
     portraitG.add(pMesh);
     pFrame.userData.portrait = pMesh.userData.portrait = true;
     O.portrait = portraitG;
-    var portraitColor = '#EEF1EF',
-      portraitName = '';
+    var portraitColor = '#EEF1EF';
     // un botcito dibujado de frente: cabeza redonda, visor oscuro con ojos felices y antena
     function bot2D(c, x, y, s, color, eyes) {
       c.fillStyle = color;
@@ -749,42 +797,35 @@
     function drawPortrait() {
       var c = portrait.ctx;
       c.clearRect(0, 0, 512, 420);
-      c.fillStyle = '#F4EFE6'; // paspartú
+      c.fillStyle = '#ECEFED'; // paspartú
       c.fillRect(0, 0, 512, 420);
-      // la foto: fondo cálido, con luces desenfocadas y un piso suave
+      // la foto: fondo grafito (a juego con la sala, y así Mishi resalta), con luces desenfocadas y un piso suave
       c.save();
-      rr(c, 28, 26, 456, 316, 10);
+      rr(c, 24, 22, 464, 376, 8);
       c.clip();
-      var bg = c.createLinearGradient(0, 26, 0, 342);
-      bg.addColorStop(0, '#F8DDBD');
-      bg.addColorStop(1, '#EDB48C');
+      var bg = c.createLinearGradient(0, 22, 0, 398);
+      bg.addColorStop(0, '#3E4441');
+      bg.addColorStop(1, '#202422');
       c.fillStyle = bg;
-      c.fillRect(28, 26, 456, 316);
-      [[90, 80, 34], [420, 70, 26], [460, 190, 40], [70, 220, 22]].forEach(function (b) {
-        c.fillStyle = 'rgba(255,255,255,0.22)';
+      c.fillRect(24, 22, 464, 376);
+      [[86, 84, 38], [430, 74, 28], [462, 210, 44], [62, 250, 24]].forEach(function (b) {
+        c.fillStyle = 'rgba(255,255,255,0.06)';
         c.beginPath();
         c.arc(b[0], b[1], b[2], 0, Math.PI * 2);
         c.fill();
       });
-      c.fillStyle = 'rgba(120,70,40,0.12)';
+      c.fillStyle = 'rgba(0,0,0,0.28)';
       c.beginPath();
-      c.ellipse(256, 330, 220, 40, 0, 0, Math.PI * 2);
+      c.ellipse(256, 382, 230, 44, 0, 0, Math.PI * 2);
       c.fill();
       // la pareja (otro color, para distinguirla) y el empleado digital, juntitos
       var partner = portraitColor.toUpperCase() === '#F8D55B' ? '#EEF1EF' : '#F8D55B';
-      bot2D(c, 338, 168, 74, partner, '#7FD0FF');
-      bot2D(c, 180, 176, 70, portraitColor, '#2BE07A');
-      heart2D(c, 258, 70, 20, '#F2628A');
+      bot2D(c, 340, 192, 78, partner, '#7FD0FF');
+      bot2D(c, 178, 200, 74, portraitColor, '#2BE07A');
+      heart2D(c, 259, 92, 21, '#F2628A');
       // Mishi adelante, al centro
-      cat2D(c, 258, 268, 68);
+      cat2D(c, 259, 304, 74);
       c.restore();
-      // pie de foto
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      var cap = (portraitName || 'Lía') + ', Mishi y su pareja';
-      fitText(c, cap, 440, 30, 500);
-      c.fillStyle = '#3A3F3D';
-      c.fillText(cap, 256, 382);
       portrait.tex.needsUpdate = true;
     }
     // color del cuerpo del empleado digital en el retrato
@@ -1004,8 +1045,6 @@
       c.fillText(name, 180, 64);
       plaque.tex.needsUpdate = true;
       drawNeon(name);
-      portraitName = name;
-      drawPortrait();
     };
 
     O.setCompany = function (company, img) {
