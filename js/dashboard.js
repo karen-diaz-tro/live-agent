@@ -316,7 +316,7 @@
     // tres cifras, una por fila
     var items = [
       ['Llamadas en curso', v.active || 0, INK],
-      ['Sugerencias', b.sugs || 0, b.sugs ? MINT : INK],
+      ['Oportunidades de mejora', b.sugs || 0, b.sugs ? MINT : INK],
       ['Aplicadas', b.applied || 0, b.applied ? MINT : INK]
     ];
     var bx = x + 20,

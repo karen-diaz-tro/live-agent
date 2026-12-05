@@ -699,7 +699,7 @@
       })[0];
       if (sg) {
         var rel = el_('div', 'callNote');
-        rel.appendChild(el_('strong', '', 'Sugerencia que salió de esto'));
+        rel.appendChild(el_('strong', '', 'Oportunidad de mejora que salió de esto'));
         rel.appendChild(document.createTextNode(sg.label + ' · ' + sg.effect.charAt(0).toLowerCase() + sg.effect.slice(1)));
         body.appendChild(rel);
       }
@@ -1059,7 +1059,7 @@
         ' Resumen, cifras de demostración: contestaron ' + s.answered + ' de ' + s.decided + ', aceptaron ' + s.success + ' de ' + s.ended +
         ', piden que los llamen después ' + k.pending + ', motivo principal de rechazo ' + topMotive(s).text + '.';
     }
-    if (v.bot) t += ' ' + v.bot.name + ': ' + v.bot.status + ', ' + v.active + ' llamadas en curso, ' + v.bot.sugs + ' sugerencias.';
+    if (v.bot) t += ' ' + v.bot.name + ': ' + v.bot.status + ', ' + v.active + ' llamadas en curso, ' + v.bot.sugs + ' oportunidades de mejora.';
     if (v.feed && v.feed.length) {
       var f = v.feed[0];
       t += ' Última llamada revisada: n.º ' + f.n + ' a las ' + f.time + ', ' + outcomeName(f.o).toLowerCase() + '.';
@@ -2109,7 +2109,7 @@
 
   function refreshPanelEmpty() {
     var n = sugList.children.length;
-    panelEmpty.textContent = n ? '' : custom.name + ' te dejará aquí sus sugerencias mientras corre la campaña.';
+    panelEmpty.textContent = n ? '' : 'Aquí aparecerán las oportunidades de mejora mientras corre la campaña.';
     panelCount.textContent = n ? S.applied.length + ' de ' + n + ' aplicadas' : '';
     badge.hidden = !n;
     badge.textContent = String(n);
@@ -2281,7 +2281,7 @@
     }).length;
     var b = el_('button', 'mk', '!');
     b.type = 'button';
-    b.setAttribute('aria-label', 'Patrón detectado: ' + s.title + '. Ver la sugerencia');
+    b.setAttribute('aria-label', 'Patrón detectado: ' + s.title + '. Ver la oportunidad de mejora');
     b.title = s.title;
     b.addEventListener('click', function () {
       focusSuggestion(s.id);
@@ -2523,7 +2523,7 @@
       });
       why.appendChild(ul);
     } else {
-      why.appendChild(el_('p', 'sumLead', 'No aplicaste ninguna sugerencia, así que esta campaña salió igual que la de hoy.'));
+      why.appendChild(el_('p', 'sumLead', 'No aplicaste ninguna oportunidad de mejora, así que esta campaña salió igual que la de hoy.'));
     }
     if (unused.length && used.length) {
       why.appendChild(el_('h3', '', 'Lo que no aplicaste'));

@@ -563,7 +563,7 @@
       pattern: '¡Detecté un patrón!',
       // mientras recorre los tubos analizándolos (van variando)
       analyze: ['Déjame revisar los tubos…', 'Mmm, aquí hay algo…', 'Revisemos las bolitas…', 'Veamos de cerca…', 'Comparo los resultados…'],
-      endToday: 'Terminé. Mis sugerencias están a la derecha. Toca la tablet para ver cada llamada.',
+      endToday: 'Terminé. Las oportunidades de mejora están a la derecha. Toca la tablet para ver cada llamada.',
       endTomorrow: '¡Tus cambios funcionaron!',
       endPartial: 'Mejoramos: pasamos de {before} a {after} aceptaciones.',
       endNoGain: 'Las aceptaciones no subieron: antes {before}, ahora {after}.',
