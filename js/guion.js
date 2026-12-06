@@ -177,6 +177,28 @@
     { t: 'Confirmación explícita antes de activar.', d: 'El cliente dice «sí, acepto» con sus palabras.' }
   ];
 
+  /*
+   * Dónde fallaba la campaña, según la oportunidad de mejora desde la que se pidió la asesoría.
+   * El árbol ilumina ese camino (path), marca el paso donde se perdían clientes (fail) y lo explica (why).
+   * tagPos: dónde va la etiqueta ámbar, para no pisar lo que dice el cliente ni las ramas vecinas.
+   */
+  var FOCUS = {
+    precio: {
+      path: ['N1', 'N2', 'N3', 'O1'],
+      fail: 'N3',
+      tag: '⚠ Aquí colgaban',
+      tagPos: 'below',
+      why: 'Aquí colgaban: el precio llegaba antes que el beneficio. Ahora primero va el beneficio (paso 3) y, si dice «es caro», Lía lo pasa a costo por día (paso 5).'
+    },
+    insistencia: {
+      path: ['N1', 'N2', 'N3', 'D1'],
+      fail: 'D1',
+      tag: '⚠ Aquí insistía',
+      tagPos: 'above',
+      why: 'Aquí insistía: después de un «no» firme, el bot volvía a ofrecer. Ahora Lía se despide con amabilidad y solo reformula la oferta una vez (paso 5, «es caro»).'
+    }
+  };
+
   var OBJECTIONS = [
     ['«Es caro»', 'Lo pasa a costo por día ($330) y le recuerda que no tendría que comprar datos extra.', 'Ofrece una vez más; si dice «no», se despide.'],
     ['«No lo necesito, uso wifi»', 'Le da la razón y le muestra para qué sirve fuera de casa.', 'Si muestra interés, vuelve a la oferta.'],
@@ -275,7 +297,9 @@
       objections: OBJECTIONS,
       use: VOCAB.use[tone.key],
       avoid: VOCAB.avoid,
-      types: TYPES
+      types: TYPES,
+      focusKey: FOCUS[opts.focus] ? opts.focus : null,
+      focus: FOCUS[opts.focus] || null
     };
   }
 
@@ -366,11 +390,19 @@
 
   /*
    * opt: { T: tiempo de la animación (Infinity = completo), sel: id del paso elegido, hover: item,
-   *        legend: true para dibujar la leyenda abajo (imagen del Word), bg: true para pintar el fondo }
+   *        legend: true para dibujar la leyenda abajo (imagen del Word), bg: true para pintar el fondo,
+   *        focus: FOCUS[...] para iluminar el camino donde fallaba la campaña,
+   *        dim: 0..1 cuánto se atenúa el resto del árbol, pulse: 0..1 latido del brillo }
    */
   function draw(ctx, lay, opt) {
     opt = opt || {};
     var T = opt.T === undefined ? Infinity : opt.T;
+    var focus = opt.focus || null,
+      dim = focus ? (opt.dim === undefined ? 1 : opt.dim) : 0,
+      pulse = opt.pulse === undefined ? 0.5 : opt.pulse;
+    function onPath(id) {
+      return !!focus && focus.path.indexOf(id) >= 0;
+    }
     var H = lay.H + (opt.legend ? 54 : 0);
     ctx.clearRect(0, 0, lay.W, H);
     if (opt.bg) {
@@ -396,8 +428,16 @@
         y3 = it.cy,
         mx = (x0 + x3) / 2;
       var col = TYPES[it.type].color;
-      ctx.strokeStyle = hexA(col, it.ref ? 0.45 : 0.75);
-      ctx.lineWidth = it.ref ? 1.6 : 2.6;
+      // rama del camino donde fallaba: más gruesa y con brillo; el resto se atenúa
+      var lit = !it.ref && onPath(it.id) && onPath(p.id);
+      ctx.save();
+      if (focus && !lit) ctx.globalAlpha = 1 - 0.65 * dim;
+      ctx.strokeStyle = hexA(col, lit ? 1 : it.ref ? 0.45 : 0.75);
+      ctx.lineWidth = it.ref ? 1.6 : lit ? 2.6 + 1.8 * dim : 2.6;
+      if (lit && dim > 0) {
+        ctx.shadowColor = hexA(col, 0.9);
+        ctx.shadowBlur = (8 + 14 * pulse) * dim;
+      }
       ctx.setLineDash(it.ref ? [5, 5] : []);
       ctx.beginPath();
       ctx.moveTo(x0, y0);
@@ -413,6 +453,7 @@
       ctx.beginPath();
       ctx.arc(x0, y0, 3, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
     });
 
     // pasos
@@ -422,20 +463,43 @@
       if (a <= 0) return;
       var col = TYPES[it.type].color;
       var s = 0.86 + 0.14 * a;
+      var selected = opt.sel && it.id === opt.sel;
+      var hovered = opt.hover === it;
+      var lit = !it.ref && onPath(it.id);
+      // fuera del camino iluminado, el paso se atenúa (salvo el elegido o el que está bajo el mouse)
+      if (focus && !lit && !selected && !hovered) a *= 1 - 0.62 * dim;
       ctx.save();
       ctx.globalAlpha = a;
       ctx.translate(it.x, it.cy);
       ctx.scale(s, s);
       var x = 0,
         y = -it.h / 2;
-      var selected = opt.sel && it.id === opt.sel;
-      var hovered = opt.hover === it;
+      // etiqueta ámbar del paso donde fallaba
+      var tagW = 0;
+      if (focus && it.id === focus.fail && !it.ref && dim > 0) {
+        ctx.font = '600 11px ' + FONT;
+        tagW = ctx.measureText(focus.tag).width + 18;
+        var ty = focus.tagPos === 'below' ? y + it.h + 6 : y - 25;
+        ctx.save();
+        ctx.globalAlpha = a * dim;
+        rr(ctx, it.w - tagW, ty, tagW, 19, 9.5);
+        ctx.fillStyle = 'rgba(242,194,48,' + (0.16 + 0.14 * pulse).toFixed(3) + ')';
+        ctx.fill();
+        ctx.strokeStyle = '#F2C230';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = '#F2C230';
+        ctx.textAlign = 'left';
+        ctx.fillText(focus.tag, it.w - tagW + 9, ty + 10);
+        ctx.restore();
+        if (focus.tagPos === 'below') tagW = 0; // abajo no le quita espacio a lo que dice el cliente
+      }
       // lo que dice el cliente, encima del paso
       if (it.say) {
         ctx.font = '500 11.5px ' + FONT;
-        ctx.fillStyle = '#A3AAA6';
+        ctx.fillStyle = lit && dim > 0 ? '#E9ECEA' : '#A3AAA6';
         ctx.textAlign = 'left';
-        ctx.fillText(fit(ctx, it.say, it.w + 40), x + 4, y - 8);
+        ctx.fillText(fit(ctx, it.say, tagW ? it.w - tagW - 10 : it.w + 40), x + 4, y - 8);
       }
       if (it.ref) {
         rr(ctx, x, y, it.w, it.h, it.h / 2);
@@ -453,15 +517,19 @@
         if (selected) {
           ctx.shadowColor = hexA(col, 0.85);
           ctx.shadowBlur = 18;
+        } else if (lit && dim > 0) {
+          // los pasos del camino donde fallaba laten con un brillo suave
+          ctx.shadowColor = hexA(col, 0.9);
+          ctx.shadowBlur = (10 + 16 * pulse) * dim;
         }
         rr(ctx, x, y, it.w, it.h, 12);
         ctx.fillStyle = '#151717';
         ctx.fill();
         ctx.shadowBlur = 0;
-        ctx.fillStyle = hexA(col, selected ? 0.3 : hovered ? 0.22 : 0.14);
+        ctx.fillStyle = hexA(col, selected ? 0.3 : hovered ? 0.22 : lit ? 0.14 + 0.12 * dim : 0.14);
         ctx.fill();
         ctx.strokeStyle = selected ? '#F2F4F3' : hexA(col, 0.95);
-        ctx.lineWidth = selected ? 2.2 : 1.5;
+        ctx.lineWidth = selected ? 2.2 : lit ? 1.5 + 0.8 * dim : 1.5;
         ctx.stroke();
         // puntito del color del tipo
         ctx.fillStyle = col;

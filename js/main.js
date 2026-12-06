@@ -721,7 +721,7 @@
   // ---- asesoría de Lía: guion de ventas con ramas, árbol animado y propuesta en Word
   var guionEl = $('guion'),
     gCv = $('gCanvas');
-  var G = { tone: 'formal', data: null, lay: null, dpr: 1, t0: 0, raf: 0, T: 0, sel: null, hover: null, timers: [] };
+  var G = { tone: 'formal', data: null, lay: null, dpr: 1, t0: 0, raf: 0, T: 0, sel: null, hover: null, timers: [], focusKey: null, growing: false, dimT0: 0 };
   (function () {
     var lg = $('gLegend');
     Object.keys(OD.Guion.TYPES).forEach(function (k) {
@@ -773,8 +773,11 @@
     G.timers = [];
     cancelAnimationFrame(G.raf);
     G.raf = 0;
+    G.growing = false;
   }
-  function openGuion() {
+  // fromId: la oportunidad de mejora desde la que se pidió la asesoría ('precio', 'insistencia'…)
+  function openGuion(fromId) {
+    G.focusKey = typeof fromId === 'string' ? fromId : null;
     $('gSub').textContent = 'Asesoría de ' + custom.name + ' · Ventas';
     $('gTitle').textContent = 'Guion con ramas';
     $('gLead').textContent =
@@ -817,7 +820,7 @@
   }
   function buildGuion() {
     var empresa = $('gCompany').value.trim() || custom.company;
-    G.data = OD.Guion.build({ bot: custom.name, empresa: empresa, tono: G.tone, seen: seenSugs(), campaign: C.campaignName });
+    G.data = OD.Guion.build({ bot: custom.name, empresa: empresa, tono: G.tone, seen: seenSugs(), campaign: C.campaignName, focus: G.focusKey });
     $('gTitle').textContent = 'Guion para ' + empresa;
     gShow('work');
     // Lía se pone a analizar en la oficina (se ve detrás del diálogo translúcido)
@@ -837,7 +840,7 @@
         gShow('result');
         startTree();
         tempFace('sonriente', 2);
-        say('¡Listo! Toca cada paso para ver qué digo.', 3);
+        say(G.data.focus ? 'Te marqué en ámbar dónde se perdían clientes.' : '¡Listo! Toca cada paso para ver qué digo.', 3);
         $('gDownload').focus();
       }, lines.length * gap)
     );
@@ -851,29 +854,53 @@
     G.hover = null;
     renderDetail(null);
     var total = OD.Guion.totalT(G.lay);
+    var first = G.data.focus ? G.data.focus.fail : 'N1';
     if (bot.reduceMotion) {
       G.T = Infinity;
-      selectStep('N1');
+      G.growing = false;
+      selectStep(first);
       return;
     }
+    G.growing = true;
     G.t0 = performance.now();
     (function frame(now) {
-      G.T = ((now - G.t0) / 1000) * (total / 2.8);
-      if (G.T >= total) {
-        G.T = Infinity;
-        G.raf = 0;
-        selectStep('N1');
-        return;
+      if (G.growing) {
+        G.T = ((now - G.t0) / 1000) * (total / 2.8);
+        if (G.T >= total) {
+          G.T = Infinity;
+          G.growing = false;
+          G.dimT0 = now;
+          selectStep(first);
+          // sin camino que iluminar no hace falta seguir animando
+          if (!G.data.focus) {
+            G.raf = 0;
+            return;
+          }
+        }
       }
-      drawTree();
+      drawTree(now);
       G.raf = requestAnimationFrame(frame);
     })(G.t0);
   }
-  function drawTree() {
+  function drawTree(now) {
     if (!G.lay) return;
     var ctx = gCv.getContext('2d');
     ctx.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
-    OD.Guion.draw(ctx, G.lay, { T: G.T, sel: G.sel, hover: G.hover });
+    var opt = { T: G.T, sel: G.sel, hover: G.hover };
+    // camino donde fallaba la campaña: cuando terminan de crecer las ramas, el resto se atenúa y el camino late
+    if (G.data && G.data.focus) {
+      opt.focus = G.data.focus;
+      if (G.growing) opt.dim = 0;
+      else if (bot.reduceMotion) {
+        opt.dim = 1;
+        opt.pulse = 0.5;
+      } else {
+        var t = ((now || performance.now()) - G.dimT0) / 1000;
+        opt.dim = Math.min(1, t / 0.6);
+        opt.pulse = 0.5 + 0.5 * Math.sin(t * 2.6);
+      }
+    }
+    OD.Guion.draw(ctx, G.lay, opt);
   }
   function selectStep(id) {
     G.sel = id;
@@ -897,6 +924,7 @@
     head.appendChild(el_('b', '', s.n + '. ' + s.title));
     head.appendChild(el_('span', '', tp.name));
     box.appendChild(head);
+    if (G.data.focus && id === G.data.focus.fail) box.appendChild(el_('p', 'gdFail', G.data.focus.why));
     if (s.heard) box.appendChild(el_('p', 'gdHeard', 'Cuando el cliente dice ' + s.heard));
     var q = el_('blockquote', '', '«' + s.text + '»');
     q.style.borderColor = tp.color;
@@ -925,12 +953,12 @@
     return OD.Guion.hit(G.lay, ((e.clientX - r.left) / r.width) * G.lay.W, ((e.clientY - r.top) / r.height) * G.lay.H);
   }
   gCv.addEventListener('click', function (e) {
-    if (!G.lay || G.raf) return;
+    if (!G.lay || G.growing) return;
     var it = treePoint(e);
     if (it) selectStep(it.id);
   });
   gCv.addEventListener('mousemove', function (e) {
-    if (!G.lay || G.raf) return;
+    if (!G.lay || G.growing) return;
     var it = treePoint(e);
     gCv.style.cursor = it ? 'pointer' : '';
     if (it !== G.hover) {

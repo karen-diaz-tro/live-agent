@@ -365,6 +365,7 @@ button, input { font: inherit; color: inherit; }
 .gDetail blockquote { margin: 0; padding: 10px 14px; border-left: 4px solid; background: rgba(255, 255, 255, 0.04); border-radius: 0 10px 10px 0; line-height: 1.5; }
 .gdAlt, .gdNote, .gdEnd { margin: 0; font-size: 0.85rem; color: var(--ink2); line-height: 1.45; }
 .gdNote { color: var(--ink); }
+.gdFail { margin: 0; padding: 8px 10px; border: 1px solid rgba(242,194,48,0.55); border-radius: 10px; background: rgba(242,194,48,0.1); color: #F5D46A; font-size: 0.85rem; line-height: 1.45; }
 .gdRoutes { display: flex; flex-direction: column; gap: 6px; }
 .gRoute {
   display: flex; justify-content: space-between; gap: 10px; text-align: left; background: transparent;
