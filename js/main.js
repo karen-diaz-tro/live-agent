@@ -43,6 +43,7 @@
     phase: 'idle', // idle | running | done
     which: 'today', // today | tomorrow
     speed: 1,
+    boost: 1, // «Acelerar para demo»: multiplica solo el avance de la campaña
     camp: null,
     prev: null, // historial de la campaña anterior (para la línea tenue)
     applied: [],
@@ -1005,12 +1006,31 @@
     restoreFocus();
   }
   function drawZoom() {
+    // el botón de acelerar solo tiene sentido mientras la campaña corre
+    var boostBtn = $('zoomBoost'),
+      run = S.phase === 'running' && S.camp && !S.camp.finished;
+    if (boostBtn.hidden === !!run) boostBtn.hidden = !run;
     var view = dashView();
     view.mode = 'zoom';
     OD.drawDashboard(zoomCanvas.getContext('2d'), zoomCanvas.width, zoomCanvas.height, view);
     zoomCanvas.setAttribute('aria-label', dashText(view));
   }
   $('zoomClose').addEventListener('click', closeZoom);
+  // los datos se llenan en cámara rápida: lo que falta de campaña pasa en unos 2,5 segundos
+  $('zoomBoost').addEventListener('click', function () {
+    var camp = S.camp;
+    if (S.phase !== 'running' || !camp || camp.finished) return;
+    S.boost = Math.max(1, (camp.duration * (1 - camp.u)) / (2.5 * S.speed));
+    this.disabled = true;
+    this.textContent = '⏩ Acelerando…';
+    $('zoomClose').focus();
+  });
+  function resetBoost() {
+    S.boost = 1;
+    var b = $('zoomBoost');
+    b.disabled = false;
+    b.textContent = '⏩ Acelerar para demo';
+  }
   zoomEl.addEventListener('click', function (e) {
     if (e.target === zoomEl) closeZoom();
   });
@@ -2885,9 +2905,13 @@
     // guion y campaña
     tickQ(dt);
     if (S.camp && S.phase === 'running') {
-      S.camp.update(dt);
+      S.camp.update(dt * S.boost);
       updateLights();
       watchCampaign();
+    }
+    if (S.boost !== 1 && (!S.camp || S.phase !== 'running' || S.camp.finished)) {
+      resetBoost();
+      if (!zoomEl.hidden) drawZoom();
     }
     catCuriosity(dt);
     updateConfetti(dt);
