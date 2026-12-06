@@ -25,8 +25,8 @@
       <li><a href="#solucion">Solución</a></li>
       <li><a href="#recorrido">Recorrido</a></li>
       <li><a href="#claude">Claude</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
       <li><a href="#impacto">Impacto</a></li>
-      <li><a href="claude.html">Claude y seguridad</a></li>
     </ul>
   </nav>
   <a class="btn sm" href="../index.html">Abrir la demo</a>
@@ -241,12 +241,86 @@
         <li class="reveal"><b>En producción</b> Claude leería las conversaciones reales y armaría las mejoras y los guiones.</li>
       </ul>
     </div>
-    <p class="moreLink reveal"><a class="btn ghost" href="claude.html">Ver el proceso, el consumo de Claude y la seguridad <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <!-- ============================================================ PROCESO -->
+  <section class="sec" id="proceso" aria-labelledby="prTitle">
+    <p class="kicker">04 · Cómo usé Claude · Proceso</p>
+    <h2 id="prTitle">De la <span class="grad">planeación</span> a la demo, en dos días</h2>
+    <p class="lead wide">Desarrollo en dos fases: planeación el viernes en la noche y construcción el sábado, con Claude Code integrado en VS Code. Yo proponía las ideas, evaluaba cada resultado y definía el rumbo; Claude programaba, probaba y verificaba los cambios.</p>
+    <ol class="phases">
+      <li class="card reveal">
+        <span class="phaseN">1</span>
+        <h3>Planeación</h3>
+        <p class="when">Viernes en la noche</p>
+        <p>Antes de programar, planeé con Claude qué debía tener la oficina: el dashboard, los paneles, el muro de resultados y dónde estaba el valor para el cliente.</p>
+      </li>
+      <li class="card reveal">
+        <span class="phaseN">2</span>
+        <h3>Darle vida</h3>
+        <p class="when">Sábado · Oficina 3D y Lía</p>
+        <p>Actividades de cuidado para el empleado digital: atender al gato, tomar café, hacer ejercicio, regar la planta e irse a dormir.</p>
+      </li>
+      <li class="card reveal">
+        <span class="phaseN">3</span>
+        <h3>Generar valor</h3>
+        <p class="when">Sábado · Retroalimentación</p>
+        <p>Identificar dónde aporta valor: la retroalimentación de cada campaña, las oportunidades de mejora con evidencia y el cambio del flujo conversacional con un guion con ramas.</p>
+      </li>
+      <li class="card reveal">
+        <span class="phaseN">4</span>
+        <h3>Medir el impacto</h3>
+        <p class="when">Sábado · Métricas</p>
+        <p>Lanzar la campaña siguiente con los cambios y comparar con métricas: de 16 a 27 aceptaciones, frente a una meta de 24.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================================================ CONSUMO -->
+  <section class="sec" id="consumo" aria-labelledby="coTitle">
+    <p class="kicker">04 · Cómo usé Claude · Consumo</p>
+    <h2 id="coTitle">Dos días, <span class="grad">medidos</span></h2>
+    <p class="lead">Datos de los registros que Claude Code guarda en mi equipo, del viernes en la noche al sábado.</p>
+  </section>
+  <section class="stats stats3" aria-label="Consumo de Claude Code">
+    <div class="stat"><b>~<span data-count="8">8</span> h</b><span>de trabajo con Claude, planeación incluida</span></div>
+    <div class="stat"><b data-count="63">63</b><span>pedidos a Claude</span></div>
+    <div class="stat"><b>~<span data-count="600">600</span> mil</b><span>tokens escritos por Claude: código y textos</span></div>
+    <p class="note">Modelo: Claude Opus 5.5. Un token es un pedazo de palabra. El 98 % de la lectura fue relectura desde caché, que cuesta una fracción del precio normal.</p>
+  </section>
+
+  <!-- ============================================================ SEGURIDAD -->
+  <section class="sec" id="seguridad" aria-labelledby="segTitle">
+    <p class="kicker">05 · Seguridad de la información</p>
+    <h2 id="segTitle">Las tres reglas, <span class="grad">cumplidas y verificadas</span></h2>
+    <div class="cards3">
+      <article class="card reveal">
+        <span class="ico" aria-hidden="true">◎</span>
+        <h3>Cero datos reales</h3>
+        <p>Las 400 llamadas, los clientes y las conversaciones los genera el propio simulador con datos de prueba. Telenova y todas las cifras son inventados.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico" aria-hidden="true">⚿</span>
+        <h3>Cero credenciales</h3>
+        <p>La demo funciona sin internet, con doble clic. <b>No hay claves, tokens ni conexiones a servidores</b>.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico" aria-hidden="true">⛨</span>
+        <h3>MCP solo en pruebas</h3>
+        <p>El proyecto no conecta ningún sistema real de ipcom. Al integrarse con Horizonts sería en un entorno de pruebas o con permisos de <b>solo lectura</b>.</p>
+      </article>
+    </div>
+    <ul class="rules reveal" aria-label="Otras medidas">
+      <li>✓ El logo que sube el cliente se queda en su navegador</li>
+      <li>✓ La propuesta descargable se arma en el navegador</li>
+      <li>✓ Nada se guarda ni se envía a ninguna parte</li>
+      <li>✓ Sin librerías externas más allá de Three.js, incluida en el repo</li>
+    </ul>
   </section>
 
   <!-- ============================================================ IMPACTO Y RECURSOS -->
   <section class="sec" id="impacto" aria-labelledby="iTitle">
-    <p class="kicker">05 · Impacto y recursos</p>
+    <p class="kicker">06 · Impacto y recursos</p>
     <h2 id="iTitle">Cada campaña, <span class="grad">aprendizaje</span> para la siguiente</h2>
     <div class="cols2">
       <div class="panel reveal">

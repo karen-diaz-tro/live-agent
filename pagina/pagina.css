@@ -350,23 +350,14 @@ b { font-weight: 600; }
 .tagline .grad { font-weight: 600; }
 .tagline + .lead { margin-top: 16px; }
 
-/* ------------------------------------------------------------------ pestaña «Claude y seguridad» */
-.nav nav a[aria-current="page"] { color: var(--ink); background: rgba(43, 224, 122, 0.1); }
-.pageHead { padding-top: clamp(130px, 14vw, 180px); }
-.pageHead h1 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; }
-.pageHead .lead { max-width: 720px; }
+/* ------------------------------------------------------------------ proceso, consumo y seguridad */
 .sec + .stats { margin-top: 10px; }
+.lead.wide { max-width: 760px; margin-bottom: 0; }
 .sec.tight { padding-top: 18px; }
 .phases { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 40px 0 0; }
 .phaseN { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-weight: 700; color: #050606; background: var(--green); }
 .phases .when { margin: -4px 0 10px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
 @media (max-width: 1060px) { .phases { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .phases { grid-template-columns: 1fr; } }
-.usage { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.usage th { text-align: left; font-weight: 400; color: var(--ink2); padding: 9px 0; border-bottom: 1px solid var(--line); }
-.usage td { text-align: right; font-weight: 600; padding: 9px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-.usage .total th, .usage .total td { color: var(--green); border-bottom: 0; }
-.usageNote { margin: 16px 0 0; font-size: 0.88rem; color: var(--ink3); }
-.moreLink { margin: 28px 0 0; }
 .stats.stats3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .stats.stats3 { grid-template-columns: 1fr; } }
