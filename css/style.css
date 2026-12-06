@@ -110,10 +110,10 @@ button, input { font: inherit; color: inherit; }
 .top > * { pointer-events: auto; }
 .brand {
   display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
-  border-radius: 14px; padding: 7px 14px; line-height: 1.15;
+  border-radius: 14px; padding: 7px 14px; line-height: 1.15; max-width: 270px;
 }
 .brand strong { font-size: 1.05rem; font-weight: 600; }
-.brand span { font-size: 0.82rem; color: var(--ink2); }
+.brand span { font-size: 0.82rem; color: var(--ink2); margin-top: 2px; line-height: 1.3; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .seg { display: flex; gap: 4px; }
 
@@ -386,3 +386,10 @@ button, input { font: inherit; color: inherit; }
   #zoom, #lights, #call, #summary, #guion { background: rgba(5, 6, 6, 0.78); }
   .lightsCard, .callCard, .summaryCard, .guionCard, .bubble, .notice, .tag { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* personalizar: a la izquierda, angosto y translúcido */
+.custom {
+  left: 16px; right: auto; transform: none; width: min(300px, calc(100% - 32px)); padding: 14px 16px; gap: 10px;
+  background: rgba(21, 23, 23, 0.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-transparency: reduce) { .custom { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }

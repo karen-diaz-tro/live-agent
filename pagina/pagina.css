@@ -341,3 +341,11 @@ b { font-weight: 600; }
   .float.f3 b { font-size: 1.2rem; }
   .say { left: 52%; top: 4%; font-size: 0.85rem; }
 }
+
+/* bajada del hero: la frase que resume el proyecto */
+.tagline {
+  max-width: 560px; margin: 24px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--green);
+  font-size: clamp(1.12rem, 1.6vw, 1.32rem); font-weight: 500; line-height: 1.45; color: var(--ink);
+}
+.tagline .grad { font-weight: 600; }
+.tagline + .lead { margin-top: 16px; }
