@@ -719,7 +719,7 @@
     if (e.target === callEl) closeCall();
   });
 
-  // ---- asesoría de Lía: guion de ventas con ramas, árbol animado y propuesta en Word
+  // ---- asesoría de Lía: guion de ventas con ramas, árbol animado y propuesta descargable
   var guionEl = $('guion'),
     gCv = $('gCanvas');
   var G = { tone: 'formal', data: null, lay: null, dpr: 1, t0: 0, raf: 0, T: 0, sel: null, hover: null, timers: [], focusKey: null, growing: false, dimT0: 0 };
@@ -733,6 +733,7 @@
       sp.appendChild(document.createTextNode(OD.Guion.TYPES[k].name));
       lg.appendChild(sp);
     });
+    lg.appendChild(el_('span', 'gRefHint', 'Cada rama = un camino que puede tomar la llamada'));
     lg.appendChild(el_('span', 'gRefHint', '↪ atajo a un paso que ya está en el árbol'));
   })();
   Array.prototype.forEach.call(guionEl.querySelectorAll('.gTone'), function (b) {
@@ -782,7 +783,7 @@
     $('gSub').textContent = 'Asesoría de ' + custom.name + ' · Ventas';
     $('gTitle').textContent = 'Guion con ramas';
     $('gLead').textContent =
-      custom.name + ' estudia el objetivo de la campaña y lo que vio en las llamadas, y te arma un guion con caminos, objeciones y el vocabulario que conviene usar.';
+      custom.name + ' estudia el objetivo de la campaña y lo que vio en las llamadas, y te arma un guion con ramas: cada rama es un camino que puede tomar la llamada según lo que responda el cliente. Incluye las objeciones y el vocabulario que conviene usar.';
     var goal = $('gGoal');
     goal.innerHTML = '';
     var rows = [
@@ -913,7 +914,7 @@
     var box = $('gDetail');
     box.innerHTML = '';
     if (!id || !G.data) {
-      box.appendChild(el_('p', 'gHint', 'Mira cómo crecen las ramas…'));
+      box.appendChild(el_('p', 'gHint', 'Mira cómo crecen las ramas: cada una es un camino que puede tomar la llamada, según lo que responda el cliente.'));
       return;
     }
     var s = G.data.byId[id],
@@ -987,7 +988,7 @@
     var bytes = OD.Docx.build(G.data, OD.Guion.png(2));
     var name = ('Propuesta guion ventas - ' + G.data.empresa).replace(/[\\/:*?"<>|]+/g, '').trim();
     OD.Docx.download(bytes, name + '.docx');
-    say('¡Te dejé la propuesta en Word!', 3);
+    say('¡Listo! Ahí tienes la propuesta del guion.', 3);
   });
   $('gClose').addEventListener('click', closeGuion);
   guionEl.addEventListener('click', function (e) {

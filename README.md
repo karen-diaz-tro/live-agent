@@ -79,7 +79,7 @@ aparece el botón **✦ Pedir asesoría a Lía**. El cliente escribe para qué e
 - Un **árbol animado**: las ramas crecen desde el saludo, con un color por tipo de paso (verde: venta, ámbar: objeción,
   azul: volver a llamar o enviar información, gris: despedida). Al tocar un paso se ve su frase, la misma frase en el
   otro tono y a dónde lleva cada respuesta del cliente.
-- **Descargar propuesta en Word**: un `.docx` real, generado en el navegador sin internet ni librerías, con el encabezado
+- **Descargar**: un `.docx` real, generado en el navegador sin internet ni librerías, con el encabezado
   «Horizonts · by ipcom». Incluye los principios (con los datos de la campaña que respaldan cada uno), el árbol como
   imagen, el guion paso a paso con tablas «si el cliente dice…», las objeciones, el vocabulario y los próximos pasos.
 
