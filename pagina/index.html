@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oficina Digital · Crea tu empleado digital · Horizonts by ipcom</title>
+<meta name="description" content="Oficina Digital: un complemento de Horizonts donde el cliente crea a su empleado digital y lo ve trabajar en tiempo real. Proyecto del Claude CodeWeekend de ipcom.">
+<meta name="theme-color" content="#050606">
+<link rel="stylesheet" href="pagina.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="Oficina Digital, inicio">
+    <span class="logoMark" aria-hidden="true"><i></i><i></i></span>
+    <span class="logoTxt"><b>Oficina Digital</b><small>Horizonts · by ipcom</small></span>
+  </a>
+  <nav aria-label="Secciones">
+    <ul>
+      <li><a href="#problema">Problema</a></li>
+      <li><a href="#solucion">Solución</a></li>
+      <li><a href="#recorrido">Recorrido</a></li>
+      <li><a href="#claude">Claude</a></li>
+      <li><a href="#impacto">Impacto</a></li>
+    </ul>
+  </nav>
+  <a class="btn sm" href="../index.html">Abrir la demo</a>
+</header>
+
+<main id="contenido">
+
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="inicio" aria-labelledby="heroTitle">
+    <span class="corner tl" aria-hidden="true"></span>
+    <span class="corner tr" aria-hidden="true"></span>
+    <div class="heroGlow" aria-hidden="true"></div>
+
+    <div class="heroText">
+      <p class="eyebrow"><span class="spark">✦</span> Claude CodeWeekend · Hackatón interno de ipcom</p>
+      <h1 id="heroTitle">
+        <span class="l1">No configures tu</span>
+        <span class="l1">empleado digital.</span>
+        <span class="grad">Créalo.</span>
+      </h1>
+      <p class="lead">
+        <b>Oficina Digital</b> es un complemento de Horizonts. Tu empleado digital tiene nombre, color, marca
+        y su propia oficina, donde lo ves trabajar en tiempo real: llama, revisa cada conversación y te propone
+        mejoras con la evidencia a la vista.
+      </p>
+      <div class="ctas">
+        <a class="btn" href="../index.html">Conocer a Lía en la demo <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#recorrido">Ver cómo funciona</a>
+      </div>
+      <ul class="heroFacts" aria-label="Datos clave">
+        <li><b>100 %</b> en el navegador</li>
+        <li><b>0</b> claves ni conexiones</li>
+        <li><b>Claude Code</b> como herramienta principal</li>
+      </ul>
+    </div>
+
+    <div class="heroStage" id="stage">
+      <div class="ring r1" aria-hidden="true"></div>
+      <div class="ring r2" aria-hidden="true"></div>
+      <div class="orbit" aria-hidden="true"><i></i></div>
+      <canvas id="lia" role="img" aria-label="Lía, la empleada digital, flotando y saludando"></canvas>
+      <img class="liaFallback" src="img/oficina.webp" alt="La oficina de Lía en 3D" hidden>
+      <div class="platform" aria-hidden="true"><span></span></div>
+      <p class="say" id="say" aria-live="polite">¡Hola! Soy Lía 👋</p>
+
+      <div class="float f1" aria-hidden="true"><span class="dot live"></span> En vivo · 400 llamadas</div>
+      <div class="float f2" aria-hidden="true"><span class="bang">!</span> Detecté un patrón</div>
+      <div class="float f3" aria-hidden="true"><small>Aceptaciones</small><b>16 <em>→</em> 27</b><small>meta 24 ✓</small></div>
+    </div>
+
+    <a class="scrollHint" href="#problema" aria-label="Bajar a la siguiente sección"><span></span></a>
+  </section>
+
+  <!-- ============================================================ CIFRAS -->
+  <section class="stats" aria-label="Cifras de la demo">
+    <div class="stat"><b data-count="400">400</b><span>llamadas revisadas, una por una</span></div>
+    <div class="stat"><b><span data-count="21">21</span> h <em>→</em> 4 h</b><span>de un agente humano a Lía</span></div>
+    <div class="stat"><b data-count="6">6</b><span>oportunidades de mejora con evidencia</span></div>
+    <div class="stat"><b>16 <em>→</em> <span data-count="27">27</span></b><span>aceptaciones al aplicar las mejoras</span></div>
+    <p class="note">Cifras de demostración, con datos de prueba.</p>
+  </section>
+
+  <!-- ============================================================ PROBLEMA -->
+  <section class="sec" id="problema" aria-labelledby="pTitle">
+    <p class="kicker">01 · El problema</p>
+    <h2 id="pTitle">Un reporte dice <span class="grad">qué pasó</span>.<br>Nadie dice <span class="grad">qué cambiar</span>.</h2>
+    <div class="cards3">
+      <article class="card reveal">
+        <span class="ico" aria-hidden="true">◎</span>
+        <h3>El bot es una caja negra</h3>
+        <p>Hoy el cliente configura un flujo, unos parámetros y un guion… y el bot trabaja sin que lo vea. No sabe qué hace ni qué aprende.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico" aria-hidden="true">▤</span>
+        <h3>Cifras sin explicación</h3>
+        <p>Al terminar la campaña llegan tablas: cuántos contestaron y cuántos dijeron que no. Pero no <b>por qué</b> dijeron que no.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico" aria-hidden="true">↻</span>
+        <h3>La siguiente campaña repite errores</h3>
+        <p>Sin saber qué ajustar, se lanza otra vez lo mismo: mismo horario, mismo guion y la misma insistencia.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ SOLUCIÓN -->
+  <section class="sec" id="solucion" aria-labelledby="sTitle">
+    <p class="kicker">02 · La solución</p>
+    <h2 id="sTitle">Un empleado digital que <span class="grad">ves trabajar</span><br>y que te dice qué mejorar.</h2>
+    <p class="secLead">Cada llamada cae como una bolita en el tubo de su resultado. Lía revisa las conversaciones, encuentra patrones y deja <b>oportunidades de mejora</b> con su evidencia. El cliente decide qué aplicar y lo comprueba en la campaña siguiente.</p>
+
+    <div class="bento">
+      <figure class="tile big reveal">
+        <div class="shot"><img src="img/oficina.webp" alt="La oficina 3D con Lía en su escritorio, el muro de tubos con bolitas y el dashboard en la pared" loading="lazy"></div>
+        <figcaption><b>La oficina, en vivo</b> Lía llama, toma café y revisa los tubos. Todo pasa frente a ti.</figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <div class="shot"><img src="img/luces.webp" alt="Tablero con una lucecita de color por cada una de las 400 llamadas" loading="lazy"></div>
+        <figcaption><b>Cada llamada, una luz</b> Timbrando, hablando o terminada, con su resultado.</figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <div class="shot"><img src="img/llamada.webp" alt="Detalle de una llamada: la conversación y lo que concluyó Claude" loading="lazy"></div>
+        <figcaption><b>Por qué terminó así</b> La conversación y lo que concluyó Claude.</figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <div class="shot"><img src="img/dashboard.webp" alt="Dashboard ampliado con aceptaciones, resultados, embudo y horas equivalentes" loading="lazy"></div>
+        <figcaption><b>La campaña en un vistazo</b> Meta, resultados, embudo y horas ahorradas.</figcaption>
+      </figure>
+      <figure class="tile reveal">
+        <div class="shot"><img src="img/guion.webp" alt="Guion de ventas con ramas: camino a la venta, objeciones y volver a llamar" loading="lazy"></div>
+        <figcaption><b>Asesoría con guion</b> Caminos y objeciones, y una propuesta en Word.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ RECORRIDO -->
+  <section class="sec" id="recorrido" aria-labelledby="rTitle">
+    <p class="kicker">03 · Recorrido</p>
+    <h2 id="rTitle">Un día de trabajo <span class="grad">con Lía</span></h2>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <div class="stepText">
+          <span class="num">01</span>
+          <h3>Créala</h3>
+          <p>El cliente le pone nombre, color y la marca de su empresa. Ya no es un bot: es <b>su</b> empleada, con su propia oficina.</p>
+        </div>
+        <div class="shot frame"><img src="img/oficina.webp" alt="Oficina de Lía con el letrero de neón de su nombre" loading="lazy"></div>
+      </li>
+      <li class="step reveal">
+        <div class="stepText">
+          <span class="num">02</span>
+          <h3>Lanza la campaña y mírala trabajar</h3>
+          <p>400 llamadas para ofrecer un plan. Cada lucecita cambia en tiempo real, y al tocarla ves qué pasó en esa llamada.</p>
+        </div>
+        <div class="shot frame"><img src="img/luces.webp" alt="Tablero de lucecitas de las 400 llamadas" loading="lazy"></div>
+      </li>
+      <li class="step reveal">
+        <div class="stepText">
+          <span class="num">03</span>
+          <h3>Entiende el «no»</h3>
+          <p>Claude lee la conversación y lo explica: <i>«El cliente mostró interés hasta escuchar el precio»</i>. Ya no es una cifra: es una razón.</p>
+        </div>
+        <div class="shot frame"><img src="img/llamada.webp" alt="Conversación de ejemplo y conclusión de Claude" loading="lazy"></div>
+      </li>
+      <li class="step reveal">
+        <div class="stepText">
+          <span class="num">04</span>
+          <h3>Oportunidades de mejora con evidencia</h3>
+          <p>Lía revisa los tubos por detrás y, cuando encuentra un patrón, avisa con un «!»: muchos buzones en la mañana, cuelgan al oír el precio… Cada aviso dice <b>por qué</b> lo dio.</p>
+        </div>
+        <div class="shot frame"><img src="img/mejoras.webp" alt="Panel de oportunidades de mejora con su evidencia" loading="lazy"></div>
+      </li>
+      <li class="step reveal">
+        <div class="stepText">
+          <span class="num">05</span>
+          <h3>Pide asesoría: un guion con ramas</h3>
+          <p>Si el cliente quiere ayuda, Lía arma el guion de ventas: el camino a la venta, cómo responder a «es caro» o «ya tengo otro plan», y en qué tono. Y lo entrega como <b>propuesta en Word</b>.</p>
+        </div>
+        <div class="shot frame"><img src="img/guion.webp" alt="Árbol del guion de ventas con ramas de colores" loading="lazy"></div>
+      </li>
+      <li class="step reveal">
+        <div class="stepText">
+          <span class="num">06</span>
+          <h3>Aplica y compruébalo</h3>
+          <p>Lía propone, el cliente decide. Con las mejoras aplicadas, la campaña siguiente pasa de <b>16 a 27 aceptaciones</b> y supera la meta de 24. 🎉</p>
+        </div>
+        <div class="shot frame"><img src="img/meta.webp" alt="Campaña con meta cumplida y confeti" loading="lazy"></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================================================ PERSONALIDAD -->
+  <section class="sec persona" aria-labelledby="eTitle">
+    <div class="personaText reveal">
+      <p class="kicker">Con personalidad</p>
+      <h2 id="eTitle">Un empleado digital <span class="grad">con empatía</span></h2>
+      <ul class="traits">
+        <li><span aria-hidden="true">🐱</span><div><b>Cuida a Mishi</b> Le da de comer a su gato, y los corazones salen de los dos.</div></li>
+        <li><span aria-hidden="true">💪</span><div><b>Hace pausas activas</b> Más disciplinada que varios de nosotros.</div></li>
+        <li><span aria-hidden="true">💡</span><div><b>Te regaña si le prendes la luz</b> «¡Ay, la luz! Ya estaba soñando con llamadas…»</div></li>
+      </ul>
+      <p class="muted">Son detalles, pero transmiten lo que queremos que sientan los clientes cuando hablan con ella.</p>
+    </div>
+    <div class="shot frame tilt reveal"><img src="img/noche.webp" alt="Lía sentada en su cama diciendo: ¡Ay, la luz! Ya estaba soñando con llamadas" loading="lazy"></div>
+  </section>
+
+  <!-- ============================================================ CLAUDE -->
+  <section class="sec" id="claude" aria-labelledby="cTitle">
+    <p class="kicker">04 · Cómo usé Claude</p>
+    <h2 id="cTitle">Construida de principio a fin <span class="grad">con Claude Code</span></h2>
+    <div class="claudeGrid">
+      <div class="term reveal" aria-label="Ejemplos de pedidos a Claude Code">
+        <div class="termBar" aria-hidden="true"><i></i><i></i><i></i><span>claude code</span></div>
+        <div class="termBody">
+          <p><span class="pr">›</span> quiero que Lía revise los tubos desde atrás, con cara de analizando</p>
+          <p class="ok">✓ patrulla aleatoria detrás de los tubos + cara «analizando»</p>
+          <p><span class="pr">›</span> si el cliente pide asesoría, que Lía arme un guion con ramas y se descargue en Word</p>
+          <p class="ok">✓ árbol animado + .docx generado en el navegador</p>
+          <p><span class="pr">›</span> el negro es más sofisticado, aplica los colores de Horizonts</p>
+          <p class="ok">✓ negro y grafito, verde #2BE07A, Poppins</p>
+          <p class="cur"><span class="pr">›</span> <span class="caret"></span></p>
+        </div>
+      </div>
+      <ul class="claudeList">
+        <li class="reveal"><b>Oficina 3D desde cero</b> Con formas básicas en Three.js, sin modelos ni imágenes descargados.</li>
+        <li class="reveal"><b>Simulador de campaña</b> 400 llamadas y reglas que detectan patrones solo con llamadas ya resueltas.</li>
+        <li class="reveal"><b>Dashboard y guion con ramas</b> Dibujados en canvas, con la marca Horizonts.</li>
+        <li class="reveal"><b>Propuesta en Word sin librerías</b> El .docx se arma en el navegador, sin internet.</li>
+        <li class="reveal"><b>Accesible</b> Se usa con teclado y lector de pantalla, y respeta las preferencias de movimiento y transparencia.</li>
+        <li class="reveal"><b>En producción</b> Claude leería las conversaciones reales y armaría las mejoras y los guiones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ IMPACTO Y RECURSOS -->
+  <section class="sec" id="impacto" aria-labelledby="iTitle">
+    <p class="kicker">05 · Impacto y recursos</p>
+    <h2 id="iTitle">Cada campaña, <span class="grad">aprendizaje</span> para la siguiente</h2>
+    <div class="cols2">
+      <div class="panel reveal">
+        <h3>🌟 Impacto práctico</h3>
+        <ul class="checks">
+          <li><b>Qué cambiar, no solo qué pasó.</b> Cada mejora trae su evidencia.</li>
+          <li><b>Tiempo.</b> Lía revisa en 4 h lo que a una persona le tomaría 21 h.</li>
+          <li><b>Confianza.</b> El cliente ve trabajar a su empleado digital y decide qué aplicar.</li>
+          <li><b>Diferencial para Horizonts.</b> Un voicebot que se explica y se deja ver.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>🛠️ Recursos</h3>
+        <p class="sub">Lo que usé</p>
+        <ul class="chips">
+          <li>Claude Code</li><li>Three.js r128</li><li>HTML · CSS · JS</li><li>Poppins</li><li>Datos de prueba</li>
+        </ul>
+        <p class="sub">Lo que necesita para ser real</p>
+        <ul class="checks">
+          <li>Conexión a los datos de Horizonts (entorno de pruebas o solo lectura).</li>
+          <li>Claude para analizar las conversaciones reales.</li>
+          <li>Revisión del equipo de Seguridad y tiempo del equipo para integrarla.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ EN UNA PÁGINA -->
+  <section class="sec" id="entrega" aria-labelledby="dTitle">
+    <p class="kicker">Ficha de entrega</p>
+    <h2 id="dTitle">En una página</h2>
+    <div class="sheet reveal">
+      <div><h3>Problema</h3><p>Las campañas de voicebot entregan cifras, pero no explican por qué el cliente dijo que no ni qué ajustar. El bot trabaja sin que el cliente lo vea.</p></div>
+      <div><h3>Solución</h3><p>Oficina Digital, un complemento de Horizonts: el cliente crea a su empleado digital y lo ve trabajar en una oficina 3D. Lía detecta patrones, propone mejoras con evidencia, arma guiones con ramas y deja comprobar el resultado en la campaña siguiente.</p></div>
+      <div><h3>Cómo usé Claude</h3><p>Claude Code fue la herramienta principal: diseño, 3D, simulador, dashboard, guion con ramas, generador de Word y accesibilidad, iterando en conversación. En producción, Claude analizaría las conversaciones reales.</p></div>
+    </div>
+    <ul class="rules reveal" aria-label="Reglas del reto">
+      <li>✓ Datos de prueba</li><li>✓ Sin credenciales en el código</li><li>✓ Sin integraciones externas</li><li>✓ Demo funcional</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ CTA FINAL -->
+  <section class="final" aria-labelledby="fTitle">
+    <h2 id="fTitle">Lía ya está en su oficina.<br><span class="grad">¿La conoces?</span></h2>
+    <a class="btn lg" href="../index.html">Abrir la demo <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="logoTxt"><b>Oficina Digital</b><small>Complemento de Horizonts · by ipcom</small></span>
+  <p>Hecho con Claude Code para el Claude CodeWeekend 2026 · Karen Daniela Díaz</p>
+  <p class="muted">Telenova, sus clientes y todas las cifras son inventados.</p>
+</footer>
+
+<script src="../lib/three.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/botcito.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

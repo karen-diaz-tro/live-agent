@@ -87,6 +87,14 @@ El contenido está en `js/guion.js` y salió del borrador revisado en `docs/guio
 En producción, Claude armaría el guion con el objetivo y las conversaciones reales de la campaña.
 Los modismos por país se definen aparte.
 
+## Página de presentación
+
+`pagina/index.html` explica el proyecto para el Claude CodeWeekend: problema, solución, recorrido con capturas,
+cómo se usó Claude, impacto y recursos, y la ficha de entrega «en una página». En el hero está la misma Lía de la demo
+(`js/botcito.js`), en 3D: flota sobre una plataforma de luz, sigue el puntero con la cabeza y saluda al hacerle clic.
+Si el navegador no puede mostrar 3D, se ve una captura de la oficina. Las capturas están en `pagina/img/` y se sacaron
+de la demo con los ganchos de `OD.api` (`openLights`, `openZoom`, `openCall`, `openGuion`, `toggleLight`).
+
 ## Estructura
 
 ```

@@ -2977,7 +2977,13 @@
       setButtons();
     },
     reset: resetDemo,
-    fastForward: fastForward
+    fastForward: fastForward,
+    // abrir paneles sin hacer clic en el 3D (capturas y ensayos)
+    openLights: openLights,
+    openZoom: openZoom,
+    openCall: openCall,
+    openGuion: openGuion,
+    toggleLight: toggleLight
   };
 
   // prueba rápida: index.html?aplicar=horario,precio,... deja lista la campaña de mañana
