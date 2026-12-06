@@ -38,7 +38,7 @@
     notHolder: 'No es titular',
     cut: 'Cortada',
     voicemail: 'Buzón de voz',
-    noAnswer: 'No contestó'
+    noAnswer: 'Sin respuesta'
   };
   var DETAIL = {
     success: 'Aceptó el plan',
@@ -47,7 +47,7 @@
     notHolder: 'Contestó otra persona',
     cut: 'La llamada se cortó',
     voicemail: 'Cayó en el buzón',
-    noAnswer: 'Nadie contestó'
+    noAnswer: 'Timbró sin respuesta'
   };
 
   // ------------------------------------------------------------------ ayudas de dibujo

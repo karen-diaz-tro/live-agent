@@ -525,7 +525,7 @@
     lightsFilter = null;
   var LEGEND = [
     ['Aceptó el plan', C.colors.success],
-    ['No contestó', C.colors.noAnswer],
+    ['Timbró sin respuesta', C.colors.noAnswer],
     ['Buzón de voz', C.colors.voicemail],
     ['No es titular', C.colors.notHolder],
     ['Llamada cortada', C.colors.cut],
@@ -2455,7 +2455,7 @@
       ['Aceptaciones', 'success', true],
       ['Contestadas', 'answered'],
       ['Buzón de voz', 'voicemail'],
-      ['No contestó', 'noAnswer'],
+      ['Timbró sin respuesta', 'noAnswer'],
       ['No es titular', 'notHolder'],
       ['Llamadas cortadas', 'cut'],
       ['Volver a llamar', 'callback'],

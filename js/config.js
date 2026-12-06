@@ -69,7 +69,7 @@
      * group: none (no hubo contacto) | contact (contestó y no aceptó). Las aceptaciones van al tablero de meta.
      */
     tubes: [
-      { key: 'noAnswer', name: 'No contestó', group: 'none' },
+      { key: 'noAnswer', name: 'Timbró sin respuesta', group: 'none' },
       { key: 'voicemail', name: 'Buzón de voz', group: 'none' },
       { key: 'notHolder', name: 'No es titular', group: 'contact' },
       { key: 'cut', name: 'Llamadas cortadas', group: 'contact' },
@@ -490,7 +490,7 @@
         ]
       },
       noAnswer: {
-        badge: 'No contestó',
+        badge: 'Timbró sin respuesta',
         sug: null,
         examples: [
           { talk: [], concl: 'Timbró y nadie contestó.' },
