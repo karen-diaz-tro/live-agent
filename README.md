@@ -95,23 +95,48 @@ https://karen-diaz-tro.github.io/web-live-agent/. Usa copias de `js/config.js` y
 a Lía en 3D: si cambian aquí, hay que copiarlos allá. Sus capturas se sacaron de esta demo con los ganchos
 de `OD.api` (`openLights`, `openZoom`, `openCall`, `openGuion`, `toggleLight`).
 
+## Video de la demo
+
+Hay un video narrado (unos 9 minutos, voz en español latinoamericano y subtítulos) que recorre toda la demo:
+personalizar, la campaña de hoy, los patrones que Lía señala, la tablet y una llamada, el dashboard, la vida de
+la oficina (Mishi, el café, la pausa activa y la planta), la asesoría de guion con su Word, las mejoras aplicadas,
+la campaña de mañana con la celebración de la meta y el resumen «Antes vs. Ahora».
+
+El guion del video, con lo que se ve en pantalla y lo que dice la voz en cada momento, está en
+`docs/guion-video-demo.md`. El video no se guarda en el repo por su tamaño: se grabó desde esta misma demo,
+manejada con los ganchos de `OD.api`.
+
 ## Estructura
 
 ```
-index.html        la página
-css/style.css     estilos de los botones y paneles
-js/config.js      cifras, textos y colores (todo lo que se puede ajustar)
-js/sim.js         simulador de las 400 llamadas
-js/botcito.js     el botcito: cuerpo, caras, brazos, caminata
-js/office.js      la oficina en 3D y la mini tablet de lucecitas
-js/funnel.js      el muro de resultados: tubos, tablero de meta y bolitas
-js/decisions.js   los objetos que dejan en la sala las sugerencias aplicadas
-js/dashboard.js   el dashboard de la pared
-js/guion.js       la asesoría de Lía: contenido del guion de ventas y dibujo del árbol
-js/docx.js        la propuesta en Word (.docx armado en el navegador)
-js/main.js        la cámara, el guion del botcito, el panel de sugerencias y el resumen
-lib/              Three.js r128 (licencia MIT, incluida)
-fonts/            Poppins (licencia OFL, incluida)
+oficina-digital-karen/
+├── index.html                     la página de la demo
+├── favicon.svg                    ícono de la pestaña
+├── README.md                      este archivo
+├── css/
+│   └── style.css                  estilos de los botones y paneles
+├── js/
+│   ├── config.js                  cifras, textos y colores (todo lo que se puede ajustar)
+│   ├── sim.js                     simulador de las 400 llamadas
+│   ├── botcito.js                 el botcito: cuerpo, caras, brazos, caminata
+│   ├── office.js                  la oficina en 3D y la mini tablet de lucecitas
+│   ├── funnel.js                  el muro de resultados: tubos, tablero de meta y bolitas
+│   ├── decisions.js               los objetos que dejan en la sala las sugerencias aplicadas
+│   ├── dashboard.js               el dashboard de la pared
+│   ├── guion.js                   la asesoría de Lía: contenido del guion de ventas y dibujo del árbol
+│   ├── docx.js                    la propuesta en Word (.docx armado en el navegador)
+│   └── main.js                    la cámara, el guion del botcito, el panel de sugerencias y el resumen
+├── docs/
+│   ├── guion-ventas-borrador.md   borrador revisado del guion de ventas (base de js/guion.js)
+│   └── guion-video-demo.md        guion del video narrado de la demo
+├── lib/
+│   ├── three.min.js               Three.js r128
+│   └── THREE-LICENSE.txt          licencia MIT de Three.js
+└── fonts/
+    ├── poppins-latin-400-normal.woff2
+    ├── poppins-latin-500-normal.woff2
+    ├── poppins-latin-600-normal.woff2
+    └── POPPINS-LICENSE.txt        licencia OFL de Poppins
 ```
 
 Todo el 3D se dibuja desde cero con formas básicas. No hay modelos ni imágenes descargados.
