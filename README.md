@@ -89,11 +89,11 @@ Los modismos por país se definen aparte.
 
 ## Página de presentación
 
-`pagina/index.html` explica el proyecto para el Claude CodeWeekend: problema, solución, recorrido con capturas,
-cómo se usó Claude, impacto y recursos, y la ficha de entrega «en una página». En el hero está la misma Lía de la demo
-(`js/botcito.js`), en 3D: flota sobre una plataforma de luz, sigue el puntero con la cabeza y saluda al hacerle clic.
-Si el navegador no puede mostrar 3D, se ve una captura de la oficina. Las capturas están en `pagina/img/` y se sacaron
-de la demo con los ganchos de `OD.api` (`openLights`, `openZoom`, `openCall`, `openGuion`, `toggleLight`).
+La página que explica el proyecto para el Claude CodeWeekend está en su propio repo,
+[web-live-agent](https://github.com/karen-diaz-tro/web-live-agent), y se publica en
+https://karen-diaz-tro.github.io/web-live-agent/. Usa copias de `js/config.js` y `js/botcito.js` para mostrar
+a Lía en 3D: si cambian aquí, hay que copiarlos allá. Sus capturas se sacaron de esta demo con los ganchos
+de `OD.api` (`openLights`, `openZoom`, `openCall`, `openGuion`, `toggleLight`).
 
 ## Estructura
 
