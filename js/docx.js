@@ -316,8 +316,8 @@
 
     // 2. el árbol
     b.push(p('2. Mapa del guion', { style: 'Heading1' }));
-    b.push(p('Cada rama es un camino que puede tomar la llamada según lo que responda el cliente. Cada caja es un paso de la llamada; encima de cada una está lo que dice el cliente. Las flechas punteadas son atajos a un paso que ya aparece en el árbol.'));
-    b.push(image('rIdTree', img.cx, img.cy, 'arbol.png', 'Árbol del guion de ventas con sus caminos y objeciones'));
+    b.push(p('Cada línea es un posible camino de la conversación, según lo que responda el cliente. Cada caja es un paso de la llamada; encima de cada una está lo que dice el cliente. Las flechas punteadas son atajos a un paso que ya aparece en el mapa.'));
+    b.push(image('rIdTree', img.cx, img.cy, 'arbol.png', 'Mapa del guion de ventas con los posibles caminos de la conversación y sus objeciones'));
     b.push(
       p(
         Object.keys(T).map(function (k) {

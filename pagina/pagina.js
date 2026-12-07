@@ -70,7 +70,7 @@
 
   // ------------------------------------------------------------------ Lía en 3D
   var stage = document.getElementById('stage');
-  if (!stage) return; // la pestaña «Claude y seguridad» no tiene a Lía en 3D
+  if (!stage) return; // sin escenario no hay Lía en 3D
   var canvas = document.getElementById('lia');
   var sayEl = document.getElementById('say');
   var platform = stage.querySelector('.platform');

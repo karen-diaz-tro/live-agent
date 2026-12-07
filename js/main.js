@@ -733,8 +733,8 @@
       sp.appendChild(document.createTextNode(OD.Guion.TYPES[k].name));
       lg.appendChild(sp);
     });
-    lg.appendChild(el_('span', 'gRefHint', 'Cada rama = un camino que puede tomar la llamada'));
-    lg.appendChild(el_('span', 'gRefHint', '↪ atajo a un paso que ya está en el árbol'));
+    lg.appendChild(el_('span', 'gRefHint', 'Cada línea = un posible camino de la conversación'));
+    lg.appendChild(el_('span', 'gRefHint', '↪ atajo a un paso que ya está en el guion'));
   })();
   Array.prototype.forEach.call(guionEl.querySelectorAll('.gTone'), function (b) {
     b.addEventListener('click', function () {
@@ -781,9 +781,9 @@
   function openGuion(fromId) {
     G.focusKey = typeof fromId === 'string' ? fromId : null;
     $('gSub').textContent = 'Asesoría de ' + custom.name + ' · Ventas';
-    $('gTitle').textContent = 'Guion con ramas';
+    $('gTitle').textContent = 'Guion de ventas';
     $('gLead').textContent =
-      custom.name + ' estudia el objetivo de la campaña y lo que vio en las llamadas, y te arma un guion con ramas: cada rama es un camino que puede tomar la llamada según lo que responda el cliente. Incluye las objeciones y el vocabulario que conviene usar.';
+      custom.name + ' estudia el objetivo de la campaña y lo que vio en las llamadas, y te arma un guion de ventas con los posibles caminos del flujo de la conversación, según lo que responda el cliente. Incluye las objeciones y el vocabulario que conviene usar.';
     var goal = $('gGoal');
     goal.innerHTML = '';
     var rows = [
@@ -914,7 +914,7 @@
     var box = $('gDetail');
     box.innerHTML = '';
     if (!id || !G.data) {
-      box.appendChild(el_('p', 'gHint', 'Mira cómo crecen las ramas: cada una es un camino que puede tomar la llamada, según lo que responda el cliente.'));
+      box.appendChild(el_('p', 'gHint', 'Mira cómo se arma el flujo: cada línea es un posible camino de la conversación, según lo que responda el cliente.'));
       return;
     }
     var s = G.data.byId[id],

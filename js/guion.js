@@ -559,7 +559,7 @@
       });
       ctx.fillStyle = '#7D8380';
       ctx.textAlign = 'right';
-      ctx.fillText('↪ atajo a un paso que ya está en el árbol', lay.W - PAD_X, ly);
+      ctx.fillText('↪ atajo a un paso que ya está en el guion', lay.W - PAD_X, ly);
       ctx.textAlign = 'left';
     }
   }
